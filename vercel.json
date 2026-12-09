@@ -1,13 +1,66 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/index.html" }
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/studio-3d-webgl",
+      "destination": "/studio-3d-webgl.html"
+    },
+    {
+      "source": "/nha-vuon-mai-thai-mai-nhat",
+      "destination": "/nha-vuon-mai-thai-mai-nhat.html"
+    },
+    {
+      "source": "/phong-cach-thiet-ke-nha-pho",
+      "destination": "/phong-cach-thiet-ke-nha-pho.html"
+    },
+    {
+      "source": "/xay-nha-tron-goi-hoc-mon",
+      "destination": "/xay-nha-tron-goi-hoc-mon.html"
+    },
+    {
+      "source": "/xay-nha-tron-goi-quan-12",
+      "destination": "/xay-nha-tron-goi-quan-12.html"
+    },
+    {
+      "source": "/xay-nha-tron-goi-cu-chi",
+      "destination": "/xay-nha-tron-goi-cu-chi.html"
+    },
+    {
+      "source": "/xay-nha-tron-goi-binh-tan",
+      "destination": "/xay-nha-tron-goi-binh-tan.html"
+    },
+    {
+      "source": "/sua-nha-cai-tao-hoc-mon",
+      "destination": "/sua-nha-cai-tao-hoc-mon.html"
+    },
+    {
+      "source": "/xin-giay-phep-xay-dung-hoc-mon",
+      "destination": "/xin-giay-phep-xay-dung-hoc-mon.html"
+    },
+    {
+      "source": "/cach-tinh-dien-tich-xay-dung-nha-pho",
+      "destination": "/cach-tinh-dien-tich-xay-dung-nha-pho.html"
+    },
+    {
+      "source": "/ky-thuat-chong-tham-lat-gach-son-hieu-ung",
+      "destination": "/ky-thuat-chong-tham-lat-gach-son-hieu-ung.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]

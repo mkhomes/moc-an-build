@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sửa Chữa &amp; Cải Tạo Nhà Cũ, Nâng Tầng Chuẩn Kết Cấu 2026 | MK-XDNHA</title>
+  <meta name="description" content="Dịch vụ sửa chữa, cải tạo nhà phố, chống thấm, đi lại điện nước MEP và nâng tầng an toàn kết cấu tại Hóc Môn, Quận 12, TP.HCM của MK-XDNHA. Phân biệt rõ hạng mục miễn GPXD vs. bắt buộc xin phép cải tạo, kèm công cụ bóc tách dự toán sửa nhà từng hạng mục." />
+  <link rel="canonical" href="https://mk-xdnha.vn/sua-nha-cai-tao-hoc-mon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F5; --bg-warm: #F1EFE7; --card: #FFFFFF;
+      --forest: #102A20; --cta: #2D6A4F; --cta-h: #1B4332; --accent: #52B788;
+      --warn-bg: #FEF3C7; --warn-ink: #92400E; --warn-bd: #D97706;
+      --ink: #0F241C; --ink-2: #3F554C; --line: rgba(16,42,32,0.12);
+      --r: 18px; --r-sm: 12px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    h1, h2, h3 { font-family: "Lora", Georgia, serif; color: var(--forest); letter-spacing: -0.02em; margin: 0; }
+    .container { width: min(1160px, 92vw); margin: 0 auto; }
+    .mono { font-size: 0.73rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: var(--cta); }
+
+    .hdr { position: sticky; top: 0; z-index: 40; background: rgba(250,249,245,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 800; color: var(--forest); }
+    .brand__mark { width: 38px; height: 38px; border-radius: 9px; background: var(--forest); display: grid; place-items: center; }
+    .nav { display: flex; gap: 1.25rem; font-size: 0.88rem; font-weight: 600; color: var(--ink-2); }
+    .nav a { text-decoration: none; color: inherit; }
+    .nav a:hover, .nav a.cur { color: var(--cta); }
+    @media (max-width: 820px) { .nav { display: none; } }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.68rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: 0.86rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+    .btn--pri { background: var(--cta); color: #fff; }
+    .btn--pri:hover { background: var(--cta-h); }
+
+    .hero { padding: clamp(2.8rem, 6vw, 4.5rem) 0 2.5rem; border-bottom: 1px solid var(--line); }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.15rem); line-height: 1.12; margin-top: 0.55rem; max-width: 24ch; }
+    .hero p { color: var(--ink-2); max-width: 68ch; font-size: 1.02rem; margin: 0.85rem 0 0; }
+
+    .warn-banner {
+      margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: var(--r-sm);
+      background: var(--warn-bg); border: 1px solid var(--warn-bd); border-left: 5px solid var(--warn-bd);
+      color: var(--warn-ink); font-size: 0.9rem;
+    }
+
+    /* 2 Core Types of Renovation */
+    .sec { padding: 3rem 0; border-bottom: 1px solid var(--line); }
+    .grid-2 { display: grid; gap: 1.35rem; margin-top: 1.5rem; }
+    @media (min-width: 860px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .type-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 1.65rem; display: grid; gap: 0.9rem; align-content: start; }
+    .type-card--struct { border-color: rgba(217,119,6,0.45); background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%); }
+    .pill { display: inline-block; width: fit-content; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.73rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .pill--ok { background: rgba(45,106,79,0.12); color: var(--cta); }
+    .pill--warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .type-card ul { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.45rem; font-size: 0.92rem; color: var(--ink-2); }
+
+    /* Interactive Renovation BOQ Estimator */
+    .boq-box { background: var(--forest); color: #F2F7F4; border-radius: var(--r); padding: clamp(1.4rem, 3vw, 2.25rem); margin-top: 1.5rem; display: grid; gap: 1.5rem; }
+    @media (min-width: 920px) { .boq-box { grid-template-columns: 1.2fr 0.8fr; align-items: start; gap: 2rem; } }
+    .boq-items { display: grid; gap: 0.65rem; }
+    .boq-item {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.8rem;
+      padding: 0.8rem 1rem; border-radius: 11px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+    }
+    .boq-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+    .boq-item strong { display: block; font-size: 0.9rem; color: #fff; }
+    .boq-item small { display: block; font-size: 0.76rem; color: #A6C2B4; }
+    .qty-inp {
+      width: 78px; padding: 0.35rem 0.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.24);
+      background: #0C2018; color: #fff; font-family: inherit; font-weight: 700; text-align: right;
+    }
+    .boq-sum { background: rgba(255,255,255,0.07); border: 1px solid rgba(116,211,162,0.32); border-radius: 14px; padding: 1.35rem; display: grid; gap: 0.85rem; }
+    .boq-sum h3 { color: #fff; font-size: 1.25rem; }
+    .boq-lines { display: grid; gap: 0.45rem; font-size: 0.84rem; color: #DCEBE3; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 0.75rem; }
+    .boq-line { display: flex; justify-content: space-between; gap: 0.5rem; }
+    .boq-total { font-family: "Lora", Georgia, serif; font-size: 1.65rem; font-weight: 700; color: #8CE2B5; padding-top: 0.65rem; border-top: 1px solid rgba(255,255,255,0.18); }
+
+    /* Process 6 Steps */
+    .steps { display: grid; gap: 0.95rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 1.5rem; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 1.15rem; display: grid; gap: 0.35rem; align-content: start; }
+    .step strong { font-size: 0.94rem; color: var(--forest); }
+    .step p { margin: 0; font-size: 0.84rem; color: var(--ink-2); }
+
+    footer { padding: 2.25rem 0; font-size: 0.86rem; color: var(--ink-2); }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="container hdr__in">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="20 34 140 105" fill="none">
+            <rect x="34" y="74" width="17" height="46" rx="1.5" fill="#245742"/>
+            <rect x="56" y="60" width="17" height="60" rx="1.5" fill="#337A5B"/>
+            <rect x="78" y="46" width="17" height="74" rx="1.5" fill="#48A177"/>
+            <polygon points="99,83 127,46 146,46 117,83 146,120 127,120" fill="#74D3A2"/>
+            <rect x="28" y="126" width="124" height="5" rx="2.5" fill="#48A177"/>
+          </svg>
+        </span>
+        <span>MK-XDNHA</span>
+      </a>
+      <nav class="nav">
+        <a href="/">Trang chủ</a>
+        <a href="/sua-nha-cai-tao-hoc-mon" class="cur">Sửa chữa &amp; Cải tạo</a>
+        <a href="/nha-vuon-mai-thai-mai-nhat">Nhà Vườn · Mái Thái · Nhật</a>
+        <a href="/phong-cach-thiet-ke-nha-pho">Phong cách Nhà phố</a>
+      </nav>
+      <a class="btn btn--pri" href="https://zalo.me/0927882868" target="_blank" rel="noopener">Khảo sát miễn phí: 0927.88.28.68</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="mono">CHUYÊN GIA SỬA CHỮA, CẢI TẠO &amp; GIA CỐ KẾT CẤU · MK-XDNHA</span>
+        <h1>Cải tạo Nhà Cũ &amp; Nâng Tầng An Toàn — Đúng Kỹ Thuật, Minh Bạch BOQ.</h1>
+        <p>Cải tạo nhà không phải là "sơn lại cho đẹp" hay ghép ảnh nội thất mới — mà là bài toán <strong>khảo sát hiện trạng kết cấu, xử lý triệt để gốc rễ thấm nứt, tối ưu lại công năng và kiểm soát tải trọng móng cũ</strong>. MK-XDNHA phân tách rõ 2 nhóm cải tạo để gia chủ nắm chắc pháp lý và chi phí trước khi đập phá.</p>
+        <div class="warn-banner">
+          <strong>⚠ Nguyên tắc an toàn kết cấu MK-XDNHA:</strong> Tuyệt đối <strong>không tự ý đập bỏ cột, dầm, tường chịu lực</strong> hoặc nâng tầng chỉ dựa trên ước lượng bằng mắt. Mọi công trình cải tạo kết cấu đều được kỹ sư kết cấu MK-XDNHA khảo sát trực tiếp miễn phí tại nhà (Hóc Môn, Q.12, Bình Tân, Gò Vấp, Củ Chi, TP.HCM).
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 GROUPS OF RENOVATION -->
+    <section class="sec">
+      <div class="container">
+        <span class="mono">PHÂN LOẠI CHÍNH XÁC THEO KỸ THUẬT &amp; PHÁP LÝ</span>
+        <h2 style="margin-top:0.45rem;font-size:clamp(1.6rem,2.8vw,2.2rem)">2 nhóm Cải tạo nhà ở gia chủ bắt buộc phải phân biệt rõ.</h2>
+        <div class="grid-2">
+          <article class="type-card">
+            <span class="pill pill--ok">Nhóm 1 · Không ảnh hưởng kết cấu (Miễn GPXD)</span>
+            <h3>Sửa chữa Hoàn thiện &amp; Làm mới Công năng</h3>
+            <ul>
+              <li><strong>Đập phá tường ngăn không chịu lực:</strong> Thay đổi bố cục phòng ngủ, mở rộng phòng khách – bếp, xây lại tường ngăn gạch nhẹ/thạch cao.</li>
+              <li><strong>Xử lý thấm dột &amp; nứt chân chim:</strong> Đục tẩy lớp cũ, bo góc lưới thủy tinh, chống thấm 3 lớp Sika/Kova sân thượng &amp; WC, ngâm thử nước 48 giờ.</li>
+              <li><strong>Thay mới hệ thống hoàn thiện:</strong> Đục gạch nền cũ lát gạch 60×120 bằng keo 2 mặt, đi lại điện Cadivi – ống nước Bình Minh âm tường, đóng trần thạch cao, sơn bả Dulux/Jotun.</li>
+              <li><strong>Pháp lý &amp; tiến độ:</strong> Chỉ cần thông báo UBND phường/xã (miễn GPXD), thi công gọn trong <strong>20 – 45 ngày</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="type-card type-card--struct">
+            <span class="pill pill--warn">Nhóm 2 · Ảnh hưởng kết cấu (Bắt buộc xin GPXD cải tạo)</span>
+            <h3>Nâng Tầng, Gia cố Móng–Cột &amp; Thay đổi Mặt tiền</h3>
+            <ul>
+              <li><strong>Kiểm định móng &amp; cột cũ:</strong> Đào kiểm tra kích thước đài móng, thép cột cũ và độ lún hiện hữu trước khi lập phương án tải trọng.</li>
+              <li><strong>2 giải pháp nâng tầng chuẩn kỹ thuật:</strong>
+                <br/>• <em>Sàn nhẹ (Khung thép hình I + sàn Cemboard/Deck):</em> Giảm <strong>40% tải trọng</strong> lên móng cũ, thi công nhanh, cực kỳ phù hợp nhà phố cũ không muốn đào gia cố móng.
+                <br/>• <em>Sàn BTCT truyền thống:</em> Bắt buộc gia cố móng (ép cọc neo/cọc khoan nhồi) &amp; khoan cấy thép Ramset/Hilti mở rộng tiết diện cột.
+              </li>
+              <li><strong>Đập tường chịu lực / Dời cầu thang:</strong> Phải lắp hệ dầm thép gánh tải tạm &amp; đổ dầm chuyển BTCT đúng bản vẽ kỹ sư kết cấu.</li>
+              <li><strong>Pháp lý:</strong> Bắt buộc xin <strong>Giấy phép cải tạo sửa chữa</strong> (MK-XDNHA lo trọn gói hồ sơ kiểm định &amp; xin phép).</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE RENOVATION BOQ ESTIMATOR -->
+    <section class="sec" style="background:var(--bg-warm)">
+      <div class="container">
+        <span class="mono">CÔNG CỤ BÓC TÁCH DỰ TOÁN SỬA CHỮA TỪNG HẠNG MỤC</span>
+        <h2 style="margin-top:0.45rem;font-size:clamp(1.6rem,2.8vw,2.2rem)">Tích chọn hạng mục cần sửa &amp; nhập khối lượng ước tính.</h2>
+        <div class="boq-box">
+          <div class="boq-items" id="boq-list">
+            <label class="boq-item">
+              <input type="checkbox" checked data-key="demo" />
+              <span><strong>1. Đập phá tường ngăn, đục gạch nền cũ &amp; dọn xà bần</strong><small>Đơn giá tham khảo: 180.000đ / m² (chưa gồm xe ba gác hẻm nhỏ)</small></span>
+              <input type="number" class="qty-inp" data-qty="demo" value="60" min="0" />
+            </label>
+            <label class="boq-item">
+              <input type="checkbox" checked data-key="wp" />
+              <span><strong>2. Chống thấm 3 lớp sân thượng / nhà vệ sinh (Sika + lưới)</strong><small>Đơn giá tham khảo: 340.000đ / m² (đục tẩy + 3 lớp + thử nước 48h · BH 5 năm)</small></span>
+              <input type="number" class="qty-inp" data-qty="wp" value="35" min="0" />
+            </label>
+            <label class="boq-item">
+              <input type="checkbox" checked data-key="tile" />
+              <span><strong>3. Cán nền &amp; Ốp lát gạch 60×120 mới (Vật tư + Nhân công)</strong><small>Đơn giá tham khảo: 480.000đ / m² (gạch chuẩn + keo 2 mặt + ke cân bằng)</small></span>
+              <input type="number" class="qty-inp" data-qty="tile" value="70" min="0" />
+            </label>
+            <label class="boq-item">
+              <input type="checkbox" checked data-key="mep" />
+              <span><strong>4. Đi lại hệ thống Điện Cadivi &amp; Nước Bình Minh âm tường</strong><small>Đơn giá tham khảo: 260.000đ / m² sàn (cắt rãnh, đi ống, đóng lưới chống nứt)</small></span>
+              <input type="number" class="qty-inp" data-qty="mep" value="70" min="0" />
+            </label>
+            <label class="boq-item">
+              <input type="checkbox" checked data-key="paint" />
+              <span><strong>5. Bả matit 2 lớp &amp; Sơn nước Dulux / Jotun trong – ngoài</strong><small>Đơn giá tham khảo: 95.000đ / m² tường (1 lót kháng kiềm + 2 lớp phủ)</small></span>
+              <input type="number" class="qty-inp" data-qty="paint" value="220" min="0" />
+            </label>
+            <label class="boq-item">
+              <input type="checkbox" data-key="up_light" />
+              <span><strong>6. Nâng thêm 1 tầng bằng Khung thép + Sàn nhẹ Cemboard</strong><small>Đơn giá trọn gói tham khảo: 4.900.000đ / m² (giảm 40% tải trọng móng cũ)</small></span>
+              <input type="number" class="qty-inp" data-qty="up_light" value="50" min="0" />
+            </label>
+            <label class="boq-item">
+              <input type="checkbox" data-key="up_rc" />
+              <span><strong>7. Nâng thêm 1 tầng đổ Sàn BTCT truyền thống (Cần khảo sát móng)</strong><small>Đơn giá trọn gói tham khảo: 6.400.000đ / m² (chưa gồm chi phí gia cố móng)</small></span>
+              <input type="number" class="qty-inp" data-qty="up_rc" value="50" min="0" />
+            </label>
+          </div>
+
+          <div class="boq-sum" aria-live="polite">
+            <span class="mono" style="color:#74C69D">BẢNG TỔNG HỢP DỰ TOÁN SỬA NHÀ</span>
+            <h3>Chi phí tham khảo theo hạng mục đã chọn</h3>
+            <div class="boq-lines" id="boq-lines"></div>
+            <div class="boq-total" id="boq-total">0 đ</div>
+            <p style="margin:0;font-size:0.78rem;color:#B8D4C5">*Giá tham khảo để gia chủ dự trù ngân sách. Giá chốt hợp đồng được lập sau khi kỹ sư MK-XDNHA đo đạc hiện trạng, kiểm tra kết cấu &amp; thống nhất mã vật tư (0% phát sinh).</p>
+            <a class="btn btn--pri" href="https://zalo.me/0927882868" target="_blank" rel="noopener">Đặt lịch kỹ sư khảo sát miễn phí →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-STEP SAFE RENOVATION PROCESS -->
+    <section class="sec">
+      <div class="container">
+        <span class="mono">QUY TRÌNH CẢI TẠO AN TOÀN 6 BƯỚC</span>
+        <h2 style="margin-top:0.45rem;font-size:clamp(1.55rem,2.6vw,2.15rem)">Kiểm soát chặt kết cấu, bụi ồn &amp; tiến độ cho nhà trong khu dân cư.</h2>
+        <div class="steps">
+          <div class="step"><span class="mono">BƯỚC 01</span><strong>Khảo sát &amp; Kiểm định</strong><p>Đo đạc hiện trạng, kiểm tra vết nứt, độ võng sàn, móng cũ và đường điện nước hiện hữu.</p></div>
+          <div class="step"><span class="mono">BƯỚC 02</span><strong>Phương án &amp; 3D cải tạo</strong><p>Tối ưu công năng, thông gió, mặt tiền mới &amp; chốt giải pháp gia cố kết cấu nếu nâng tầng.</p></div>
+          <div class="step"><span class="mono">BƯỚC 03</span><strong>Bóc tách BOQ từng mục</strong><p>Báo giá tách riêng đập phá, vật tư, nhân công và nêu rõ hạng mục chưa bao gồm.</p></div>
+          <div class="step"><span class="mono">BƯỚC 04</span><strong>Xin phép &amp; Bao che</strong><p>Hoàn tất thông báo phường / GPXD cải tạo, che chắn lưới chống bụi &amp; bảo vệ nhà liền kề.</p></div>
+          <div class="step"><span class="mono">BƯỚC 05</span><strong>Thi công đúng trình tự</strong><p>Đập phá → Gia cố kết cấu → MEP → Chống thấm thử nước 48h → Ốp lát → Sơn hoàn thiện.</p></div>
+          <div class="step"><span class="mono">BƯỚC 06</span><strong>Nghiệm thu &amp; Bảo hành</strong><p>Bàn giao hồ sơ hoàn công điện nước âm, bảo hành chống thấm 5 năm &amp; kết cấu 10 năm.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem">
+      <div><strong>MK-XDNHA</strong> · 145 Lê Thị Lơ, Hóc Môn, TP. Hồ Chí Minh · Hotline/Zalo: <a href="tel:0927882868"><strong>0927.88.28.68</strong></a></div>
+      <div style="display:flex;gap:1.1rem;flex-wrap:wrap">
+        <a href="/">Trang chủ</a>
+        <a href="/nha-vuon-mai-thai-mai-nhat">Nhà Vườn · Mái Thái · Nhật</a>
+        <a href="/phong-cach-thiet-ke-nha-pho">Phong cách Nhà phố</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const PRICES = {
+        demo: { name: "Đập phá & đục nền cũ", rate: 180000, unit: "m²" },
+        wp: { name: "Chống thấm 3 lớp Sika", rate: 340000, unit: "m²" },
+        tile: { name: "Ốp lát gạch 60×120 mới", rate: 480000, unit: "m²" },
+        mep: { name: "Điện nước MEP âm tường", rate: 260000, unit: "m²" },
+        paint: { name: "Bả matit & sơn Dulux", rate: 95000, unit: "m²" },
+        up_light: { name: "Nâng tầng sàn nhẹ Cemboard", rate: 4900000, unit: "m²" },
+        up_rc: { name: "Nâng tầng sàn BTCT", rate: 6400000, unit: "m²" }
+      };
+      const fmtVnd = (n) => Math.round(n).toLocaleString("vi-VN") + " đ";
+      function calc() {
+        let total = 0;
+        const lines = [];
+        document.querySelectorAll('#boq-list input[type="checkbox"]').forEach((cb) => {
+          if (!cb.checked) return;
+          const k = cb.dataset.key;
+          const q = Math.max(0, parseFloat(document.querySelector(`[data-qty="${k}"]`).value) || 0);
+          const sub = q * PRICES[k].rate;
+          total += sub;
+          lines.push(`<div class="boq-line"><span>${PRICES[k].name} (${q} ${PRICES[k].unit})</span><strong>${fmtVnd(sub)}</strong></div>`);
+        });
+        document.getElementById("boq-lines").innerHTML = lines.length ? lines.join("") : "<em>Chưa chọn hạng mục nào.</em>";
+        document.getElementById("boq-total").textContent = fmtVnd(total);
+      }
+      document.getElementById("boq-list").addEventListener("input", calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>

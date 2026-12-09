@@ -7,4 +7,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://mocanbuild.vn/sitemap.xml
+Sitemap: https://mk-xdnha.vn/sitemap.xml

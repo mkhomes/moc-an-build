@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mocanbuild.vn/</loc><priority>1.0</priority></url>
-  <url><loc>https://mocanbuild.vn/#du-toan</loc><priority>0.9</priority></url>
-  <url><loc>https://mocanbuild.vn/#du-an</loc><priority>0.8</priority></url>
-  <url><loc>https://mocanbuild.vn/#bang-gia</loc><priority>0.8</priority></url>
-  <url><loc>https://mocanbuild.vn/#kinh-nghiem</loc><priority>0.7</priority></url>
+  <url><loc>https://mk-xdnha.vn/</loc><priority>1.0</priority></url>
+  <url><loc>https://mk-xdnha.vn/xay-nha-tron-goi-hoc-mon</loc><priority>0.90</priority></url>
+  <url><loc>https://mk-xdnha.vn/xay-nha-tron-goi-quan-12</loc><priority>0.90</priority></url>
+  <url><loc>https://mk-xdnha.vn/xay-nha-tron-goi-cu-chi</loc><priority>0.90</priority></url>
+  <url><loc>https://mk-xdnha.vn/xay-nha-tron-goi-binh-tan</loc><priority>0.90</priority></url>
+  <url><loc>https://mk-xdnha.vn/sua-nha-cai-tao-hoc-mon</loc><priority>0.90</priority></url>
+  <url><loc>https://mk-xdnha.vn/xin-giay-phep-xay-dung-hoc-mon</loc><priority>0.90</priority></url>
+  <url><loc>https://mk-xdnha.vn/cach-tinh-dien-tich-xay-dung-nha-pho</loc><priority>0.90</priority></url>
+  <url><loc>https://mk-xdnha.vn/ky-thuat-chong-tham-lat-gach-son-hieu-ung</loc><priority>0.90</priority></url>
+  <url><loc>https://mk-xdnha.vn/phong-cach-thiet-ke-nha-pho</loc><priority>0.9</priority></url>
+  <url><loc>https://mk-xdnha.vn/studio-3d-webgl</loc><priority>0.9</priority></url>
+  <url><loc>https://mk-xdnha.vn/nha-vuon-mai-thai-mai-nhat</loc><priority>0.9</priority></url>
 </urlset>
