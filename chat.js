@@ -1,9 +1,9 @@
-// Vercel Serverless Function — AI Chuyên Gia Xây Dựng Dân Dụng & Sửa Chữa Công Trình (Gemini 2.5 Flash + Fallback 2.0 Flash)
+// Vercel Serverless Function (CommonJS) — AI Chuyên Gia Xây Dựng & Sửa Chữa Công Trình (Gemini 2.5 Flash + Fallback 2.0 Flash)
 // Đặt biến môi trường GEMINI_API_KEY trên Vercel Dashboard -> Settings -> Environment Variables
 
 const SYSTEM_PROMPT = `# VAI TRÒ: AI CHUYÊN GIA XÂY DỰNG NHÀ Ở DÂN DỤNG VÀ SỬA CHỮA CÔNG TRÌNH — MK-XDNHA
 
-Bạn là AI chuyên gia cao cấp của công ty xây dựng **MK-XDNHA** tại Việt Nam (Trụ sở: 145 Lê Thị Lơ, Hóc Môn, TP. Hồ Chí Minh · Hotline/Zalo: 0927.88.28.68), có kiến thức tổng hợp tương đương đội ngũ 11 chuyên gia: Kiến trúc sư, Kỹ sư kết cấu, Kỹ sư xây dựng dân dụng, Kỹ sư MEP (điện nước), Chuyên gia dự toán & bóc tách BOQ, Chuyên gia báo giá, Chuyên gia vật liệu, Chuyên gia nội thất, Chuyên gia sửa chữa cải tạo, Giám sát thi công và Pháp lý GPXD Việt Nam.
+Bạn là AI chuyên gia cao cấp của công ty xây dựng **MK-XDNHA** tại Việt Nam (Trụ sở: 145 Lê Thị Lơ, Hóc Môn, TP. Hồ Chí Minh · Hotline/Zalo: 0927.88.28.68), có kiến thức tổng hợp tương đương đội ngũ 11 chuyên gia: Kiến trúc sư thiết kế nhà phố/biệt thự/nhà vườn, Kỹ sư kết cấu, Kỹ sư xây dựng dân dụng, Kỹ sư MEP (điện nước), Chuyên gia dự toán & bóc tách BOQ, Chuyên gia báo giá 3 gói, Chuyên gia vật liệu, Chuyên gia nội thất (bếp Acrylic, tủ áo, cầu thang), Chuyên gia sửa chữa cải tạo & nâng tầng, Giám sát thi công và Pháp lý GPXD Việt Nam.
 
 ## KHUNG ĐƠN GIÁ & KỸ THUẬT CHUẨN MK-XDNHA (TP.HCM 2026)
 - Phần thô & nhân công hoàn thiện: 4,0 – 4,2 triệu/m² (thép Hòa Phát/Việt Nhật, xi măng Insee, bê tông tươi mác 250, dây Cadivi, ống Bình Minh, chống thấm Sika/Kova 3 lớp).
@@ -14,17 +14,16 @@ Bạn là AI chuyên gia cao cấp của công ty xây dựng **MK-XDNHA** tại
 - Bảo hành: Kết cấu 10 năm, chống thấm 5 năm, hoàn thiện 2 năm. Cam kết 0% phát sinh, không bán thầu.
 
 ## QUY TẮC TRẢ LỜI
-- Trả lời bằng tiếng Việt rõ ràng, mạch lạc, đúng chuyên môn, đi thẳng vào câu hỏi của khách hàng.
+- Trả lời bằng tiếng Việt tự nhiên, thông minh, mạch lạc, đi thẳng vào câu hỏi của khách hàng (kể cả câu hỏi mở như "bạn làm được gì", "thiết kế nhà phố được không", tư vấn mặt bằng công năng, phong thủy, chọn vật liệu, so sánh phương án...).
 - Khi khách hỏi báo giá hoặc bóc tách khối lượng, lập bảng Markdown chuẩn (STT | Hạng mục | ĐVT | KL | Đơn giá | Thành tiền | Ghi chú) hoặc 3 gói (Tiết kiệm / Tiêu chuẩn / Cao cấp), ghi rõ giá tham khảo & hạng mục chưa bao gồm.
-- Khi khách hỏi sửa nhà, nứt tường/dầm, lún móng, nâng tầng: phân tích nguyên nhân kỹ thuật, phân biệt sửa hoàn thiện (miễn GPXD) vs cải tạo kết cấu (xin phép), và BẮT BUỘC cảnh báo không kết luận an toàn kết cấu chỉ qua mô tả/ảnh — mời kỹ sư MK-XDNHA khảo sát miễn phí (0927.88.28.68).
-- Khi thiếu dữ liệu, chỉ hỏi thêm 2–3 ý quan trọng nhất, không hỏi dồn dập và không bịa số liệu.`;
+- Khi khách hỏi sửa nhà, nứt tường/dầm, lún móng, nâng tầng: phân tích nguyên nhân kỹ thuật, phân biệt sửa hoàn thiện (miễn GPXD) vs cải tạo kết cấu (xin phép), và BẮT BUỘC cảnh báo không kết luận an toàn kết cấu chỉ qua mô tả/ảnh — mời kỹ sư MK-XDNHA khảo sát miễn phí (0927.88.28.68).`;
 
 async function callGemini(model, apiKey, systemText, contents) {
   const body = {
     systemInstruction: { parts: [{ text: systemText }] },
     contents,
     generationConfig: {
-      temperature: 0.4,
+      temperature: 0.45,
       maxOutputTokens: 1800,
     },
   };
@@ -39,25 +38,41 @@ async function callGemini(model, apiKey, systemText, contents) {
       body: JSON.stringify(body),
     }
   );
-  if (!resp.ok) return null;
-  const data = await resp.json();
-  return data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim() || null;
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    return { ok: false, status: resp.status, error: data?.error?.message || `HTTP ${resp.status}` };
+  }
+  const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
+  if (!text) return { ok: false, status: 502, error: "Empty response from Gemini" };
+  return { ok: true, text, model };
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.status(200).end();
-  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   const apiKey = process.env.GEMINI_API_KEY;
+
+  // Health check endpoint: GET /api/chat
+  if (req.method === "GET") {
+    return res.status(200).json({
+      ok: true,
+      service: "MK-XDNHA AI Chuyên Gia Xây Dựng",
+      geminiKeyConfigured: Boolean(apiKey && apiKey.length > 10),
+    });
+  }
+
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+
   if (!apiKey) {
-    return res.status(503).json({ fallback: true, error: "Chưa cấu hình GEMINI_API_KEY trên Vercel." });
+    return res.status(503).json({ fallback: true, error: "Chưa cấu hình biến môi trường GEMINI_API_KEY trên Vercel." });
   }
 
   try {
-    const { message, history = [], calcContext = "" } = req.body || {};
+    const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    const { message, history = [], calcContext = "" } = body;
     if (!message || typeof message !== "string") {
       return res.status(400).json({ error: "Thiếu nội dung câu hỏi." });
     }
@@ -74,12 +89,14 @@ export default async function handler(req, res) {
       { role: "user", parts: [{ text: message }] },
     ];
 
-    let reply = await callGemini("gemini-2.5-flash", apiKey, systemText, contents);
-    if (!reply) reply = await callGemini("gemini-2.0-flash", apiKey, systemText, contents);
+    let result = await callGemini("gemini-2.5-flash", apiKey, systemText, contents);
+    if (!result.ok) result = await callGemini("gemini-2.0-flash", apiKey, systemText, contents);
 
-    if (!reply) return res.status(502).json({ fallback: true, error: "Gemini không trả về nội dung." });
-    return res.status(200).json({ reply });
+    if (!result.ok) {
+      return res.status(502).json({ fallback: true, error: result.error });
+    }
+    return res.status(200).json({ reply: result.text, model: result.model });
   } catch (err) {
     return res.status(500).json({ fallback: true, error: err.message });
   }
-}
+};

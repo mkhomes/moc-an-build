@@ -175,15 +175,72 @@
     @media (min-width: 1024px) { .nav { display: block; } }
 
     /* HERO & TRUST */
-    .hero { padding-block: clamp(1.75rem, 4.5vw, 3.25rem) clamp(1.75rem, 3.5vw, 2.5rem); }
-    .hero__grid { display: grid; gap: 2rem; align-items: center; }
-    @media (min-width: 960px) { .hero__grid { grid-template-columns: 1.05fr 0.95fr; gap: 2.75rem; } }
-    .hero__copy { display: grid; gap: 1.1rem; }
-    .hero__lead { font-size: 1.04rem; color: var(--ink-2); max-width: 35rem; }
-    .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-    .hero__photo { position: relative; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); aspect-ratio: 4 / 3.25; }
-    .hero__photo img { width: 100%; height: 100%; object-fit: cover; }
-    .hero__cap { position: absolute; left: 0.8rem; right: 0.8rem; bottom: 0.8rem; padding: 0.7rem 0.95rem; border-radius: 9px; background: rgba(20, 28, 25, 0.85); color: #f6f4ee; display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; }
+    /* Full-Bleed Editorial Architecture Hero 2026 */
+    .hero-ed {
+      position: relative; min-height: clamp(540px, 76vh, 680px);
+      display: flex; align-items: center; overflow: hidden;
+      background: #0B1B15; color: #F5F8F6;
+    }
+    .hero-ed__bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 65% center;
+      transition: opacity .45s ease, transform 1.2s ease;
+    }
+    .hero-ed__scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(95deg, rgba(10,27,20,0.92) 0%, rgba(10,27,20,0.74) 44%, rgba(10,27,20,0.22) 76%, rgba(10,27,20,0.38) 100%);
+    }
+    .hero-ed__in {
+      position: relative; z-index: 2; padding-block: clamp(3rem, 6vw, 4.75rem);
+      display: grid; gap: 1.5rem; align-items: end;
+    }
+    @media (min-width: 960px) { .hero-ed__in { grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; } }
+    .hero-ed__copy { display: grid; gap: 1.15rem; max-width: 39rem; }
+    .hero-ed__eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content;
+      padding: 0.36rem 0.85rem; border-radius: 999px;
+      background: rgba(82,183,136,0.16); border: 1px solid rgba(116,211,162,0.38);
+      color: #8CE2B5; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .hero-ed h1 {
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: clamp(2.05rem, 4.1vw, 3.25rem); font-weight: 800; line-height: 1.14;
+      letter-spacing: -0.028em; color: #FFFFFF; margin: 0;
+    }
+    .hero-ed h1 span { color: #8CE2B5; }
+    .hero-ed__lead { font-size: 1.03rem; line-height: 1.65; color: #D7E6DE; margin: 0; max-width: 34rem; }
+    .hero-ed__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.25rem; }
+    .hero-ed__btn-pri {
+      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.82rem 1.45rem;
+      border-radius: 999px; background: #52B788; color: #082016; font-weight: 800; font-size: 0.92rem;
+      text-decoration: none; border: 0; box-shadow: 0 10px 28px rgba(82,183,136,0.34); transition: .18s;
+    }
+    .hero-ed__btn-pri:hover { background: #74D3A2; transform: translateY(-1px); }
+    .hero-ed__btn-sec {
+      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.8rem 1.35rem;
+      border-radius: 999px; background: rgba(255,255,255,0.10); backdrop-filter: blur(10px);
+      color: #FFFFFF; font-weight: 700; font-size: 0.9rem; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.26); transition: .18s;
+    }
+    .hero-ed__btn-sec:hover { background: rgba(255,255,255,0.18); border-color: #8CE2B5; }
+    .hero-ed__sublink { font-size: 0.84rem; color: #B4D2C2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; }
+    .hero-ed__sublink:hover { color: #8CE2B5; text-decoration: underline; }
+    .hero-ed__dock {
+      justify-self: end; display: grid; gap: 0.55rem; width: min(360px, 100%);
+      padding: 0.95rem 1.05rem; border-radius: 16px;
+      background: rgba(12,30,22,0.78); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    @media (max-width: 959px) { .hero-ed__dock { justify-self: start; } }
+    .hero-ed__dock-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: #A6C2B4; }
+    .hero-ed__dock strong { font-size: 0.96rem; color: #fff; }
+    .hero-ed__pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; margin-top: 0.25rem; }
+    .hero-ed__pill {
+      padding: 0.38rem 0.4rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06); color: #DCEBE3; font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: .16s;
+    }
+    .hero-ed__pill.is-on, .hero-ed__pill:hover { background: #52B788; color: #082016; border-color: #52B788; }
 
     .trust { background: var(--forest); color: var(--forest-ink); padding-block: 1.35rem; }
     .trust__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
@@ -494,24 +551,32 @@
   </header>
 
   <main id="main-content">
-    <!-- 2. HERO SECTION -->
-    <section id="top" class="hero container">
-      <div class="hero__grid">
-        <div class="hero__copy">
-          <span class="mono" style="color:var(--cta)">XÂY NHÀ TRỌN GÓI · TP. HỒ CHÍ MINH · TỪ 2014</span>
-          <h1>Xây nhà trọn gói — <em>Minh bạch chi phí, đúng tiến độ, không phát sinh</em>.</h1>
-          <p class="hero__lead">Chuyên thiết kế 3D &amp; thi công nhà phố, biệt thự, cải tạo nhà ở gia đình. Tự tính diện tích đất đa hình dạng và xem sơ đồ 3D tách lớp ngay trên trang.</p>
-          <div class="hero__ctas">
-            <a href="#du-toan" class="btn">Tính dự toán chi phí ↗</a>
-            <a href="/studio-3d-webgl" class="btn btn--out">Mở Atelier Kiến trúc 3D ↗</a>
-            <a href="#du-an" class="btn btn--outline">Xem công trình thực tế</a>
+    <!-- 2. FULL-BLEED EDITORIAL ARCHITECTURE HERO -->
+    <section id="top" class="hero-ed">
+      <img id="hero-img" class="hero-ed__bg" src="" alt="Công trình bàn giao thực tế MK-XDNHA" />
+      <div class="hero-ed__scrim" aria-hidden="true"></div>
+      <div class="container hero-ed__in">
+        <div class="hero-ed__copy">
+          <span class="hero-ed__eyebrow">MK-XDNHA · TP. HỒ CHÍ MINH · TỪ 2014</span>
+          <h1>Xây nhà trọn gói — <span>Minh bạch chi phí</span>, đúng tiến độ, không phát sinh.</h1>
+          <p class="hero-ed__lead">Thiết kế 3D &amp; thi công nhà phố, biệt thự, nội thất trọn gói. Tự tính diện tích đất 6 hình dáng, xem sơ đồ 3D tách lớp và nhận dự toán bóc tách ngay trên trang.</p>
+          <div class="hero-ed__ctas">
+            <a href="#du-toan" class="hero-ed__btn-pri">Tính dự toán chi phí ↗</a>
+            <a href="#du-an" class="hero-ed__btn-sec">Xem 22 công trình thực tế</a>
           </div>
+          <a href="/studio-3d-webgl" class="hero-ed__sublink">✦ Trải nghiệm Atelier Kiến trúc &amp; Đối chiếu 3D toàn màn hình →</a>
         </div>
-        <div class="hero__photo">
-          <img id="hero-img" src="" alt="Nhà phố 4 tầng bàn giao thực tế MK-XDNHA" />
-          <div class="hero__cap">
-            <span><strong>Nhà phố 4 tầng Quận 7</strong> · 5 × 20m</span>
-            <span class="mono" style="color:#f5c99f">BÀN GIAO THỰC TẾ</span>
+
+        <div class="hero-ed__dock" aria-label="Chọn công trình nổi bật">
+          <div class="hero-ed__dock-top">
+            <span style="letter-spacing:0.1em;font-weight:700;color:#8CE2B5">BÀN GIAO THỰC TẾ</span>
+            <span id="hero-cap-meta">Hóc Môn · 10 × 20m</span>
+          </div>
+          <strong id="hero-cap-title">Biệt thự Sân vườn &amp; Hồ bơi Đá Sọc Dưa</strong>
+          <div class="hero-ed__pills" id="hero-slides">
+            <button type="button" class="hero-ed__pill is-on" data-hidx="0">01 · Hồ bơi</button>
+            <button type="button" class="hero-ed__pill" data-hidx="1">02 · Indochine</button>
+            <button type="button" class="hero-ed__pill" data-hidx="2">03 · Nhiệt đới</button>
           </div>
         </div>
       </div>
@@ -1164,7 +1229,20 @@
       $("#theme-toggle").addEventListener("click", () => {
         document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       });
-      $("#hero-img").src = RENDERS.hero || "";
+      const HERO_SLIDES = [
+        { img: RENDERS.pool, title: "Biệt thự Sân vườn & Hồ bơi Đá Sọc Dưa", meta: "Hóc Môn · 10 × 20m · Bàn giao 2026" },
+        { img: RENDERS.indochine, title: "Biệt thự Phố Indochine Lô góc 2 Mặt tiền", meta: "Quận 12 · 6 × 18m · 4 tầng" },
+        { img: RENDERS.tropical, title: "Nhà phố Nhiệt đới Bê tông Trần & Lam gỗ", meta: "Hóc Môn · 6 × 18m · Giảm 5°C nắng Tây" }
+      ];
+      const setHeroSlide = (i) => {
+        const s = HERO_SLIDES[i] || HERO_SLIDES[0];
+        $("#hero-img").src = s.img || "";
+        $("#hero-cap-title").textContent = s.title;
+        $("#hero-cap-meta").textContent = s.meta;
+        $$("#hero-slides .hero-ed__pill").forEach((b, idx) => b.classList.toggle("is-on", idx === i));
+      };
+      setHeroSlide(0);
+      $$("#hero-slides .hero-ed__pill").forEach((b) => b.addEventListener("click", () => setHeroSlide(Number(b.dataset.hidx))));
       const CMP_CASES = [
         { before: RENDERS.cmp3d_indo, after: RENDERS.indochine, loc: "Quận 12 · 6×16m · 3 Tầng", cost: "2,95 tỷ trọn gói", time: "5,5 tháng · Đúng tiến độ", acc: "98,5% · Không phát sinh", cap: "Biệt thự Phố Indochine — Cửa vòm & ban công sắt mỹ thuật khớp 100% bản vẽ 3D" },
         { before: RENDERS.cmp3d_trop, after: RENDERS.tropical,  loc: "Hóc Môn · 5×18m · 3 Tầng", cost: "2,15 tỷ trọn gói", time: "4,5 tháng · Đúng tiến độ", acc: "98,2% · Không phát sinh", cap: "Nhà Phố Nhiệt Đới — Sàn vươn bê tông trần, lam gỗ chống nắng hướng Tây chuẩn thiết kế" },
@@ -2214,6 +2292,31 @@
           pushMsg(`<h4>Tư vấn chọn Phong cách Thiết kế MK-XDNHA</h4><ul><li><strong>Hiện đại Tối giản (7,2–7,5 tr/m²):</strong> Hợp đất 4–5m, tối ưu chi phí, bền dáng 20 năm.</li><li><strong>Nhiệt đới Tropical (7,4–7,7 tr/m²):</strong> Lam gỗ + bê tông trần, giảm 5°C cho nhà hướng Tây.</li><li><strong>Indochine / Tân cổ điển (7,6–8,2 tr/m²):</strong> Sang trọng, bề thế cho mặt tiền ≥5,5m hoặc lô góc 2 MT.</li></ul>`);
           return;
         }
+        // 15b. Capabilities ("bạn làm được gì")
+        if (nq.includes("lam duoc gi") || nq.includes("chuc nang") || nq.includes("ho tro gi") || nq.includes("giup gi")) {
+          pushMsg(`
+            <h4>Tôi có thể hỗ trợ anh/chị trọn gói từ A–Z như 1 đội ngũ 11 chuyên gia:</h4>
+            <ul>
+              <li><strong>Thiết kế kiến trúc &amp; công năng:</strong> Tư vấn bố trí mặt bằng nhà phố, biệt thự, nhà vườn mái Thái / mái Nhật theo kích thước đất &amp; hướng nắng.</li>
+              <li><strong>Dự toán &amp; Bóc tách khối lượng (BOQ):</strong> Tính ngay m² quy đổi 10 hạng mục ①–⑩, lập bảng báo giá 3 gói (Tiết kiệm / Tiêu chuẩn / Cao cấp).</li>
+              <li><strong>Kỹ thuật thi công &amp; Sửa chữa:</strong> Tư vấn chọn móng, chống thấm 3 lớp Sika, ốp lát 60×120, điện nước MEP, xử lý nứt &amp; nâng tầng an toàn.</li>
+              <li><strong>Pháp lý &amp; Nội thất:</strong> Thủ tục xin GPXD, mật độ xây dựng, dự toán tủ bếp Acrylic, tủ áo &amp; hồ bơi.</li>
+            </ul>
+            <p style="margin:0.2rem 0">Anh/chị đang dự định <strong>xây mới</strong> hay <strong>cải tạo</strong>? Cho mình biết diện tích đất nhé!</p>`);
+          return;
+        }
+        // 15c. Design townhouse ("thiết kế nhà phố được không")
+        if (nq.includes("thiet ke") || nq.includes("nha pho") || nq.includes("biet thu") || nq.includes("xay nha")) {
+          pushMsg(`
+            <h4>Có ạ! MK-XDNHA chuyên Thiết kế 3D &amp; Thi công Nhà phố trọn gói</h4>
+            <ul>
+              <li><strong>Hồ sơ thiết kế đầy đủ gồm:</strong> Mặt bằng công năng 2D, phối cảnh 3D mặt tiền &amp; nội thất, bản vẽ kết cấu (móng–cột–dầm–sàn), bản vẽ điện nước MEP và bảng bóc tách vật tư.</li>
+              <li><strong>Ưu đãi đặc biệt:</strong> <strong>Miễn phí 100% chi phí thiết kế 3D &amp; hỗ trợ xin GPXD</strong> khi ký hợp đồng thi công trọn gói (7,2 – 7,7 tr/m²).</li>
+              <li><strong>Đa dạng phong cách:</strong> Hiện đại tối giản, Nhiệt đới lam gỗ, Tân cổ điển, Indochine, Shophouse 4–5 tầng.</li>
+            </ul>
+            <p style="margin:0.2rem 0">Anh/chị gửi kích thước đất (vd: <strong>"5x18m 3 tầng"</strong>) để mình lên phương án bố trí phòng &amp; dự toán sơ bộ ngay nhé!</p>`);
+          return;
+        }
         // 16. Greeting / Fallback with clear clickable guidance
         pushMsg(`Chào anh/chị! Tôi là <strong>AI Chuyên gia Xây dựng MK-XDNHA</strong>. Tôi có thể giải đáp &amp; báo giá ngay các nội dung:<br/>• <strong>Báo giá xây mới:</strong> gõ kích thước đất (vd: <em>"5x20m 3 tầng"</em>, <em>"ngân sách 2 tỷ"</em>)<br/>• <strong>Kỹ thuật &amp; Vật tư:</strong> gõ <em>"mái Thái vs mái Nhật"</em>, <em>"chống thấm 40m²"</em>, <em>"bếp Acrylic"</em>, <em>"ốp lát 60x120"</em>, <em>"sơn hiệu ứng"</em>, <em>"hồ bơi"</em>, <em>"chọn móng"</em><br/>• <strong>Sửa nhà &amp; Pháp lý:</strong> gõ <em>"nâng tầng nhà cũ"</em>, <em>"xin GPXD"</em> hoặc để lại <strong>SĐT/Zalo</strong> để kỹ sư gọi tư vấn miễn phí!`);
       };
@@ -2228,22 +2331,31 @@
           return;
         }
         if (location.protocol.startsWith("http") && location.hostname && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-          const thinking = pushMsg("Đang phân tích kỹ thuật &amp; lập dự toán…", false);
+          const thinking = pushMsg("Đang kết nối Gemini AI Chuyên gia Xây dựng…", false);
+          let apiErr = "";
           try {
             const r = await fetch("/api/chat", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ message: t, history: aiHistory, calcContext: getCalcContext() })
             });
-            const d = await r.json();
+            const d = await r.json().catch(() => ({}));
             if (r.ok && d.reply) {
               thinking.innerHTML = renderMd(d.reply);
               aiHistory.push({ role: "model", text: d.reply });
               aiLog.scrollTop = aiLog.scrollHeight;
               return;
             }
-          } catch (_) {}
+            apiErr = d.error || `HTTP ${r.status}`;
+          } catch (e) {
+            apiErr = e.message || "Lỗi kết nối /api/chat";
+          }
           thinking.remove();
+          handleAI(t);
+          if (apiErr) {
+            pushMsg(`<div class="ai-warn"><strong>ℹ Trạng thái kết nối Gemini AI:</strong> ${String(apiErr).replace(/</g, "&lt;")} (đang trả lời bằng bộ dữ liệu dự phòng cục bộ).</div>`);
+          }
+          return;
         }
         setTimeout(() => handleAI(t), 120);
       };
