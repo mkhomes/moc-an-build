@@ -314,10 +314,11 @@
             return;
           }
           if (j.ok) {
+            try { sessionStorage.removeItem("mk_promo_seen"); sessionStorage.removeItem("mk_promo_peek_muted"); } catch {}
             msg.className = "alert alert--ok";
-            msg.textContent = j.instant
-              ? "✓ ĐÃ PHÁT SÓNG TỨC THÌ (< 1 giây)! 100% khách truy cập website đã thấy cấu hình mới."
-              : "✓ Đã cập nhật lên GitHub (public/season-config.json)! Vercel sẽ tự xuất bản sau ~20 giây.";
+            msg.innerHTML = j.instant
+              ? `✓ ĐÃ PHÁT SÓNG TỨC THÌ (&lt; 1 giây)! <a href="/?v=${Date.now()}" target="_blank" style="color:inherit;text-decoration:underline;margin-left:6px">Bấm mở trang chủ xem ngay ↗</a>`
+              : `✓ Đã cập nhật lên GitHub (public/season-config.json)! Vercel sẽ tự xuất bản sau ~20 giây.`;
           } else {
             msg.className = "alert alert--warn";
             msg.textContent = j.message || "Chưa kết nối Upstash Redis / GITHUB_TOKEN. Vui lòng dùng nút 'Tải season-config.json' bên cạnh.";
