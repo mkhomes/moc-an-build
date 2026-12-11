@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Cổng Ban Quản Trị Bảo Mật | MK-XDNHA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCIgZmlsbD0ibm9uZSI+PHJlY3QgeD0iNjQiIHk9IjgwIiB3aWR0aD0iMTciIGhlaWdodD0iNDYiIHJ4PSIxLjUiIGZpbGw9IiMxMDJBMjAiLz48cmVjdCB4PSI4NiIgeT0iNjYiIHdpZHRoPSIxNyIgaGVpZ2h0PSI2MCIgcng9IjEuNSIgZmlsbD0iIzFCNDMzMiIvPjxyZWN0IHg9IjEwOCIgeT0iNTIiIHdpZHRoPSIxNyIgaGVpZ2h0PSI3NCIgcng9IjEuNSIgZmlsbD0iIzJENkE0RiIvPjxwb2x5Z29uIHBvaW50cz0iMTI5LDg5IDE1Nyw1MiAxNzYsNTIgMTQ3LDg5IDE3NiwxMjYgMTU3LDEyNiIgZmlsbD0iIzQwOTE2QyIvPjwvc3ZnPg==" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EAEFE9; --card: #F5F8F4; --warm: #E0E7DF;
+      --forest: #0B2219; --cta: #19593B; --cta-h: #103F29;
+      --ink: #071711; --ink-2: #1A332A; --line: rgba(11,34,25,0.14);
+      --neu-out: 8px 8px 18px rgba(16,42,32,0.11), -6px -6px 14px rgba(255,255,255,0.86);
+      --neu-in: inset 3px 3px 7px rgba(16,42,32,0.12), inset -3px -3px 7px rgba(255,255,255,0.85);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.58; }
+    .wrap { width: min(920px, 94vw); margin: 0 auto; padding: 1.75rem 0 3.5rem; }
+    .card {
+      background: var(--card); border: 1.5px solid rgba(255,255,255,0.82); border-radius: 18px;
+      padding: 1.35rem 1.45rem; box-shadow: var(--neu-out);
+    }
+    h1, h2, h3 { font-family: "Lora", Georgia, serif; color: var(--forest); margin: 0; }
+    .mono { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: var(--cta); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
+    .field { display: grid; gap: 0.35rem; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+    .inp, .sel {
+      width: 100%; padding: 0.68rem 0.9rem; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--bg); box-shadow: var(--neu-in); font-family: inherit; font-size: 0.9rem; color: var(--ink); font-weight: 600;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.68rem 1.2rem; border-radius: 999px; border: 1px solid transparent;
+      background: var(--cta); color: #fff; font-family: inherit; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(25,89,59,0.28); transition: .18s; text-decoration: none;
+    }
+    .btn:hover { background: var(--cta-h); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn--out { background: var(--card); color: var(--forest); border-color: rgba(255,255,255,0.8); box-shadow: var(--neu-out); }
+    .btn--out:hover { background: var(--warm); color: var(--cta); }
+    .btn--danger { background: #991B1B; box-shadow: 0 8px 18px rgba(153,27,27,0.25); }
+    .btn--danger:hover { background: #7F1D1D; }
+    .alert { padding: 0.85rem 1rem; border-radius: 12px; font-size: 0.85rem; font-weight: 600; }
+    .alert--ok { background: rgba(25,89,59,0.13); color: #0E3B25; border: 1px solid rgba(25,89,59,0.28); }
+    .alert--err { background: #FEE2E2; color: #7F1D1D; border: 1px solid #FCA5A5; }
+    .alert--warn { background: #FEF3C7; color: #78350F; border: 1px solid #FCD34D; }
+    .login-box { max-width: 430px; margin: 9vh auto 0; display: grid; gap: 1rem; }
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem;
+      padding: 1rem 1.35rem; border-radius: 18px; background: linear-gradient(135deg, #0B2219, #19593B);
+      color: #fff; margin-bottom: 1.25rem; box-shadow: var(--neu-out);
+    }
+    .top-bar h1 { color: #fff; font-size: 1.35rem; }
+    .sec-stack { display: grid; gap: 1.2rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- SECURE SERVER-SIDE LOGIN GATE (ZERO HARDCODED SECRETS) -->
+    <section id="login-view" class="card login-box">
+      <div>
+        <span class="mono">🔒 BẢO MẬT 5 LỚP · MK-XDNHA</span>
+        <h1 style="margin-top:0.25rem;font-size:1.5rem">Đăng Nhập Ban Quản Trị</h1>
+        <p style="margin:0.35rem 0 0;font-size:0.86rem;color:var(--ink-2)">Xác thực 100% trên máy chủ Vercel (Cookie HttpOnly ký HMAC-SHA256 · Khóa 15 phút nếu sai quá 5 lần).</p>
+      </div>
+      <div id="setup-warn" class="alert alert--warn" style="display:none"></div>
+      <form id="login-form" style="display:grid;gap:0.8rem">
+        <div class="field">
+          <label for="adm-pw">Mật khẩu Ban Quản Trị (biến <code>ADMIN_PASSWORD</code> trên Vercel)</label>
+          <input id="adm-pw" type="password" class="inp" autocomplete="current-password" placeholder="Nhập mật khẩu quản trị…" required />
+        </div>
+        <div id="login-err" class="alert alert--err" style="display:none"></div>
+        <button type="submit" id="login-btn" class="btn" style="width:100%">Đăng nhập Bảo mật →</button>
+      </form>
+      <div style="text-align:center"><a href="/" style="font-size:0.82rem;color:var(--cta);font-weight:700;text-decoration:none">← Quay lại trang chủ MK-XDNHA</a></div>
+    </section>
+
+    <!-- AUTHENTICATED ADMIN CONTROL CENTER -->
+    <section id="portal-view" style="display:none">
+      <div class="top-bar">
+        <div>
+          <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.12em;color:#74D3A2;text-transform:uppercase">PHIÊN ĐĂNG NHẬP BẢO MẬT · HTTPONLY HMAC</span>
+          <h1>Cổng Ban Quản Trị MK-XDNHA</h1>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <a href="/" target="_blank" class="btn btn--out" style="font-size:0.82rem;padding:0.5rem 0.95rem">🌐 Mở trang chủ</a>
+          <button type="button" id="logout-btn" class="btn btn--danger" style="font-size:0.82rem;padding:0.5rem 0.95rem">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div class="sec-stack">
+        <!-- 1. SEASONAL THEME -->
+        <div class="card" style="display:grid;gap:0.9rem">
+          <div>
+            <span class="mono">1. CHỦ ĐỀ THEO MÙA (NOEL &amp; TẾT NGUYÊN ĐÁN)</span>
+            <h2 style="font-size:1.2rem;margin-top:0.2rem">Điều khiển giao diện ngày lễ toàn website</h2>
+          </div>
+          <div class="field">
+            <label for="cfg-season">Chế độ hiển thị chủ đề mùa</label>
+            <select id="cfg-season" class="sel">
+              <option value="auto">Tự động đúng ngày lễ (Noel 10/12–26/12 &amp; Tết Âm lịch 2026–2030)</option>
+              <option value="noel">Ban Quản Trị BẬT NGAY: Chủ đề Noel</option>
+              <option value="tet">Ban Quản Trị BẬT NGAY: Chủ đề Tết Nguyên Đán</option>
+              <option value="normal">Ban Quản Trị TẮT: Giữ giao diện mặc định quanh năm</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="cfg-noel-txt">Dòng thông báo thanh Promo Noel</label><input id="cfg-noel-txt" class="inp" /></div>
+            <div class="field"><label for="cfg-tet-txt">Dòng thông báo thanh Promo Tết</label><input id="cfg-tet-txt" class="inp" /></div>
+          </div>
+        </div>
+
+        <!-- 2. PROMO PANEL & 30S EXPANDING PEEK -->
+        <div class="card" style="display:grid;gap:0.9rem">
+          <div>
+            <span class="mono">2. PANEL KHUYẾN MÃI &amp; BUNG LỚN MỖI 30 GIÂY</span>
+            <h2 style="font-size:1.2rem;margin-top:0.2rem">Bật/Tắt chiến dịch ưu đãi cho toàn bộ khách hàng</h2>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="pp-mode">Trạng thái Panel Khuyến Mãi</label>
+              <select id="pp-mode" class="sel">
+                <option value="off">TẮT — Ẩn hoàn toàn khỏi khách hàng (Mặc định)</option>
+                <option value="on">BẬT NGAY — Tự động mở &amp; bung lớn luân phiên</option>
+                <option value="holiday">Chỉ tự bật đúng dịp Noel (10/12–26/12) &amp; Tết Âm lịch</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pp-delay">Tự động trượt mở lần đầu (giây)</label>
+              <div style="display:flex;gap:0.5rem;align-items:center">
+                <input id="pp-auto" type="checkbox" checked style="width:20px;height:20px;accent-color:var(--cta)" />
+                <input id="pp-delay" type="number" step="0.5" min="0" max="15" value="1.5" class="inp" style="max-width:96px" />
+                <span style="font-size:0.82rem;color:var(--ink-2)">giây (1 lần/phiên)</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="pp-repeat">Chu kỳ tự bung lớn kèm nội dung (giây, 0 = tắt lặp)</label><input id="pp-repeat" type="number" step="5" min="0" max="300" value="30" class="inp" /></div>
+            <div class="field"><label for="pp-peek">Giữ mở mỗi lần bung (giây)</label><input id="pp-peek" type="number" step="1" min="3" max="30" value="8" class="inp" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="pp-fab">Nhãn nút góc màn hình</label><input id="pp-fab" class="inp" value="Ưu Đãi Xây Nhà" /></div>
+            <div class="field"><label for="pp-code">Mã ưu đãi</label><input id="pp-code" class="inp" value="MK-UDAI2026" /></div>
+          </div>
+          <div class="field"><label for="pp-title">Tiêu đề Panel Khuyến Mãi</label><input id="pp-title" class="inp" /></div>
+          <div class="field"><label for="pp-slots">Dòng trạng thái suất còn lại</label><input id="pp-slots" class="inp" /></div>
+          <div class="field"><label for="pp-o1">Gói 1 — Xây Nhà Trọn Gói</label><input id="pp-o1" class="inp" /></div>
+          <div class="field"><label for="pp-o2">Gói 2 — Phần Thô &amp; Nhân Công</label><input id="pp-o2" class="inp" /></div>
+          <div class="field"><label for="pp-o3">Gói 3 — Cải Tạo &amp; Sửa Chữa</label><input id="pp-o3" class="inp" /></div>
+        </div>
+
+        <!-- 3. PUBLISH ACTIONS -->
+        <div class="card" style="display:grid;gap:0.85rem">
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center">
+            <button type="button" id="publish-btn" class="btn">🚀 Phát sóng ngay cho 100% khách hàng</button>
+            <button type="button" id="download-btn" class="btn btn--out">⬇ Tải season-config.json (Dự phòng)</button>
+          </div>
+          <div id="pub-msg" class="alert" style="display:none"></div>
+          <div style="font-size:0.82rem;color:var(--ink-2)">
+            <strong>Mẹo phát sóng tức thì (&lt; 1 giây):</strong> Vào <em>Vercel Dashboard → Storage → Create Database → Upstash Redis (Free) → Connect to Project</em>. Sau khi kết nối 1 lần duy nhất, mỗi lần bấm nút <strong>Phát sóng ngay</strong> toàn bộ khách hàng sẽ thấy ngay lập tức!
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (s) => document.querySelector(s);
+      const loginView = $("#login-view"), portalView = $("#portal-view");
+      let currentCfg = null;
+
+      function fillForm(cfg) {
+        currentCfg = cfg || {};
+        const pp = currentCfg.promoPanel || {};
+        $("#cfg-season").value = currentCfg.mode || "auto";
+        $("#cfg-noel-txt").value = currentCfg.noelText || "🎄 Giáng Sinh MK-XDNHA (10/12 – 26/12): Khóa đơn giá vật tư 2026 · Miễn phí Thiết kế 3D & Xin GPXD · Giảm 5% sửa nhà đón Tết!";
+        $("#cfg-tet-txt").value = currentCfg.tetText || "🧧 Khai Xuân MK-XDNHA: Lì xì 15 – 35 Triệu cho hợp đồng động thổ đầu năm + Tặng Thiết kế 3D & Quà bàn giao!";
+        $("#pp-mode").value = pp.mode || "off";
+        $("#pp-auto").checked = pp.autoOpen !== false;
+        $("#pp-delay").value = ((Number(pp.delayMs) || 1500) / 1000).toFixed(1);
+        $("#pp-repeat").value = Number.isFinite(Number(pp.repeatEverySec)) ? Number(pp.repeatEverySec) : 30;
+        $("#pp-peek").value = Number(pp.peekDurationSec) || 8;
+        $("#pp-fab").value = pp.fabLabel || "Ưu Đãi Xây Nhà";
+        $("#pp-code").value = pp.code || "MK-UDAI2026";
+        $("#pp-title").value = pp.title || "Ưu Đãi Xây Nhà MK-XDNHA — Tiết Kiệm Tới 35 Triệu";
+        $("#pp-slots").value = pp.slotsText || "Còn 4/10 suất ưu đãi trong tháng";
+        $("#pp-o1").value = pp.offer1 || "Miễn 100% Thiết kế 3D + Xin GPXD + Quà bàn giao trị giá tới 35 Triệu";
+        $("#pp-o2").value = pp.offer2 || "Miễn 50% Thiết kế + Tặng hồ sơ kết cấu & dự toán chi tiết + BH 5 năm";
+        $("#pp-o3").value = pp.offer3 || "Giảm ngay 5% hợp đồng sửa nhà, chống thấm + Khảo sát miễn phí TP.HCM";
+      }
+
+      function readForm() {
+        return {
+          mode: $("#cfg-season").value || "auto",
+          noel: (currentCfg && currentCfg.noel) || { startMonth: 12, startDay: 10, endMonth: 12, endDay: 26 },
+          tetWindows: (currentCfg && currentCfg.tetWindows) || [
+            ["2026-02-02", "2026-03-03"], ["2027-01-22", "2027-02-20"],
+            ["2028-01-11", "2028-02-09"], ["2029-01-29", "2029-02-27"], ["2030-01-19", "2030-02-17"]
+          ],
+          noelText: $("#cfg-noel-txt").value.trim(),
+          tetText: $("#cfg-tet-txt").value.trim(),
+          promoPanel: {
+            mode: $("#pp-mode").value || "off",
+            autoOpen: $("#pp-auto").checked,
+            delayMs: Math.round((parseFloat($("#pp-delay").value) || 1.5) * 1000),
+            repeatEverySec: Math.max(0, parseInt($("#pp-repeat").value, 10) || 0),
+            peekDurationSec: Math.max(3, parseInt($("#pp-peek").value, 10) || 8),
+            fabLabel: $("#pp-fab").value.trim(),
+            title: $("#pp-title").value.trim(),
+            slotsText: $("#pp-slots").value.trim(),
+            code: $("#pp-code").value.trim(),
+            offer1: $("#pp-o1").value.trim(),
+            offer2: $("#pp-o2").value.trim(),
+            offer3: $("#pp-o3").value.trim()
+          }
+        };
+      }
+
+      async function loadLiveConfig() {
+        try {
+          const r = await fetch("/api/config", { cache: "no-store" });
+          if (r.ok) { fillForm(await r.json()); return; }
+        } catch {}
+        try {
+          const r2 = await fetch("/season-config.json", { cache: "no-store" });
+          if (r2.ok) { fillForm(await r2.json()); return; }
+        } catch {}
+        fillForm({});
+      }
+
+      async function checkSession() {
+        try {
+          const r = await fetch("/api/admin-auth", { cache: "no-store", credentials: "same-origin" });
+          if (!r.ok) throw new Error("offline");
+          const j = await r.json();
+          if (j.configured === false) {
+            $("#setup-warn").style.display = "block";
+            $("#setup-warn").innerHTML = "⚠ Chưa cài biến môi trường <code>ADMIN_PASSWORD</code> trên Vercel. Hãy vào <strong>Vercel → Settings → Environment Variables</strong> thêm <code>ADMIN_PASSWORD</code> (≥ 8 ký tự) rồi Redeploy.";
+          }
+          if (j.authenticated) {
+            loginView.style.display = "none";
+            portalView.style.display = "block";
+            await loadLiveConfig();
+            return;
+          }
+        } catch {
+          $("#setup-warn").style.display = "block";
+          $("#setup-warn").textContent = "ℹ Cổng đăng nhập bảo mật chỉ kích hoạt khi chạy trên máy chủ Vercel (có API /api/admin-auth).";
+        }
+        loginView.style.display = "grid";
+        portalView.style.display = "none";
+      }
+
+      $("#login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const err = $("#login-err"), btn = $("#login-btn");
+        err.style.display = "none";
+        btn.disabled = true;
+        try {
+          const r = await fetch("/api/admin-auth", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password: $("#adm-pw").value })
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            err.textContent = j.error || `Đăng nhập thất bại (HTTP ${r.status}).`;
+            err.style.display = "block";
+          } else {
+            $("#adm-pw").value = "";
+            loginView.style.display = "none";
+            portalView.style.display = "block";
+            await loadLiveConfig();
+          }
+        } catch {
+          err.textContent = "Không kết nối được /api/admin-auth. Vui lòng truy cập trên tên miền Vercel đã triển khai.";
+          err.style.display = "block";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      $("#logout-btn").addEventListener("click", async () => {
+        try { await fetch("/api/admin-auth", { method: "DELETE", credentials: "same-origin" }); } catch {}
+        portalView.style.display = "none";
+        loginView.style.display = "grid";
+      });
+
+      $("#publish-btn").addEventListener("click", async () => {
+        const msg = $("#pub-msg"), btn = $("#publish-btn");
+        msg.style.display = "none";
+        btn.disabled = true;
+        try {
+          const payload = readForm();
+          const r = await fetch("/api/config", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const j = await r.json().catch(() => ({}));
+          if (r.status === 401) {
+            portalView.style.display = "none";
+            loginView.style.display = "grid";
+            $("#login-err").textContent = j.error || "Phiên đăng nhập đã hết hạn.";
+            $("#login-err").style.display = "block";
+            return;
+          }
+          if (j.ok) {
+            msg.className = "alert alert--ok";
+            msg.textContent = j.instant
+              ? "✓ ĐÃ PHÁT SÓNG TỨC THÌ (< 1 giây)! 100% khách truy cập website đã thấy cấu hình mới."
+              : "✓ Đã cập nhật lên GitHub (public/season-config.json)! Vercel sẽ tự xuất bản sau ~20 giây.";
+          } else {
+            msg.className = "alert alert--warn";
+            msg.textContent = j.message || "Chưa kết nối Upstash Redis / GITHUB_TOKEN. Vui lòng dùng nút 'Tải season-config.json' bên cạnh.";
+          }
+          msg.style.display = "block";
+        } catch {
+          msg.className = "alert alert--err";
+          msg.textContent = "Lỗi kết nối máy chủ. Bạn có thể bấm 'Tải season-config.json' để upload thủ công lên GitHub.";
+          msg.style.display = "block";
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      $("#download-btn").addEventListener("click", () => {
+        const txt = JSON.stringify(readForm(), null, 2);
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([txt], { type: "application/json;charset=utf-8" }));
+        a.download = "season-config.json";
+        a.click();
+      });
+
+      checkSession();
+    })();
+  </script>
+</body>
+</html>

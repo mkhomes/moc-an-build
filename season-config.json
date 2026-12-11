@@ -1,0 +1,32 @@
+{
+  "mode": "auto",
+  "noel": {
+    "startMonth": 12,
+    "startDay": 10,
+    "endMonth": 12,
+    "endDay": 26
+  },
+  "tetWindows": [
+    ["2026-02-02", "2026-03-03"],
+    ["2027-01-22", "2027-02-20"],
+    ["2028-01-11", "2028-02-09"],
+    ["2029-01-29", "2029-02-27"],
+    ["2030-01-19", "2030-02-17"]
+  ],
+  "noelText": "🎄 Giáng Sinh MK-XDNHA (10/12 – 26/12): Khóa đơn giá vật tư 2026 · Miễn phí Thiết kế 3D & Xin GPXD · Giảm 5% sửa nhà đón Tết!",
+  "tetText": "🧧 Khai Xuân MK-XDNHA: Lì xì 15 – 35 Triệu cho hợp đồng động thổ đầu năm + Tặng Thiết kế 3D & Quà bàn giao!",
+  "promoPanel": {
+    "mode": "off",
+    "autoOpen": true,
+    "delayMs": 1500,
+    "repeatEverySec": 30,
+    "peekDurationSec": 8,
+    "fabLabel": "Ưu Đãi Xây Nhà",
+    "title": "Ưu Đãi Xây Nhà MK-XDNHA — Tiết Kiệm Tới 35 Triệu",
+    "slotsText": "Còn 4/10 suất ưu đãi trong tháng",
+    "code": "MK-UDAI2026",
+    "offer1": "Miễn 100% Thiết kế 3D + Xin GPXD + Quà bàn giao trị giá tới 35 Triệu",
+    "offer2": "Miễn 50% Thiết kế + Tặng hồ sơ kết cấu & dự toán chi tiết + BH 5 năm",
+    "offer3": "Giảm ngay 5% hợp đồng sửa nhà, chống thấm + Khảo sát miễn phí TP.HCM"
+  }
+}

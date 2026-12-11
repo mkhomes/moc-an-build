@@ -5,12 +5,20 @@
       "destination": "/index.html"
     },
     {
+      "source": "/thu-vien-cong-trinh",
+      "destination": "/thu-vien-cong-trinh.html"
+    },
+    {
       "source": "/studio-3d-webgl",
       "destination": "/studio-3d-webgl.html"
     },
     {
       "source": "/nha-vuon-mai-thai-mai-nhat",
       "destination": "/nha-vuon-mai-thai-mai-nhat.html"
+    },
+    {
+      "source": "/tra-cuu-vat-tu",
+      "destination": "/tra-cuu-vat-tu.html"
     },
     {
       "source": "/phong-cach-thiet-ke-nha-pho",
@@ -47,9 +55,22 @@
     {
       "source": "/ky-thuat-chong-tham-lat-gach-son-hieu-ung",
       "destination": "/ky-thuat-chong-tham-lat-gach-son-hieu-ung.html"
+    },
+    {
+      "source": "/mk-portal",
+      "destination": "/mk-portal.html"
     }
   ],
   "headers": [
+    {
+      "source": "/mk-portal(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
@@ -63,5 +84,6 @@
         }
       ]
     }
-  ]
+  ],
+  "outputDirectory": "public"
 }
