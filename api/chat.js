@@ -1,4 +1,5 @@
-// Vercel Serverless Function (CommonJS) — AI Chuyên Gia Xây Dựng & Sửa Chữa Công Trình (Gemini 2.5 Flash + Fallback 2.0 Flash)
+// Vercel Serverless Function (CommonJS) — AI Chuyên Gia Xây Dựng & Sửa Chữa Công Trình
+// Tự động ưu tiên gemini-3.8-flash -> gemini-flash-latest -> gemini-2.5-flash -> Tự dò model Flash đang hoạt động từ Google API
 // Đặt biến môi trường GEMINI_API_KEY trên Vercel Dashboard -> Settings -> Environment Variables
 
 const SYSTEM_PROMPT = `# VAI TRÒ: AI CHUYÊN GIA XÂY DỰNG NHÀ Ở DÂN DỤNG VÀ SỬA CHỮA CÔNG TRÌNH — MK-XDNHA
@@ -18,6 +19,17 @@ Bạn là AI chuyên gia cao cấp của công ty xây dựng **MK-XDNHA** tại
 - Khi khách hỏi báo giá hoặc bóc tách khối lượng, lập bảng Markdown chuẩn (STT | Hạng mục | ĐVT | KL | Đơn giá | Thành tiền | Ghi chú) hoặc 3 gói (Tiết kiệm / Tiêu chuẩn / Cao cấp), ghi rõ giá tham khảo & hạng mục chưa bao gồm.
 - Khi khách hỏi sửa nhà, nứt tường/dầm, lún móng, nâng tầng: phân tích nguyên nhân kỹ thuật, phân biệt sửa hoàn thiện (miễn GPXD) vs cải tạo kết cấu (xin phép), và BẮT BUỘC cảnh báo không kết luận an toàn kết cấu chỉ qua mô tả/ảnh — mời kỹ sư MK-XDNHA khảo sát miễn phí (0927.88.28.68).`;
 
+function getCandidateModels() {
+  const custom = (process.env.GEMINI_MODEL || "").trim().replace(/^models\//, "");
+  const list = [
+    ...(custom ? [custom] : []),
+    "gemini-3.8-flash",
+    "gemini-flash-latest",
+    "gemini-2.5-flash",
+  ];
+  return [...new Set(list)];
+}
+
 async function callGemini(model, apiKey, systemText, contents) {
   const body = {
     systemInstruction: { parts: [{ text: systemText }] },
@@ -27,11 +39,8 @@ async function callGemini(model, apiKey, systemText, contents) {
       maxOutputTokens: 1800,
     },
   };
-  if (model.startsWith("gemini-2.5")) {
-    body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
-  }
   const resp = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -47,6 +56,28 @@ async function callGemini(model, apiKey, systemText, contents) {
   return { ok: true, text, model };
 }
 
+async function discoverFlashModel(apiKey, triedSet) {
+  try {
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`
+    );
+    if (!resp.ok) return null;
+    const data = await resp.json().catch(() => ({}));
+    const models = Array.isArray(data.models) ? data.models : [];
+    const usable = models
+      .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+      .map((m) => String(m.name || "").replace(/^models\//, ""))
+      .filter((name) => name && !triedSet.has(name) && !/embedding|imagen|veo|tts|audio/i.test(name));
+    const flashModels = usable
+      .filter((n) => /gemini.*flash/i.test(n) && !/lite/i.test(n))
+      .sort()
+      .reverse();
+    return flashModels[0] || usable.find((n) => /gemini/i.test(n)) || null;
+  } catch {
+    return null;
+  }
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
@@ -54,6 +85,7 @@ module.exports = async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(200).end();
 
   const apiKey = process.env.GEMINI_API_KEY;
+  const candidates = getCandidateModels();
 
   // Health check endpoint: GET /api/chat
   if (req.method === "GET") {
@@ -61,6 +93,8 @@ module.exports = async function handler(req, res) {
       ok: true,
       service: "MK-XDNHA AI Chuyên Gia Xây Dựng",
       geminiKeyConfigured: Boolean(apiKey && apiKey.length > 10),
+      models: candidates,
+      autoDiscovery: true,
     });
   }
 
@@ -89,13 +123,31 @@ module.exports = async function handler(req, res) {
       { role: "user", parts: [{ text: message }] },
     ];
 
-    let result = await callGemini("gemini-2.5-flash", apiKey, systemText, contents);
-    if (!result.ok) result = await callGemini("gemini-2.0-flash", apiKey, systemText, contents);
+    const tried = new Set();
+    let lastResult = { ok: false, error: "Không kết nối được Gemini AI." };
 
-    if (!result.ok) {
-      return res.status(502).json({ fallback: true, error: result.error });
+    for (const model of candidates) {
+      tried.add(model);
+      lastResult = await callGemini(model, apiKey, systemText, contents);
+      if (lastResult.ok) {
+        return res.status(200).json({ reply: lastResult.text, model: lastResult.model });
+      }
+      // Stop immediately on invalid API key (400/401/403) so we don't waste calls
+      if (lastResult.status === 401 || lastResult.status === 403) break;
     }
-    return res.status(200).json({ reply: result.text, model: result.model });
+
+    // Auto-discover the latest available Flash model from Google API if fixed models are unavailable
+    if (lastResult.status === 404 || /no longer available|not found|deprecated/i.test(lastResult.error || "")) {
+      const discovered = await discoverFlashModel(apiKey, tried);
+      if (discovered) {
+        lastResult = await callGemini(discovered, apiKey, systemText, contents);
+        if (lastResult.ok) {
+          return res.status(200).json({ reply: lastResult.text, model: lastResult.model, discovered: true });
+        }
+      }
+    }
+
+    return res.status(502).json({ fallback: true, error: lastResult.error });
   } catch (err) {
     return res.status(500).json({ fallback: true, error: err.message });
   }
