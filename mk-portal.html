@@ -154,7 +154,37 @@
           <div class="field"><label for="pp-o3">Gói 3 — Cải Tạo &amp; Sửa Chữa</label><input id="pp-o3" class="inp" /></div>
         </div>
 
-        <!-- 3. PUBLISH ACTIONS -->
+        <!-- 3. FIRECRAWL DATA SCRAPER & AI MARKET INTEL -->
+        <div class="card" style="display:grid;gap:0.9rem">
+          <div>
+            <span class="mono">3. FIRECRAWL CÀO DỮ LIỆU THỊ TRƯỜNG &amp; BÀI VIẾT TỰ ĐỘNG</span>
+            <h2 style="font-size:1.2rem;margin-top:0.2rem">Cào báo giá vật liệu / bài kỹ thuật &amp; chuẩn hóa bằng Gemini 3.8 Flash</h2>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="fc-mode">Chế độ Firecrawl</label>
+              <select id="fc-mode" class="sel">
+                <option value="scrape">Cào từ 1 đường dẫn URL cụ thể</option>
+                <option value="search">Tìm &amp; tổng hợp theo từ khóa thị trường</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fc-input">URL hoặc Từ khóa cần cào</label>
+              <input id="fc-input" class="inp" placeholder="VD: https://... hoặc 'giá thép Hòa Phát TP.HCM 2026'" />
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.55rem">
+            <button type="button" id="fc-run-btn" class="btn">🕷 Cào &amp; Tóm tắt bằng AI</button>
+            <button type="button" id="fc-pub-btn" class="btn btn--out" style="display:none">🚀 Lưu vào Bản tin &amp; Nạp kiến thức AI</button>
+          </div>
+          <div id="fc-msg" class="alert" style="display:none"></div>
+          <div id="fc-preview" style="display:none;gap:0.55rem">
+            <input id="fc-title" class="inp" placeholder="Tiêu đề bản tin…" />
+            <textarea id="fc-summary" rows="5" class="inp" style="resize:vertical"></textarea>
+          </div>
+        </div>
+
+        <!-- 4. PUBLISH ACTIONS -->
         <div class="card" style="display:grid;gap:0.85rem">
           <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center">
             <button type="button" id="publish-btn" class="btn">🚀 Phát sóng ngay cho 100% khách hàng</button>
@@ -339,6 +369,58 @@
         a.href = URL.createObjectURL(new Blob([txt], { type: "application/json;charset=utf-8" }));
         a.download = "season-config.json";
         a.click();
+      });
+
+      let fcLastUrl = "";
+      $("#fc-run-btn").addEventListener("click", async () => {
+        const mode = $("#fc-mode").value, val = $("#fc-input").value.trim();
+        const msg = $("#fc-msg"), btn = $("#fc-run-btn");
+        msg.style.display = "none";
+        if (!val) { msg.className = "alert alert--err"; msg.textContent = "Vui lòng nhập URL hoặc từ khóa."; msg.style.display = "block"; return; }
+        btn.disabled = true; btn.textContent = "⏳ Firecrawl đang cào & AI đang tóm tắt…";
+        try {
+          const payload = mode === "scrape" ? { action: "scrape", url: val } : { action: "search", query: val };
+          const r = await fetch("/api/firecrawl", {
+            method: "POST", credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || !j.ok) {
+            msg.className = "alert alert--err"; msg.textContent = j.error || `Lỗi Firecrawl (HTTP ${r.status})`; msg.style.display = "block";
+          } else {
+            fcLastUrl = j.sourceUrl || val;
+            $("#fc-title").value = j.title || val;
+            $("#fc-summary").value = j.summary || "";
+            $("#fc-preview").style.display = "grid";
+            $("#fc-pub-btn").style.display = "inline-flex";
+            msg.className = "alert alert--ok";
+            msg.textContent = "✓ Đã cào & tóm tắt xong bằng Gemini 3.8 Flash! Anh/chị có thể sửa nhẹ rồi bấm 'Lưu vào Bản tin'.";
+            msg.style.display = "block";
+          }
+        } catch {
+          msg.className = "alert alert--err"; msg.textContent = "Không kết nối được /api/firecrawl."; msg.style.display = "block";
+        } finally {
+          btn.disabled = false; btn.textContent = "🕷 Cào & Tóm tắt bằng AI";
+        }
+      });
+
+      $("#fc-pub-btn").addEventListener("click", async () => {
+        const msg = $("#fc-msg"), btn = $("#fc-pub-btn");
+        btn.disabled = true;
+        try {
+          const r = await fetch("/api/firecrawl", {
+            method: "POST", credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "publish", title: $("#fc-title").value, summary: $("#fc-summary").value, sourceUrl: fcLastUrl })
+          });
+          const j = await r.json().catch(() => ({}));
+          msg.className = j.ok ? "alert alert--ok" : "alert alert--err";
+          msg.textContent = j.ok ? `✓ Đã lưu vào hệ thống dữ liệu sống Upstash Redis (${j.total} bản tin)!` : (j.error || "Lưu thất bại.");
+          msg.style.display = "block";
+        } catch {
+          msg.className = "alert alert--err"; msg.textContent = "Lỗi kết nối máy chủ."; msg.style.display = "block";
+        } finally { btn.disabled = false; }
       });
 
       checkSession();

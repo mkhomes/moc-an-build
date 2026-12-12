@@ -59,6 +59,10 @@
     {
       "source": "/mk-portal",
       "destination": "/mk-portal.html"
+    },
+    {
+      "source": "/mau-thiet-ke",
+      "destination": "/mau-thiet-ke.html"
     }
   ],
   "headers": [

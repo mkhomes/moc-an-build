@@ -805,6 +805,23 @@
       background: var(--card); text-align: center; font-weight: 800; letter-spacing: 0.08em; color: var(--cta);
     }
 
+    /* Mobile-First Polish (360px - 430px, iOS safe-area, anti-zoom, horizontal chips) */
+    html, body { overflow-x: clip; }
+    @media (max-width: 767px) {
+      body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+      .mobile-bar { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+      input, select, textarea, .f-inp, .f-sel { font-size: 16px !important; }
+      .filter-row, .chips {
+        flex-wrap: nowrap !important; overflow-x: auto !important;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 6px;
+      }
+      .filter-row .chip, .chips .chip { flex: 0 0 auto; scroll-snap-align: start; min-height: 44px; }
+      .ai-fab { bottom: calc(4.85rem + env(safe-area-inset-bottom)); left: 0.75rem; min-height: 44px; }
+      .promo-fab, .promo-peek { bottom: calc(4.85rem + env(safe-area-inset-bottom)); right: 0.75rem; }
+      .ai-drawer { left: 0.5rem; right: 0.5rem; width: auto !important; bottom: calc(5.2rem + env(safe-area-inset-bottom)); max-height: 76vh; }
+      .hero-ed__dock { max-width: 100%; }
+    }
+
   </style>
   <script src="/mk-images.js"></script>
 </head>
@@ -2250,21 +2267,25 @@
         if (!list.length) { grid.innerHTML = `<p style="color:var(--muted)">Chưa có mẫu nhà khớp bộ lọc này.</p>`; return; }
         list.forEach((it, i) => {
           const el = document.createElement("article"); el.className = "gal-card"; el.tabIndex = 0;
-          el.innerHTML = `<div class="gal-card__media"><img src="${RENDERS[it.id] || ""}" alt="${it.title}" loading="lazy"/></div>
+          el.innerHTML = `<div class="gal-card__media"><img src="${RENDERS[it.id] || ""}" alt="${it.title}" loading="lazy" decoding="async"/></div>
             <div class="gal-card__body">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem"><span class="mono" style="color:var(--cta);font-size:0.68rem">${it.badge || "MK-XDNHA"}</span><strong style="color:var(--cta);font-size:0.9rem;white-space:nowrap;flex-shrink:0">${it.price}</strong></div>
               <h3 style="font-size:1rem;line-height:1.3;margin:0">${it.title}</h3>
               <div style="font-size:0.82rem;color:var(--muted)">${it.meta}</div>
               <div class="gal-specs">${(it.specs || []).map((s) => `<span class="gal-spec">${s}</span>`).join("")}</div>
-              <div class="gal-foot"><span style="font-size:0.76rem;color:var(--muted)">Xem ảnh lớn ↗</span><button type="button" class="gal-link gal-ask">Báo giá mẫu này →</button></div>
+              <div class="gal-foot"><button type="button" class="gal-link gal-zoom" style="background:transparent;border:0;color:var(--muted);font-size:0.76rem;cursor:pointer;padding:0">🔍 Phóng to</button><span class="gal-link" style="font-weight:700;color:var(--cta)">Xem chi tiết &amp; AI tư vấn →</span></div>
             </div>`;
-          el.querySelector(".gal-ask").addEventListener("click", (ev) => {
-            ev.stopPropagation();
-            toggleAI(true);
-            sendAI(`Tư vấn & lập báo giá tham khảo cho mẫu: ${it.title} (${it.meta})`);
-          });
-          el.addEventListener("click", () => openLb(list, i));
-          el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(list, i); } });
+          const goDetail = () => {
+            const url = `/mau-thiet-ke?id=${encodeURIComponent(it.id)}`;
+            if (location.protocol.startsWith("http")) {
+              location.href = (location.hostname === "localhost" || location.hostname === "127.0.0.1") ? `/mau-thiet-ke.html?id=${encodeURIComponent(it.id)}` : url;
+            } else {
+              openLb(list, i);
+            }
+          };
+          el.querySelector(".gal-zoom").addEventListener("click", (ev) => { ev.stopPropagation(); openLb(list, i); });
+          el.addEventListener("click", goDetail);
+          el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goDetail(); } });
           grid.appendChild(el);
         });
       };
