@@ -34,22 +34,28 @@ function getRedisCreds() {
 }
 
 async function redisGet(creds) {
-  const r = await fetch(`${creds.url}/get/${encodeURIComponent(REDIS_KEY)}`, {
-    headers: { Authorization: `Bearer ${creds.token}` }
+  const r = await fetch(creds.url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${creds.token}`, "Content-Type": "application/json" },
+    body: JSON.stringify(["GET", REDIS_KEY])
   });
   if (!r.ok) return null;
   const j = await r.json();
-  if (!j || !j.result) return null;
-  return typeof j.result === "string" ? JSON.parse(j.result) : j.result;
+  if (!j || j.error || !j.result) return null;
+  const parsed = typeof j.result === "string" ? JSON.parse(j.result) : j.result;
+  return parsed && typeof parsed === "object" ? Object.assign({}, parsed, { _source: "redis" }) : null;
 }
 
 async function redisSet(creds, payload) {
-  const r = await fetch(`${creds.url}/set/${encodeURIComponent(REDIS_KEY)}`, {
+  const r = await fetch(creds.url, {
     method: "POST",
     headers: { Authorization: `Bearer ${creds.token}`, "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(["SET", REDIS_KEY, JSON.stringify(payload)])
   });
-  if (!r.ok) throw new Error(`Redis HTTP ${r.status}`);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || (j && j.error)) {
+    throw new Error((j && j.error) || `Redis HTTP ${r.status}`);
+  }
 }
 
 async function githubSave(payload) {
