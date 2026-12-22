@@ -172,7 +172,12 @@
     .nav a:hover { color: var(--cta); }
     .header__right { display: flex; align-items: center; gap: 0.55rem; }
     .icon-btn { width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--card); display: grid; place-items: center; cursor: pointer; }
-    @media (min-width: 1024px) { .nav { display: block; } }
+    .mobile-nav-btn { display: grid; }
+    .mobile-nav-drawer { display: none; position: fixed; inset: 68px 0 0 0; z-index: 59; background: color-mix(in srgb, var(--bg) 97%, transparent); backdrop-filter: blur(14px); padding: 1.15rem; overflow-y: auto; border-top: 1px solid var(--line); }
+    .mobile-nav-drawer.is-open { display: block; }
+    .mobile-nav-drawer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+    .mobile-nav-drawer a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0.7rem 1rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-weight: 700; color: var(--ink); }
+    @media (min-width: 1024px) { .nav { display: block; } .mobile-nav-btn, .mobile-nav-drawer { display: none !important; } }
 
     /* HERO & TRUST */
     /* Full-Bleed Editorial Architecture Hero 2026 */
@@ -345,7 +350,7 @@
     .gal-card { border-radius: var(--r); border: 1px solid var(--line); background: var(--card); overflow: hidden; cursor: zoom-in; transition: transform 0.22s var(--ease); }
     .gal-card:hover { transform: translateY(-3px); }
     .gal-card__media { position: relative; overflow: hidden; }
-    .gal-card img { width: 100%; height: 220px; object-fit: cover; transition: transform .35s ease; }
+    .gal-card img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center 25%; transition: transform .35s ease; }
     .gal-card:hover img { transform: scale(1.04); }
     .gal-badge { position: absolute; top: 0.65rem; left: 0.65rem; padding: 0.25rem 0.62rem; border-radius: 999px; background: rgba(16,42,32,0.86); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; backdrop-filter: blur(6px); }
     .gal-card__body { padding: 1.05rem 1.15rem 1.1rem; display: grid; gap: 0.55rem; }
@@ -375,7 +380,8 @@
     .compare__after { clip-path: inset(0 0 0 50%); }
     .compare__line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: rgba(255,255,255,0.95); box-shadow: 0 0 12px rgba(0,0,0,0.35); pointer-events: none; }
     .compare__knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; background: var(--cta); color: #fff; border: 2.5px solid #fff; box-shadow: 0 8px 24px rgba(16,42,32,0.35); display: grid; place-items: center; font-weight: 700; font-size: 13px; letter-spacing: -1px; pointer-events: none; }
-    .cmp-tag { position: absolute; top: 1rem; padding: 0.38rem 0.8rem; border-radius: 999px; background: rgba(16,32,26,0.78); backdrop-filter: blur(8px); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; border: 1px solid rgba(255,255,255,0.18); }
+    .cmp-legend-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.65rem 1rem; border-top: 1px solid var(--line); background: var(--card); }
+    .cmp-tag { display: inline-flex; align-items: center; padding: 0.34rem 0.78rem; border-radius: 999px; background: var(--forest); color: #fff; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; }
     .ed-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.85rem 1.25rem; border-top: 1px solid var(--line); background: var(--bg-warm); }
     .ed-presets { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .ed-preset { padding: 0.34rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
@@ -845,6 +851,7 @@
       </a>
       <nav class="nav" aria-label="Điều hướng chính">
         <ul>
+          <li><a href="/xu-huong-thiet-ke-2027">Xu hướng 2027</a></li>
           <li><a href="#du-an">Dự án</a></li>
           <li><a href="/phong-cach-thiet-ke-nha-pho">Phong cách</a></li>
           <li><a href="#du-toan">Tính dự toán</a></li>
@@ -858,9 +865,23 @@
       <div class="header__right">
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Đổi chế độ Sáng / Tối">◐</button>
         <a href="#du-toan" class="btn" style="min-height:40px;padding:0.4rem 0.95rem;font-size:0.86rem">Tính dự toán ngay</a>
+        <button type="button" class="icon-btn mobile-nav-btn" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Mở menu điều hướng di động">☰</button>
       </div>
     </div>
   </header>
+
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Menu điều hướng di động">
+    <ul>
+      <li><a href="/xu-huong-thiet-ke-2027">Xu hướng Thiết kế 2027 &amp; 12 Hạng mục phụ <span>★</span></a></li>
+      <li><a href="/thu-vien-cong-trinh">Thư viện Công trình Thực tế <span>→</span></a></li>
+      <li><a href="/tra-cuu-vat-tu">Tra cứu 30 Hạng mục Vật tư <span>→</span></a></li>
+      <li><a href="/phong-cach-thiet-ke-nha-pho">Phong cách Thiết kế Nhà phố <span>→</span></a></li>
+      <li><a href="/nha-vuon-mai-thai-mai-nhat">Nhà vườn Mái Thái &amp; Mái Nhật <span>→</span></a></li>
+      <li><a href="/sua-nha-cai-tao-hoc-mon">Cải tạo &amp; Nâng tầng Hóc Môn <span>→</span></a></li>
+      <li><a href="#du-toan" class="mobile-drawer-link">Tính Dự Toán 2D/3D Nhanh <span>↓</span></a></li>
+      <li><a href="#du-an" class="mobile-drawer-link">Xem 35+ Mẫu Nhà Đẹp <span>↓</span></a></li>
+    </ul>
+  </nav>
 
   <main id="main-content">
     <!-- 2. FULL-BLEED EDITORIAL ARCHITECTURE HERO -->
@@ -1174,10 +1195,13 @@
           <div class="compare" id="compare-box" tabindex="0" aria-label="Thanh trượt đối chiếu bản vẽ 3D và thực tế bàn giao">
             <img id="cmp-before" src="" alt="Bản vẽ phối cảnh 3D thiết kế nhà phố MK-XDNHA" />
             <img id="cmp-after" class="compare__after" src="" alt="Ảnh thực tế bàn giao công trình MK-XDNHA" />
-            <span class="cmp-tag" style="left:1rem">PHỐI CẢNH 3D THIẾT KẾ</span>
-            <span class="cmp-tag" style="right:1rem">THỰC TẾ BÀN GIAO</span>
             <div class="compare__line" id="cmp-line"></div>
             <div class="compare__knob" id="cmp-knob">◄│►</div>
+          </div>
+
+          <div class="cmp-legend-bar" aria-label="Chú thích đối chiếu ảnh bên trái và bên phải">
+            <span class="cmp-tag">◄ TRÁI: PHỐI CẢNH 3D THIẾT KẾ</span>
+            <span class="cmp-tag">PHẢI: THỰC TẾ BÀN GIAO ►</span>
           </div>
 
           <div class="ed-bar">
@@ -1627,7 +1651,7 @@
   </div>
 
   <script>
-    const RENDERS = {"hero": window.MK_IMG.img_01, "indochine": window.MK_IMG.img_02, "tropical": window.MK_IMG.img_03, "breeze": window.MK_IMG.img_04, "dusk": window.MK_IMG.img_05, "living": window.MK_IMG.img_06, "kitchen": window.MK_IMG.img_07, "bedroom": window.MK_IMG.img_08, "rooftop": window.MK_IMG.img_09, "bath": window.MK_IMG.img_10, "site": window.MK_IMG.img_11, "studio": window.MK_IMG.img_12, "cmp3d": window.MK_IMG.img_13, "cmp3d_indo": window.MK_IMG.img_14, "cmp3d_trop": window.MK_IMG.img_15, "acrylic_kitchen": window.MK_IMG.img_16, "tiling": window.MK_IMG.img_17, "pool": window.MK_IMG.img_18, "paint": window.MK_IMG.img_19, "waterproof": window.MK_IMG.img_20, "mep": window.MK_IMG.img_21, "stair": window.MK_IMG.img_22, "wardrobe": window.MK_IMG.img_23, "np_neo": window.MK_IMG.img_24, "np_shop": window.MK_IMG.img_25, "np_4m": window.MK_IMG.img_26, "np_curve": window.MK_IMG.img_27, "cap4_thai": window.MK_IMG.img_28, "vuon_nhat": window.MK_IMG.img_29, "bt_nhat_2t": window.MK_IMG.img_30, "np_thai_3t": window.MK_IMG.img_31, "vn_chdv": window.MK_IMG.img_32, "vn_mong": window.MK_IMG.img_33, "vn_betong": window.MK_IMG.img_34, "vn_xay": window.MK_IMG.img_35, "vn_nang": window.MK_IMG.img_36, "vn_kysu": window.MK_IMG.img_37, "vn_tho": window.MK_IMG.img_38, "vn_cong": window.MK_IMG.img_39, "vn_wc": window.MK_IMG.img_40};
+    const RENDERS = {"hero": window.MK_IMG.img_01, "indochine": window.MK_IMG.img_02, "tropical": window.MK_IMG.img_03, "breeze": window.MK_IMG.img_04, "dusk": window.MK_IMG.img_05, "living": window.MK_IMG.img_06, "kitchen": window.MK_IMG.img_07, "bedroom": window.MK_IMG.img_08, "rooftop": window.MK_IMG.img_09, "bath": window.MK_IMG.img_10, "site": window.MK_IMG.img_11, "studio": window.MK_IMG.img_12, "cmp3d": window.MK_IMG.img_13, "cmp3d_indo": window.MK_IMG.img_14, "cmp3d_trop": window.MK_IMG.img_15, "acrylic_kitchen": window.MK_IMG.img_16, "tiling": window.MK_IMG.img_17, "pool": window.MK_IMG.img_18, "paint": window.MK_IMG.img_19, "waterproof": window.MK_IMG.img_20, "mep": window.MK_IMG.img_21, "stair": window.MK_IMG.img_22, "wardrobe": window.MK_IMG.img_23, "np_neo": window.MK_IMG.img_24, "np_shop": window.MK_IMG.img_25, "np_4m": window.MK_IMG.img_26, "np_curve": window.MK_IMG.img_27, "cap4_thai": window.MK_IMG.img_28, "vuon_nhat": window.MK_IMG.img_29, "bt_nhat_2t": window.MK_IMG.img_30, "np_thai_3t": window.MK_IMG.img_31, "vn_chdv": window.MK_IMG.img_32, "vn_mong": window.MK_IMG.img_33, "vn_betong": window.MK_IMG.img_34, "vn_xay": window.MK_IMG.img_35, "vn_nang": window.MK_IMG.img_36, "vn_kysu": window.MK_IMG.img_37, "vn_tho": window.MK_IMG.img_38, "vn_cong": window.MK_IMG.img_39, "vn_wc": window.MK_IMG.img_40, "bep_inox_kinh": window.MK_IMG.img_54, "tu_ao_slim": window.MK_IMG.img_55, "op_than_tre": window.MK_IMG.img_56};
     (() => {
       const _memStore = {};
       const safeStore = {
@@ -1643,6 +1667,20 @@
       $("#theme-toggle").addEventListener("click", () => {
         document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       });
+      const _mobBtn = $("#mobile-menu-toggle");
+      const _mobDrawer = $("#mobile-nav-drawer");
+      if (_mobBtn && _mobDrawer) {
+        const _setMobDrawer = (open) => {
+          _mobDrawer.classList.toggle("is-open", open);
+          _mobBtn.setAttribute("aria-expanded", String(open));
+          _mobBtn.textContent = open ? "✕" : "☰";
+        };
+        _mobBtn.addEventListener("click", () => _setMobDrawer(!_mobDrawer.classList.contains("is-open")));
+        $$(".mobile-drawer-link").forEach((a) => a.addEventListener("click", () => _setMobDrawer(false)));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && _mobDrawer.classList.contains("is-open")) _setMobDrawer(false);
+        });
+      }
       const HERO_SLIDES = [
         { img: RENDERS.np_shop, title: "Nhà phố 1 Mặt tiền 5 Tầng Kết hợp Kinh doanh", meta: "TP.HCM · 5 × 20m · Bàn giao 2026" },
         { img: RENDERS.np_neo, title: "Nhà phố 1 Mặt tiền Tân Cổ Điển 4 Tầng", meta: "Quận 12 · 5 × 18m · 4 tầng" },
@@ -2252,6 +2290,9 @@
         { id: "vn_betong", type: "thi-cong", badge: "Đổ Bê tông tươi", area: "m", floor: "3", bud: "low", price: "Mác 250–300", title: "Đổ Bê Tông Tươi Sàn Dầm Bằng Xe Bơm Cần & Đầm Dùi", meta: "Lấy mẫu nén kiểm định · Bảo dưỡng ẩm 7 ngày", specs: ["Bê tông Mác 250", "Đầm dùi kỹ thuật", "Bảo dưỡng chuẩn"] },
         { id: "vn_xay", type: "thi-cong", badge: "Xây gạch Tuynel", area: "m", floor: "3", bud: "low", price: "Phần thô", title: "Xây Tường Gạch Tuynel 4 Lỗ & Đóng Lưới Chống Nứt", meta: "Mạch vữa đều · Đóng lưới mắt cáo tiếp giáp cột–tường", specs: ["Gạch Tuynel loại 1", "Lưới chống nứt", "Thẳng đứng Laser"] },
         { id: "vn_nang", type: "thi-cong", badge: "Nâng tầng Thép I", area: "m", floor: "3", bud: "low", price: "4,9 tr/m²", title: "Cải Tạo Nâng Tầng Nhà Cũ Bằng Khung Thép I & Cemboard", meta: "Giảm 40% tải móng cũ · Bao che lưới an toàn", specs: ["Khung thép hình I", "Sàn nhẹ Cemboard", "An toàn kết cấu"] },
+  { id: "bep_inox_kinh", type: "noi-that", badge: "Bếp Inox 304 · 2027", area: "m", floor: "3", bud: "mid", price: "7,2 tr/md", title: "Tủ Bếp Inox 304 Cánh Kính & Đá Nung Kết 2027", meta: "Chống nước 100% · Chống mối mọt · Phụ kiện Hafele", specs: ["Thùng Inox 304 CNC", "Cánh kính cường lực", "Mặt đá nung kết"] },
+  { id: "tu_ao_slim", type: "noi-that", badge: "Tủ Áo Slim · 2027", area: "m", floor: "3", bud: "mid", price: "4,5 tr/m²", title: "Tủ Quần Áo Cánh Kính Khung Nhôm Slim & Đèn LED", meta: "Phòng ngủ Master · Kịch trần · Kính sọc trà chống bụi", specs: ["Khung nhôm Slim 16mm", "Kính cường lực trà", "LED cảm biến mở cửa"] },
+  { id: "op_than_tre", type: "thi-cong", badge: "Tấm Ốp Than Tre", area: "m", floor: "3", bud: "low", price: "580k/m²", title: "Thi Công Vách TV Tấm Ốp Sợi Than Tre & Đèn Ray Nam Châm", meta: "Chống ẩm mốc tường · Không mùi Formaldehyde · Bo cong liền mạch", specs: ["Tấm ốp sợi than tre", "Chống ẩm mốc 100%", "Đèn ray nam châm"] },
       ];
       let gT = "all", gA = "all", gF = "all", gB = "all", lbList = PROJECTS, lbIdx = 0;
       const lb = $("#lightbox");

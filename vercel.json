@@ -63,6 +63,10 @@
     {
       "source": "/mau-thiet-ke",
       "destination": "/mau-thiet-ke.html"
+    },
+    {
+      "source": "/xu-huong-thiet-ke-2027",
+      "destination": "/xu-huong-thiet-ke-2027.html"
     }
   ],
   "headers": [
