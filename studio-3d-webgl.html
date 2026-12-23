@@ -209,18 +209,21 @@
 
   <!-- TOP EDITORIAL HUD -->
   <header class="topbar">
-    <a class="brand-pill" href="/" title="Về trang chủ MK-XDNHA">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="26" height="26" viewBox="20 34 140 105" fill="none">
-          <rect x="34" y="74" width="17" height="46" rx="1.5" fill="#245742"/>
-          <rect x="56" y="60" width="17" height="60" rx="1.5" fill="#337A5B"/>
-          <rect x="78" y="46" width="17" height="74" rx="1.5" fill="#48A177"/>
-          <polygon points="99,83 127,46 146,46 117,83 146,120 127,120" fill="#74D3A2"/>
-          <rect x="28" y="126" width="124" height="5" rx="2.5" fill="#48A177"/>
-        </svg>
-      </span>
-      <span><strong>MK-XDNHA</strong><small>Architectural Atelier · 2026</small></span>
-    </a>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <a class="brand-pill" href="/" title="Về trang chủ MK-XDNHA">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="20 34 140 105" fill="none">
+            <rect x="34" y="74" width="17" height="46" rx="1.5" fill="#245742"/>
+            <rect x="56" y="60" width="17" height="60" rx="1.5" fill="#337A5B"/>
+            <rect x="78" y="46" width="17" height="74" rx="1.5" fill="#48A177"/>
+            <polygon points="99,83 127,46 146,46 117,83 146,120 127,120" fill="#74D3A2"/>
+            <rect x="28" y="126" width="124" height="5" rx="2.5" fill="#48A177"/>
+          </svg>
+        </span>
+        <span><strong>MK-XDNHA</strong><small>Architectural Atelier · 2027</small></span>
+      </a>
+      <a id="back-article-pill" class="brand-pill" href="/thu-vien-cong-trinh" style="display:none;padding:10px 14px;font-size:0.8rem;font-weight:700;color:#8CE2B5">← Quay lại bài viết mẫu này</a>
+    </div>
 
     <div class="cam-bar" role="toolbar" aria-label="Chế độ xem và ánh sáng">
       <button type="button" class="pill-btn" data-split="94">100% 3D</button>
@@ -246,6 +249,9 @@
           <button type="button" class="st-btn is-on" data-st="tropical">Nhiệt Đới</button>
           <button type="button" class="st-btn" data-st="indochine">Indochine</button>
           <button type="button" class="st-btn" data-st="modern">Hiện Đại</button>
+          <button type="button" class="st-btn" data-st="curve">Đường Cong</button>
+          <button type="button" class="st-btn" data-st="maithai">Mái Thái</button>
+          <button type="button" class="st-btn" data-st="mainhat">Mái Nhật</button>
         </div>
       </div>
 
@@ -312,7 +318,22 @@
   </div>
 
   <script>
-    const PHOTOS = {"trop_real": window.MK_IMG.img_03, "trop_3d": window.MK_IMG.img_15, "indo_real": window.MK_IMG.img_02, "indo_3d": window.MK_IMG.img_14, "mod_real": window.MK_IMG.img_04, "mod_3d": window.MK_IMG.img_13, "living": window.MK_IMG.img_06, "kitchen": window.MK_IMG.img_07, "bedroom": window.MK_IMG.img_08, "rooftop": window.MK_IMG.img_09, "acrylic_kitchen": window.MK_IMG.img_16, "tiling": window.MK_IMG.img_17, "pool": window.MK_IMG.img_18, "paint": window.MK_IMG.img_19, "waterproof": window.MK_IMG.img_20, "mep": window.MK_IMG.img_21, "stair": window.MK_IMG.img_22, "wardrobe": window.MK_IMG.img_23, "np_neo": window.MK_IMG.img_24, "np_shop": window.MK_IMG.img_25, "np_4m": window.MK_IMG.img_26, "np_curve": window.MK_IMG.img_27};
+    const PHOTOS = {
+      "trop_real": window.MK_IMG.img_03, "trop_3d": window.MK_IMG.img_15,
+      "indo_real": window.MK_IMG.img_02, "indo_3d": window.MK_IMG.img_14,
+      "mod_real": window.MK_IMG.img_04, "mod_3d": window.MK_IMG.img_13,
+      "curve_real": window.MK_IMG.img_27, "curve_3d": window.MK_IMG.img_13,
+      "maithai_real": window.MK_IMG.img_31, "maithai_3d": window.MK_IMG.img_28,
+      "mainhat_real": window.MK_IMG.img_30, "mainhat_3d": window.MK_IMG.img_29,
+      "living": window.MK_IMG.img_06, "kitchen": window.MK_IMG.img_07,
+      "bedroom": window.MK_IMG.img_08, "rooftop": window.MK_IMG.img_09,
+      "acrylic_kitchen": window.MK_IMG.img_16, "tiling": window.MK_IMG.img_17,
+      "pool": window.MK_IMG.img_18, "paint": window.MK_IMG.img_19,
+      "waterproof": window.MK_IMG.img_20, "mep": window.MK_IMG.img_21,
+      "stair": window.MK_IMG.img_22, "wardrobe": window.MK_IMG.img_23,
+      "np_neo": window.MK_IMG.img_24, "np_shop": window.MK_IMG.img_25,
+      "np_4m": window.MK_IMG.img_26, "np_curve": window.MK_IMG.img_27
+    };
     const STYLES = {
       tropical: {
         name: "Nhiệt Đới", add: 0.15, p3d: PHOTOS.trop_3d, preal: PHOTOS.trop_real,
@@ -326,8 +347,23 @@
       },
       modern: {
         name: "Hiện Đại", add: 0, p3d: PHOTOS.mod_3d, preal: PHOTOS.mod_real,
-        title: "Nhà Phố Hiện Đại · Gạch Bông Gió Thông Tầng",
-        sub: "Kéo thanh trượt ◄│► để đối chiếu bản vẽ 3D & ảnh bàn giao thực tế (5×15m · Gò Vấp · Độ khớp 98,8%)"
+        title: "Nhà Phố 3 Tầng · Gạch Bông Gió Trắng & Cửa Vòm",
+        sub: "Kéo thanh trượt ◄│► để đối chiếu bản vẽ 3D & ảnh bàn giao thực tế (5×18m · Gò Vấp · Độ khớp 98,8%)"
+      },
+      curve: {
+        name: "Đường Cong 2027", add: 0.1, p3d: PHOTOS.curve_3d, preal: PHOTOS.curve_real,
+        title: "Nhà Phố 3 Tầng Đường Cong Bo Tròn & Pergola Gỗ 2027",
+        sub: "Phong cách Soft Minimalism 2027 · Bo cong mềm mại, giảm góc cạnh bê tông (5×18m · Hóc Môn)"
+      },
+      maithai: {
+        name: "Mái Thái", add: 0.15, p3d: PHOTOS.maithai_3d, preal: PHOTOS.maithai_real,
+        title: "Nhà Phố & Nhà Vườn Mái Thái Chữ A Giật Cấp",
+        sub: "Đối chiếu Cấp 4 Mái Thái 38° & Nhà phố Mái Thái 3 tầng thoát nước nhanh, chống nóng vượt trội"
+      },
+      mainhat: {
+        name: "Mái Nhật", add: 0.15, p3d: PHOTOS.mainhat_3d, preal: PHOTOS.mainhat_real,
+        title: "Nhà Vườn & Biệt Thự Mái Nhật 1–2 Tầng Hiện Đại",
+        sub: "Mái dốc 24° xòe đều 4 phía, đua mái 1,1m che nắng mưa hoàn hảo cho hiên nhà & sân vườn"
       }
     };
     const SPACES = {
@@ -344,9 +380,9 @@
       waterproof:      { img: PHOTOS.waterproof,      tag: "THI CÔNG CHỐNG THẤM",  title: "Quy Trình Chống Thấm 3 Lớp Sân Thượng & Cổ Ống", sub: "Gia cường lưới thủy tinh bo chân tường cao 20cm, thử nước 48 giờ trước khi lát" },
       mep:             { img: PHOTOS.mep,             tag: "ĐIỆN NƯỚC MEP ÂM",     title: "Thi Công Hệ Thống Điện Cadivi & Ống Nước Bình Minh", sub: "Đi ống thẳng hàng chuẩn bản vẽ hoàn công, thử áp lực đường ống trước khi tô trát" },
       np_neo:          { img: PHOTOS.np_neo,          tag: "NHÀ PHỐ TÂN CỔ ĐIỂN",  title: "Nhà Phố Tân Cổ Điển 4 Tầng · Mặt Tiền 5m", sub: "Phào chỉ thanh lịch, cổng vòm đá tự nhiên & ban công sắt mỹ thuật" },
-      np_shop:         { img: PHOTOS.np_shop,         tag: "SHOPHOUSE 5 TẦNG",     title: "Nhà Phố Shophouse 5 Tầng Kết Hợp Kinh Doanh", sub: "Trệt + Lửng ốp đá Marble đen vân mây, 3 lầu trên ở tiện nghi sang trọng" },
+      np_shop:         { img: PHOTOS.np_shop,         tag: "SHOPHOUSE 5 TẦNG",     title: "Nhà Phố Shophouse 5 Tầng Kinh Doanh Đá Travertine", sub: "Trệt + Lửng kính lớn ốp đá Travertine sáng, 3 lầu trên ở tiện nghi sang trọng" },
       np_4m:           { img: PHOTOS.np_4m,           tag: "NHÀ PHỐ HẺM 4M",       title: "Nhà Phố Mặt Tiền 4m Ban Công Sole Lệch Tầng", sub: "Giải pháp thông gió tối đa cho nhà ống hẹp kết hợp lam sắt & gạch bông gió" },
-      np_curve:        { img: PHOTOS.np_curve,        tag: "ĐƯƠNG ĐẠI ĐƯỜNG CONG", title: "Nhà Phố Đường Cong Bo Tròn 4 Tầng", sub: "Mềm hóa mặt tiền hẹp 4×14m, sơn trắng ngà chống bám bụi & gạch thẻ đất nung" }
+      np_curve:        { img: PHOTOS.np_curve,        tag: "ĐƯƠNG ĐẠI ĐƯỜNG CONG", title: "Nhà Phố 3 Tầng Đường Cong Bo Tròn & Pergola Gỗ 2027", sub: "Mặt tiền 5×18m Hóc Môn · Bo cong Soft Minimal, sơn trắng ngà chống bám bụi & sân thượng Pergola" }
     };
 
     const st = { style: "tropical", space: "facade", w: 5.0, d: 16.0, floors: 3, split: 54 };
@@ -370,7 +406,7 @@
     }
 
     function renderView() {
-      const s = STYLES[st.style];
+      const s = STYLES[st.style] || STYLES.tropical;
       if (st.space === "facade") {
         stage.classList.remove("is-single");
         img3d.src = s.p3d; imgReal.src = s.preal;
@@ -391,7 +427,7 @@
     }
 
     function updateCost() {
-      const s = STYLES[st.style];
+      const s = STYLES[st.style] || STYLES.tropical;
       const land = st.w * st.d;
       const build = st.w * Math.max(8, st.d - 4);
       const yard = Math.max(0, land - build);
@@ -446,6 +482,27 @@
     document.getElementById("in-f").addEventListener("input", (e) => { st.floors = parseInt(e.target.value, 10); document.getElementById("v-f").textContent = `${st.floors} tầng`; updateCost(); });
     document.getElementById("btn-hide").addEventListener("click", () => document.getElementById("panel").classList.add("is-hidden"));
     document.getElementById("btn-show").addEventListener("click", () => document.getElementById("panel").classList.remove("is-hidden"));
+
+    // Read URLSearchParams (?style=...&from=...) on load
+    const urlParams = new URLSearchParams(location.search);
+    const reqStyle = (urlParams.get("style") || "").trim().toLowerCase();
+    const fromId = (urlParams.get("from") || "").trim();
+    if (reqStyle && STYLES[reqStyle]) {
+      st.style = reqStyle;
+      st.space = "facade";
+      document.querySelectorAll("#style-btns .st-btn").forEach((x) => x.classList.toggle("is-on", x.dataset.st === reqStyle));
+      document.querySelectorAll("#space-btns .sp-btn").forEach((x) => x.classList.toggle("is-on", x.dataset.sp === "facade"));
+    } else if (reqStyle && SPACES[reqStyle]) {
+      st.space = reqStyle;
+      document.querySelectorAll("#space-btns .sp-btn").forEach((x) => x.classList.toggle("is-on", x.dataset.sp === reqStyle));
+    }
+    if (fromId) {
+      const backLink = document.getElementById("back-article-pill");
+      if (backLink) {
+        backLink.href = `/mau-thiet-ke?id=${encodeURIComponent(fromId)}`;
+        backLink.style.display = "inline-flex";
+      }
+    }
 
     renderView();
   </script>

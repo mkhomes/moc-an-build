@@ -171,87 +171,187 @@
     .nav a { font-size: 0.9rem; font-weight: 500; color: var(--ink-2); }
     .nav a:hover { color: var(--cta); }
     .header__right { display: flex; align-items: center; gap: 0.55rem; }
-    .icon-btn { width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--card); display: grid; place-items: center; cursor: pointer; }
+    .icon-btn { width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--card); display: grid; place-items: center; cursor: pointer; }
     .mobile-nav-btn { display: grid; }
     .mobile-nav-drawer { display: none; position: fixed; inset: 68px 0 0 0; z-index: 59; background: color-mix(in srgb, var(--bg) 97%, transparent); backdrop-filter: blur(14px); padding: 1.15rem; overflow-y: auto; border-top: 1px solid var(--line); }
     .mobile-nav-drawer.is-open { display: block; }
     .mobile-nav-drawer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
     .mobile-nav-drawer a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0.7rem 1rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-weight: 700; color: var(--ink); }
-    @media (min-width: 1024px) { .nav { display: block; } .mobile-nav-btn, .mobile-nav-drawer { display: none !important; } }
+    .nav a { white-space: nowrap; }
+    @media (min-width: 1025px) { .nav { display: block; } .mobile-nav-btn, .mobile-nav-drawer { display: none !important; } }
 
-    /* HERO & TRUST */
-    /* Full-Bleed Editorial Architecture Hero 2026 */
+    /* HERO & TRUST — LIGHT 3D NEUMORPHISM SPLIT HERO (ZERO TEXT OVER PHOTO) */
     .hero-ed {
-      position: relative; min-height: clamp(540px, 76vh, 680px);
-      display: flex; align-items: center; overflow: hidden;
-      background: #0B1B15; color: #F5F8F6;
-    }
-    .hero-ed__bg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: 65% center;
-      transition: opacity .45s ease, transform 1.2s ease;
-    }
-    .hero-ed__scrim {
-      position: absolute; inset: 0;
-      background: linear-gradient(95deg, rgba(10,27,20,0.92) 0%, rgba(10,27,20,0.74) 44%, rgba(10,27,20,0.22) 76%, rgba(10,27,20,0.38) 100%);
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      padding-block: clamp(1.15rem, 3vw, 2.75rem) clamp(1.5rem, 3.2vw, 2.75rem);
     }
     .hero-ed__in {
-      position: relative; z-index: 2; padding-block: clamp(3rem, 6vw, 4.75rem);
-      display: grid; gap: 1.5rem; align-items: end;
+      position: relative; z-index: 2;
+      display: grid; gap: clamp(1.25rem, 2.8vw, 2.5rem);
+      align-items: center;
+      grid-template-columns: 1fr;
     }
-    @media (min-width: 960px) { .hero-ed__in { grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; } }
-    .hero-ed__copy { display: grid; gap: 1.15rem; max-width: 39rem; }
+    @media (min-width: 768px) {
+      .hero-ed__in { grid-template-columns: 1fr 1.12fr; }
+    }
+    .hero-ed__media {
+      display: grid; gap: 0.75rem;
+      order: -1;
+    }
+    @media (min-width: 768px) {
+      .hero-ed__media { order: 1; }
+    }
+    .hero-ed__frame {
+      padding: 8px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: var(--neu-out);
+    }
+    [data-theme="dark"] .hero-ed__frame { border-color: rgba(255,255,255,0.08); }
+    .hero-ed__photo-well {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-warm);
+      box-shadow: var(--neu-in);
+      padding: 4px;
+    }
+    .hero-ed__img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      object-fit: cover;
+      object-position: center 25%;
+      border-radius: 13px;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+    .hero-ed__dock {
+      display: grid; gap: 0.55rem;
+      padding: 0.9rem 1rem;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.58);
+      box-shadow: var(--neu-sm);
+    }
+    [data-theme="dark"] .hero-ed__dock { border-color: rgba(255,255,255,0.08); }
+    .hero-ed__dock-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.35rem;
+      font-size: 0.74rem; color: var(--muted); font-weight: 700;
+    }
+    .hero-ed__dock-tag { letter-spacing: 0.08em; color: var(--cta); text-transform: uppercase; }
+    .hero-ed__dock strong { font-size: 0.98rem; color: var(--ink); line-height: 1.32; }
+    .hero-ed__pills {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.45rem; margin-top: 0.1rem;
+    }
+    @media (min-width: 520px) {
+      .hero-ed__pills { grid-template-columns: repeat(4, 1fr); }
+    }
+    .hero-ed__pill {
+      min-height: 40px; padding: 0.38rem 0.45rem; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.55);
+      background: var(--card); box-shadow: var(--neu-sm);
+      color: var(--ink); font-size: 0.74rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: 0.16s;
+      text-align: center;
+    }
+    [data-theme="dark"] .hero-ed__pill { border-color: rgba(255,255,255,0.08); }
+    .hero-ed__pill.is-on, .hero-ed__pill:hover {
+      box-shadow: var(--neu-in);
+      color: var(--cta);
+      border-color: rgba(25,89,59,0.32);
+    }
+    .hero-ed__detail-link {
+      display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content;
+      font-size: 0.84rem; font-weight: 700; color: var(--cta);
+      padding-top: 0.2rem;
+    }
+    .hero-ed__detail-link:hover { text-decoration: underline; }
+
+    .hero-ed__copy { display: grid; gap: 0.95rem; max-width: 36rem; }
     .hero-ed__eyebrow {
-      display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content;
-      padding: 0.36rem 0.85rem; border-radius: 999px;
-      background: rgba(82,183,136,0.16); border: 1px solid rgba(116,211,162,0.38);
-      color: #8CE2B5; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 0.45rem; width: fit-content;
+      padding: 0.34rem 0.85rem; border-radius: 999px;
+      background: var(--card); box-shadow: var(--neu-in);
+      color: var(--cta); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
     }
     .hero-ed h1 {
       font-family: "Be Vietnam Pro", system-ui, sans-serif;
-      font-size: clamp(2.05rem, 4.1vw, 3.25rem); font-weight: 800; line-height: 1.14;
-      letter-spacing: -0.028em; color: #FFFFFF; margin: 0;
+      font-size: clamp(1.7rem, 3.5vw, 2.85rem); font-weight: 800; line-height: 1.16;
+      letter-spacing: -0.028em; color: var(--ink); margin: 0;
     }
-    .hero-ed h1 span { color: #8CE2B5; }
-    .hero-ed__lead { font-size: 1.03rem; line-height: 1.65; color: #D7E6DE; margin: 0; max-width: 34rem; }
-    .hero-ed__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.25rem; }
+    .hero-ed h1 span { color: var(--cta); }
+    .hero-ed__lead { font-size: 0.98rem; line-height: 1.62; color: var(--ink-2); margin: 0; max-width: 34rem; }
+    .hero-ed__ctas { display: grid; grid-template-columns: 1fr; gap: 0.65rem; margin-top: 0.2rem; }
+    @media (min-width: 480px) { .hero-ed__ctas { display: flex; flex-wrap: wrap; align-items: center; } }
     .hero-ed__btn-pri {
-      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.82rem 1.45rem;
-      border-radius: 999px; background: #52B788; color: #082016; font-weight: 800; font-size: 0.92rem;
-      text-decoration: none; border: 0; box-shadow: 0 10px 28px rgba(82,183,136,0.34); transition: .18s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 50px; padding: 0.78rem 1.4rem;
+      border-radius: 14px; background: var(--cta); color: #FFFFFF; font-weight: 800; font-size: 0.94rem;
+      text-decoration: none; border: 1px solid rgba(255,255,255,0.22); box-shadow: var(--neu-btn); transition: 0.18s;
     }
-    .hero-ed__btn-pri:hover { background: #74D3A2; transform: translateY(-1px); }
+    .hero-ed__btn-pri:hover { background: var(--cta-hover); transform: translateY(-1px); }
     .hero-ed__btn-sec {
-      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.8rem 1.35rem;
-      border-radius: 999px; background: rgba(255,255,255,0.10); backdrop-filter: blur(10px);
-      color: #FFFFFF; font-weight: 700; font-size: 0.9rem; text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.26); transition: .18s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 50px; padding: 0.78rem 1.35rem;
+      border-radius: 14px; background: var(--card); box-shadow: var(--neu-sm);
+      color: var(--ink); font-weight: 700; font-size: 0.92rem; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.55); transition: 0.18s;
     }
-    .hero-ed__btn-sec:hover { background: rgba(255,255,255,0.18); border-color: #8CE2B5; }
-    .hero-ed__sublink { font-size: 0.84rem; color: #B4D2C2; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; }
-    .hero-ed__sublink:hover { color: #8CE2B5; text-decoration: underline; }
-    .hero-ed__dock {
-      justify-self: end; display: grid; gap: 0.55rem; width: min(360px, 100%);
-      padding: 0.95rem 1.05rem; border-radius: 16px;
-      background: rgba(12,30,22,0.78); backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.18);
-    }
-    @media (max-width: 959px) { .hero-ed__dock { justify-self: start; } }
-    .hero-ed__dock-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: #A6C2B4; }
-    .hero-ed__dock strong { font-size: 0.96rem; color: #fff; }
-    .hero-ed__pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; margin-top: 0.25rem; }
-    .hero-ed__pill {
-      padding: 0.38rem 0.4rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.06); color: #DCEBE3; font-size: 0.72rem; font-weight: 700;
-      cursor: pointer; font-family: inherit; transition: .16s;
-    }
-    .hero-ed__pill.is-on, .hero-ed__pill:hover { background: #52B788; color: #082016; border-color: #52B788; }
+    [data-theme="dark"] .hero-ed__btn-sec { border-color: rgba(255,255,255,0.08); }
+    .hero-ed__btn-sec:hover { color: var(--cta); transform: translateY(-1px); }
+    .hero-ed__sublink { font-size: 0.84rem; color: var(--cta); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; }
+    .hero-ed__sublink:hover { text-decoration: underline; }
 
-    .trust { background: var(--forest); color: var(--forest-ink); padding-block: 1.35rem; }
-    .trust__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
-    @media (min-width: 820px) { .trust__grid { grid-template-columns: repeat(4, 1fr); } }
-    .trust__num { font-size: clamp(1.5rem, 2.4vw, 2.05rem); font-weight: 700; color: #f5c99f; line-height: 1.05; }
-    .trust__lbl { font-size: 0.86rem; color: rgba(246,244,238,0.86); margin-top: 0.2rem; }
+    /* 1-TAP QUICK-ACCESS RAIL */
+    .quick-rail-wrap {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-block: 0.7rem;
+    }
+    .quick-rail {
+      display: flex; align-items: center; gap: 0.55rem;
+      overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding: 4px 2px;
+    }
+    .quick-rail::-webkit-scrollbar { display: none; }
+    .quick-rail__item {
+      flex: 0 0 auto; scroll-snap-align: start;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      min-height: 44px; padding: 0.45rem 0.95rem; border-radius: 999px;
+      background: var(--card); border: 1px solid rgba(255,255,255,0.58);
+      box-shadow: var(--neu-sm); color: var(--ink);
+      font-size: 0.84rem; font-weight: 700; white-space: nowrap;
+      transition: transform 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+    [data-theme="dark"] .quick-rail__item { border-color: rgba(255,255,255,0.08); }
+    .quick-rail__item:hover, .quick-rail__item:active { color: var(--cta); box-shadow: var(--neu-in); }
+    .quick-rail__item--hot { color: var(--cta); border-color: rgba(25,89,59,0.28); }
+
+    /* Calculator Advanced Toggle */
+    .calc-adv {
+      border-radius: 14px; background: var(--bg-warm);
+      border: 1px solid var(--line); padding: 0.7rem 0.85rem;
+    }
+    .calc-adv > summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      font-size: 0.86rem; font-weight: 700; color: var(--cta); cursor: pointer;
+      list-style: none; min-height: 36px; user-select: none;
+    }
+    .calc-adv > summary::-webkit-details-marker { display: none; }
+    .calc-adv > summary::after { content: "▾"; font-size: 1rem; transition: transform 0.2s; }
+    .calc-adv[open] > summary::after { transform: rotate(180deg); }
+    .calc-adv__body { display: grid; gap: 0.9rem; padding-top: 0.85rem; margin-top: 0.65rem; border-top: 1px solid var(--line); }
+
+    .trust { background: var(--forest); color: var(--forest-ink); padding-block: 1.25rem; }
+    .trust__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    @media (min-width: 768px) { .trust__grid { grid-template-columns: repeat(4, 1fr); } }
+    .trust__num { font-size: clamp(1.4rem, 2.4vw, 2.05rem); font-weight: 700; color: #f5c99f; line-height: 1.05; }
+    .trust__lbl { font-size: 0.84rem; color: rgba(246,244,238,0.88); margin-top: 0.2rem; }
 
     /* =====================================================================
        URBAN PLOT & 3D EXPLODED COST CALCULATOR (CENTERPIECE)
@@ -346,13 +446,16 @@
 
     /* GALLERY, BEFORE/AFTER, MATERIALS, PROCESS, FAQ */
     .filter-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.7rem; margin-bottom: 1.25rem; }
-    .gal-grid { display: grid; gap: 1.05rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr)); }
-    .gal-card { border-radius: var(--r); border: 1px solid var(--line); background: var(--card); overflow: hidden; cursor: zoom-in; transition: transform 0.22s var(--ease); }
+    .gal-grid { display: grid; gap: 1.05rem; grid-template-columns: 1fr; }
+    @media (min-width: 480px) { .gal-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1025px) { .gal-grid { grid-template-columns: repeat(3, 1fr); } }
+    .gal-more-wrap { display: flex; justify-content: center; margin-top: 1.45rem; }
+    .gal-more-btn { min-height: 48px; padding: 0.7rem 1.65rem; font-size: 0.94rem; }
+    .gal-card { border-radius: var(--r); border: 1px solid var(--line); background: var(--card); overflow: hidden; cursor: pointer; transition: transform 0.22s var(--ease); }
     .gal-card:hover { transform: translateY(-3px); }
-    .gal-card__media { position: relative; overflow: hidden; }
+    .gal-card__media { overflow: hidden; }
     .gal-card img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center 25%; transition: transform .35s ease; }
     .gal-card:hover img { transform: scale(1.04); }
-    .gal-badge { position: absolute; top: 0.65rem; left: 0.65rem; padding: 0.25rem 0.62rem; border-radius: 999px; background: rgba(16,42,32,0.86); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; backdrop-filter: blur(6px); }
     .gal-card__body { padding: 1.05rem 1.15rem 1.1rem; display: grid; gap: 0.55rem; }
     .gal-specs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .gal-spec { padding: 0.2rem 0.52rem; border-radius: 6px; background: var(--bg-warm); border: 1px solid var(--line); font-size: 0.74rem; color: var(--ink-2); font-weight: 500; }
@@ -375,7 +478,7 @@
     .ed-tab__title { font-weight: 700; font-size: 0.96rem; }
     .ed-tab__sub { font-size: 0.8rem; color: var(--ink-2); }
     .ed-stage { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: 0 18px 48px rgba(16,42,32,0.08); }
-    .compare { position: relative; aspect-ratio: 4 / 3; max-height: 620px; width: 100%; overflow: hidden; cursor: ew-resize; user-select: none; touch-action: none; background: #e8ecea; }
+    .compare { position: relative; aspect-ratio: 4 / 3; max-height: 620px; width: 100%; overflow: hidden; cursor: ew-resize; user-select: none; touch-action: pan-y; background: #e8ecea; }
     .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity .22s ease; }
     .compare__after { clip-path: inset(0 0 0 50%); }
     .compare__line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: rgba(255,255,255,0.95); box-shadow: 0 0 12px rgba(0,0,0,0.35); pointer-events: none; }
@@ -420,8 +523,27 @@
     @media (min-width: 768px) { .float-cta { display: flex; } body { padding-bottom: 64px; } }
     .float-cta a { padding: 0.52rem 0.9rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,0.2); text-align: center; }
 
-    .mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 105; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px; padding: 8px 10px; background: var(--card); border-top: 1px solid var(--line); }
-    .mobile-bar a { min-height: 44px; padding: 0 8px; font-size: 0.82rem; border-radius: 8px; }
+    .mobile-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 108;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--bg) 96%, transparent);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -8px 24px rgba(16, 40, 30, 0.12);
+    }
+    .mobile-bar__item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-height: 48px; padding: 4px 2px; border-radius: 10px;
+      background: transparent; border: 0; color: var(--ink);
+      font-size: 0.68rem; font-weight: 700; line-height: 1.15;
+      text-align: center; cursor: pointer; font-family: inherit; text-decoration: none;
+    }
+    .mobile-bar__item span:first-child { font-size: 1.12rem; line-height: 1; }
+    .mobile-bar__item--accent { color: var(--cta); }
+    .mobile-bar__item--zalo { color: #0068ff; }
+    [data-theme="dark"] .mobile-bar__item--zalo { color: #60a5fa; }
+    .mobile-bar__item:active { background: var(--cta-soft); }
     @media (min-width: 768px) { .mobile-bar { display: none; } }
 
     @media (prefers-reduced-motion: reduce) {
@@ -429,15 +551,15 @@
       html { scroll-behavior: auto; }
     }
 
-    /* AI Chatbot & Admin/SEO Control Center */
+    /* AI Chatbot Control Center */
     .ai-fab {
-      position: fixed; left: 1rem; bottom: 4.5rem; z-index: 112;
-      display: inline-flex; align-items: center; gap: 0.5rem;
+      position: fixed; left: 1rem; bottom: 0.9rem; z-index: 112;
+      display: none; align-items: center; gap: 0.5rem;
       padding: 0.65rem 1.05rem; border-radius: 999px; border: 0;
       background: var(--forest); color: #fff; font-weight: 600; font-size: 0.85rem;
       box-shadow: 0 10px 26px rgba(27,50,42,0.35); cursor: pointer;
     }
-    @media (min-width: 768px) { .ai-fab { bottom: 0.9rem; } }
+    @media (min-width: 768px) { .ai-fab { display: inline-flex; } }
     .ai-drawer {
       position: fixed; left: 1rem; bottom: 8rem; z-index: 118;
       width: min(calc(100vw - 2rem), 460px); max-height: min(78vh, 620px);
@@ -644,14 +766,14 @@
     .ed-tab__sub, .ed-spec small { color: var(--ink-2); }
     .b-table th { color: var(--ink); font-weight: 700; }
     .b-table td { color: var(--ink-2); }
-    .hero-ed h1, .hero-ed__dock strong { color: #FFFFFF !important; }
-    .hero-ed__lead { color: #EEF6F1 !important; }
+    .hero-ed h1, .hero-ed__dock strong { color: var(--ink) !important; }
+    .hero-ed__lead { color: var(--ink-2) !important; }
     .trust, .trust__num, .trust__lbl { color: #FFFFFF !important; }
     .trust__lbl { opacity: 0.92; }
     .btn { color: #FFFFFF !important; }
     .btn--outline, .icon-btn { color: var(--ink) !important; }
-    .hero-ed__btn-pri { color: #061A11 !important; }
-    .hero-ed__btn-sec { color: #FFFFFF !important; }
+    .hero-ed__btn-pri { color: #FFFFFF !important; }
+    .hero-ed__btn-sec { color: var(--ink) !important; }
     .ai-msg--user { color: #FFFFFF !important; }
     .ai-msg--bot { color: var(--ink); }
 
@@ -811,20 +933,26 @@
       background: var(--card); text-align: center; font-weight: 800; letter-spacing: 0.08em; color: var(--cta);
     }
 
-    /* Mobile-First Polish (360px - 430px, iOS safe-area, anti-zoom, horizontal chips) */
+    /* Mobile-First Polish (360px - 767px & Tablet 768px - 1024px, iOS safe-area, anti-zoom, horizontal chips) */
     html, body { overflow-x: clip; }
+    [data-theme="dark"] .hero-ed__btn-pri { color: #061A11 !important; }
+    .news-card__img { height: auto; }
+    .news-card__img img { aspect-ratio: 4 / 3; height: auto; object-position: center 25%; }
     @media (max-width: 767px) {
-      body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
-      .mobile-bar { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+      body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
       input, select, textarea, .f-inp, .f-sel { font-size: 16px !important; }
-      .filter-row, .chips {
+      #g-type-tabs, #news-tabs, .filter-row, .chips {
         flex-wrap: nowrap !important; overflow-x: auto !important;
         scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 6px;
+        scrollbar-width: none;
       }
-      .filter-row .chip, .chips .chip { flex: 0 0 auto; scroll-snap-align: start; min-height: 44px; }
-      .ai-fab { bottom: calc(4.85rem + env(safe-area-inset-bottom)); left: 0.75rem; min-height: 44px; }
-      .promo-fab, .promo-peek { bottom: calc(4.85rem + env(safe-area-inset-bottom)); right: 0.75rem; }
-      .ai-drawer { left: 0.5rem; right: 0.5rem; width: auto !important; bottom: calc(5.2rem + env(safe-area-inset-bottom)); max-height: 76vh; }
+      #g-type-tabs::-webkit-scrollbar, #news-tabs::-webkit-scrollbar { display: none; }
+      #g-type-tabs .chip, #news-tabs .chip, .filter-row .chip, .chips .chip {
+        flex: 0 0 auto; scroll-snap-align: start; min-height: 44px;
+        display: inline-flex; align-items: center;
+      }
+      .promo-fab, .promo-peek { bottom: calc(4.65rem + env(safe-area-inset-bottom)); right: 0.75rem; }
+      .ai-drawer { left: 0.5rem; right: 0.5rem; width: auto !important; bottom: calc(4.75rem + env(safe-area-inset-bottom)); max-height: 75vh; }
       .hero-ed__dock { max-width: 100%; }
     }
 
@@ -884,37 +1012,60 @@
   </nav>
 
   <main id="main-content">
-    <!-- 2. FULL-BLEED EDITORIAL ARCHITECTURE HERO -->
+    <!-- 2. LIGHT 3D NEUMORPHISM SPLIT HERO (ZERO TEXT/SCRIM OVER PHOTO) -->
     <section id="top" class="hero-ed">
-      <img id="hero-img" class="hero-ed__bg" src="" alt="Công trình bàn giao thực tế MK-XDNHA" />
-      <div class="hero-ed__scrim" aria-hidden="true"></div>
       <div id="season-fx" class="season-fx" aria-hidden="true"></div>
       <div class="container hero-ed__in">
         <div class="hero-ed__copy">
           <span class="hero-ed__eyebrow">MK-XDNHA · TP. HỒ CHÍ MINH · TỪ 2014</span>
           <h1>Xây nhà trọn gói — <span>Minh bạch chi phí</span>, đúng tiến độ, không phát sinh.</h1>
-          <p class="hero-ed__lead">Thiết kế 3D &amp; thi công nhà phố, biệt thự, nội thất trọn gói. Tự tính diện tích đất 6 hình dáng, xem sơ đồ 3D tách lớp và nhận dự toán bóc tách ngay trên trang.</p>
+          <p class="hero-ed__lead">Thiết kế 3D &amp; thi công nhà phố, biệt thự, nội thất trọn gói TP.HCM. Tự tính diện tích đất 6 hình dáng, xem sơ đồ 3D tách lớp và nhận dự toán bóc tách ngay trên trang.</p>
           <div class="hero-ed__ctas">
             <a href="#du-toan" class="hero-ed__btn-pri">Tính dự toán chi phí ↗</a>
-            <a href="#du-an" class="hero-ed__btn-sec">Xem 35 công trình thực tế</a>
+            <a href="#du-an" class="hero-ed__btn-sec">Xem 38 công trình thực tế</a>
           </div>
           <a href="/studio-3d-webgl" class="hero-ed__sublink">✦ Trải nghiệm Atelier Kiến trúc &amp; Đối chiếu 3D toàn màn hình →</a>
         </div>
 
-        <div class="hero-ed__dock" aria-label="Chọn công trình nổi bật">
-          <div class="hero-ed__dock-top">
-            <span style="letter-spacing:0.1em;font-weight:700;color:#8CE2B5">BÀN GIAO THỰC TẾ</span>
-            <span id="hero-cap-meta">Hóc Môn · 10 × 20m</span>
+        <div class="hero-ed__media">
+          <div class="hero-ed__frame">
+            <div class="hero-ed__photo-well">
+              <img id="hero-img" class="hero-ed__img" src="" alt="Công trình bàn giao thực tế MK-XDNHA" fetchpriority="high" decoding="async" />
+            </div>
           </div>
-          <strong id="hero-cap-title">Biệt thự Sân vườn &amp; Hồ bơi Đá Sọc Dưa</strong>
-          <div class="hero-ed__pills" id="hero-slides">
-            <button type="button" class="hero-ed__pill is-on" data-hidx="0">01 · 5×20m 5T</button>
-            <button type="button" class="hero-ed__pill" data-hidx="1">02 · Tân cổ điển</button>
-            <button type="button" class="hero-ed__pill" data-hidx="2">03 · Gạch bông gió</button>
+          <div class="hero-ed__dock" aria-label="Chọn công trình nổi bật 2027">
+            <div class="hero-ed__dock-top">
+              <span class="hero-ed__dock-tag">BÀN GIAO THỰC TẾ 2027</span>
+              <span id="hero-cap-meta">Quận 7 · 5 × 20m · 4 tầng</span>
+            </div>
+            <strong id="hero-cap-title">Nhà phố 4 tầng Biophilic Lam gỗ &amp; Cây xanh</strong>
+            <div class="hero-ed__pills" id="hero-slides">
+              <button type="button" class="hero-ed__pill is-on" data-hidx="0">01 Biophilic 4T</button>
+              <button type="button" class="hero-ed__pill" data-hidx="1">02 Bo cong 2027</button>
+              <button type="button" class="hero-ed__pill" data-hidx="2">03 Gạch bông gió</button>
+              <button type="button" class="hero-ed__pill" data-hidx="3">04 Tân cổ điển</button>
+            </div>
+            <a id="hero-detail-link" href="/mau-thiet-ke?id=hero" class="hero-ed__detail-link">Đọc bài viết &amp; xem nội thất mẫu này →</a>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- 2B. 1-TAP QUICK-ACCESS RAIL -->
+    <nav class="quick-rail-wrap" aria-label="Truy cập nhanh danh mục">
+      <div class="container">
+        <div class="quick-rail" id="quick-rail">
+          <a href="#du-an" class="quick-rail__item" data-qtype="nha-pho">Nhà phố</a>
+          <a href="#du-an" class="quick-rail__item" data-qtype="biet-thu">Biệt thự</a>
+          <a href="#du-an" class="quick-rail__item" data-qtype="nha-vuon">Nhà vườn</a>
+          <a href="#du-an" class="quick-rail__item" data-qtype="noi-that">Nội thất 2027</a>
+          <a href="/xu-huong-thiet-ke-2027" class="quick-rail__item quick-rail__item--hot">★ Xu hướng 2027</a>
+          <a href="#du-toan" class="quick-rail__item">Dự toán</a>
+          <a href="#bang-gia" class="quick-rail__item">Bảng giá</a>
+          <a href="/tra-cuu-vat-tu" class="quick-rail__item">Vật tư</a>
+        </div>
+      </div>
+    </nav>
 
     <!-- 3. TRUST BAR -->
     <section class="trust" aria-label="Chứng thực uy tín">
@@ -926,133 +1077,242 @@
       </div>
     </section>
 
-    <!-- 4. URBAN PLOT MULTI-SHAPE & 3D EXPLODED COST CALCULATOR -->
+    <!-- 4. BENTO GALLERY + 4-WAY FILTER (MOVED IMMEDIATELY AFTER TRUST BAR) -->
+    <section id="du-an" class="section container">
+      <div class="sec-head">
+        <span class="mono" style="color:var(--cta)">THƯ VIỆN 38 CÔNG TRÌNH THỰC TẾ &amp; NỘI THẤT 2027</span>
+        <h2>Lọc nhanh theo loại hình, diện tích, số tầng &amp; ngân sách.</h2>
+      </div>
+      <div class="filter-bar">
+        <div class="pill-row" id="g-type-tabs" role="tablist">
+          <button type="button" class="chip is-active" data-type="all">Tất cả (38)</button>
+          <button type="button" class="chip" data-type="nha-pho">Nhà phố &amp; CHDV (10)</button>
+          <button type="button" class="chip" data-type="nha-vuon">Cấp 4 · Mái Thái · Mái Nhật (3)</button>
+          <button type="button" class="chip" data-type="biet-thu">Biệt thự · Hồ bơi · Cổng sân (5)</button>
+          <button type="button" class="chip" data-type="noi-that">Nội thất 2027 &amp; Bếp (10)</button>
+          <button type="button" class="chip" data-type="thi-cong">Công trường Phần Thô &amp; HT (10)</button>
+          <a href="/nha-vuon-mai-thai-mai-nhat" class="chip" style="text-decoration:none;border-color:var(--cta);color:var(--cta);font-weight:700">Chuyên trang Mái Thái/Nhật ↗</a>
+          <a href="/sua-nha-cai-tao-hoc-mon" class="chip" style="text-decoration:none;border-color:var(--cta);color:var(--cta);font-weight:700">Sửa chữa &amp; Cải tạo ↗</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
+          <select id="g-area" class="f-sel" style="width:auto" aria-label="Lọc diện tích"><option value="all">Mọi diện tích</option><option value="s">&lt; 80m²</option><option value="m">80 – 100m²</option><option value="l">&gt; 100m²</option></select>
+          <select id="g-floor" class="f-sel" style="width:auto" aria-label="Lọc số tầng"><option value="all">Mọi số tầng</option><option value="2">1–2 tầng</option><option value="3">3 tầng</option><option value="4">4+ tầng</option></select>
+          <select id="g-bud" class="f-sel" style="width:auto" aria-label="Lọc ngân sách"><option value="all">Mọi ngân sách</option><option value="low">&lt; 2,5 tỷ</option><option value="mid">2,5 – 4 tỷ</option><option value="high">&gt; 4 tỷ</option></select>
+        </div>
+      </div>
+      <div class="gal-grid" id="gal-grid"></div>
+      <div class="gal-more-wrap" id="gal-more-wrap">
+        <button type="button" class="btn btn--outline gal-more-btn" id="gal-more-btn">Xem thêm dự án (+6)</button>
+      </div>
+    </section>
+
+    <!-- 5. BEFORE / AFTER COMPARE (EDITORIAL ARCHITECTURE 3D VS REAL) -->
+    <section id="doi-chieu-3d" class="section section--warm">
+      <div class="container">
+        <div class="ed-head">
+          <div>
+            <span class="mono" style="color:var(--cta)">01–03 · ĐỐI CHIẾU KIẾN TRÚC 3D &amp; THỰC TẾ BÀN GIAO</span>
+            <h2>Từ bản vẽ 3D đến công trình bàn giao chuẩn 98%.</h2>
+          </div>
+          <div style="display:grid;gap:0.65rem">
+            <p style="color:var(--ink-2);margin:0">Chọn từng mẫu nhà phố bên dưới và kéo thanh trượt trực tiếp để đối chiếu tỷ lệ hình khối, vật liệu mặt tiền và chi tiết hoàn thiện ngoài thực tế.</p>
+            <div><a href="/phong-cach-thiet-ke-nha-pho" style="font-weight:700;font-size:0.88rem;color:var(--cta);text-decoration:none">Khám phá 5 Phong cách Thiết kế MK-XDNHA →</a></div>
+          </div>
+        </div>
+
+        <div class="ed-tabs" role="tablist" aria-label="Chọn mẫu nhà đối chiếu 3D và thực tế">
+          <button type="button" class="ed-tab is-active" role="tab" aria-selected="true" data-cmp-idx="0">
+            <span class="ed-tab__num">MẪU 01 · INDOCHINE</span>
+            <span class="ed-tab__title">Biệt thự Phố Góc 2 Mặt Tiền</span>
+            <span class="ed-tab__sub">6×16m · 3 Tầng · Quận 12</span>
+          </button>
+          <button type="button" class="ed-tab" role="tab" aria-selected="false" data-cmp-idx="1">
+            <span class="ed-tab__num">MẪU 02 · NHIỆT ĐỚI</span>
+            <span class="ed-tab__title">Nhà Phố Bê Tông Trần &amp; Lam Gỗ</span>
+            <span class="ed-tab__sub">5×18m · 3 Tầng · Hóc Môn</span>
+          </button>
+          <button type="button" class="ed-tab" role="tab" aria-selected="false" data-cmp-idx="2">
+            <span class="ed-tab__num">MẪU 03 · HIỆN ĐẠI</span>
+            <span class="ed-tab__title">Nhà Phố Gạch Bông Gió 3 Tầng</span>
+            <span class="ed-tab__sub">5×15m · 3 Tầng · Gò Vấp</span>
+          </button>
+        </div>
+
+        <div class="ed-stage">
+          <div class="compare" id="compare-box" tabindex="0" aria-label="Thanh trượt đối chiếu bản vẽ 3D và thực tế bàn giao">
+            <img id="cmp-before" src="" alt="Bản vẽ phối cảnh 3D thiết kế nhà phố MK-XDNHA" loading="lazy" decoding="async" />
+            <img id="cmp-after" class="compare__after" src="" alt="Ảnh thực tế bàn giao công trình MK-XDNHA" loading="lazy" decoding="async" />
+            <div class="compare__line" id="cmp-line"></div>
+            <div class="compare__knob" id="cmp-knob">◄│►</div>
+          </div>
+
+          <div class="cmp-legend-bar" aria-label="Chú thích đối chiếu ảnh bên trái và bên phải">
+            <span class="cmp-tag">◄ TRÁI: PHỐI CẢNH 3D THIẾT KẾ</span>
+            <span class="cmp-tag">PHẢI: THỰC TẾ BÀN GIAO ►</span>
+          </div>
+
+          <div class="ed-bar">
+            <div class="ed-presets" aria-label="Chế độ xem nhanh">
+              <button type="button" class="ed-preset" data-cmp-pct="94">Xem 100% Bản vẽ 3D</button>
+              <button type="button" class="ed-preset is-on" data-cmp-pct="50">So sánh 50 / 50</button>
+              <button type="button" class="ed-preset" data-cmp-pct="6">Xem 100% Thực tế</button>
+            </div>
+            <span id="cmp-caption" style="font-size:0.84rem;color:var(--ink-2)">Kéo thanh trượt sang trái/phải hoặc dùng phím mũi tên ◄ ►</span>
+          </div>
+
+          <div class="ed-specs">
+            <div class="ed-spec"><small>Quy mô &amp; Khu vực</small><strong id="cmp-s-loc">Quận 12 · 6×16m · 3 Tầng</strong></div>
+            <div class="ed-spec"><small>Tổng mức đầu tư</small><strong id="cmp-s-cost">2,95 tỷ trọn gói</strong></div>
+            <div class="ed-spec"><small>Thời gian thi công</small><strong id="cmp-s-time">5,5 tháng · Đúng tiến độ</strong></div>
+            <div class="ed-spec"><small>Độ khớp 3D / Thực tế</small><strong id="cmp-s-acc" style="color:var(--cta)">98,5% · Không phát sinh</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. URBAN PLOT MULTI-SHAPE & 3D EXPLODED COST CALCULATOR (MOVED AFTER #doi-chieu-3d) -->
     <section id="du-toan" class="section section--warm">
       <div class="container">
         <div class="sec-head">
           <span class="mono" style="color:var(--cta)">CÔNG CỤ TÍNH DIỆN TÍCH ĐẤT ĐÔ THỊ &amp; DỰ TOÁN 3D</span>
           <h2>Tính diện tích đất đa hình dạng &amp; bóc tách 10 hạng mục ①–⑩.</h2>
-          <p>Hỗ trợ 6 hình dáng lô đất đô thị (kể cả kéo đỉnh trực tiếp cho đất xéo Shoelace), hiển thị đồng thời Mặt bằng 2D và Sơ đồ tách lớp 3D Isometric.</p>
+          <p>Nhập kích thước lô đất &amp; số tầng để xem ngay tổng mức đầu tư. Mở rộng tùy chọn nâng cao cho đất nở hậu, chữ L, móng, hẻm, mái &amp; tầng lửng.</p>
         </div>
 
         <div class="calc-shell">
-          <!-- LEFT COLUMN: INPUTS -->
-          <div class="card card--pad" style="display:grid;gap:1.15rem">
-            <!-- A. 6 Plot Shapes -->
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem">
-                <span class="mono" style="color:var(--cta)">1. Hình dáng lô đất (6 chế độ)</span>
-                <span class="mono" id="shape-badge" style="color:var(--ok)">CHỮ NHẬT</span>
-              </div>
-              <div class="shape-grid" id="shape-tabs" role="tablist">
-                <button type="button" class="shape-btn is-active" data-shape="rect">Chữ nhật</button>
-                <button type="button" class="shape-btn" data-shape="trap">Nở / Thóp hậu</button>
-                <button type="button" class="shape-btn" data-shape="lshape">Đất chữ L</button>
-                <button type="button" class="shape-btn" data-shape="corner">Lô góc vát</button>
-                <button type="button" class="shape-btn" data-shape="poly">Đất xéo (Kéo đỉnh)</button>
-                <button type="button" class="shape-btn" data-shape="deed">Nhập Sổ đỏ</button>
-              </div>
+          <!-- LEFT COLUMN: CORE INPUTS + COLLAPSIBLE ADVANCED OPTIONS -->
+          <div class="card card--pad" style="display:grid;gap:1rem">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="mono" style="color:var(--cta)">1. Thông số cơ bản</span>
+              <span class="mono" id="shape-badge" style="color:var(--ok)">CHỮ NHẬT</span>
             </div>
 
-            <!-- Dynamic shape fields -->
+            <!-- Dynamic shape fields (default: Mặt tiền & Chiều sâu) -->
             <div id="shape-inputs"></div>
 
-            <!-- Yard / Density mode -->
-            <div style="padding-top:0.75rem;border-top:1px solid var(--line);display:grid;gap:0.65rem">
-              <div style="display:flex;justify-content:space-between;align-items:center">
-                <span class="mono" style="color:var(--muted)">Chừa sân / Mật độ XD</span>
-                <div class="pill-row">
-                  <button type="button" class="chip is-active" id="mode-yard" style="padding:0.25rem 0.6rem;font-size:0.76rem">Sân trước–sau</button>
-                  <button type="button" class="chip" id="mode-dens" style="padding:0.25rem 0.6rem;font-size:0.76rem">Mật độ %</button>
-                </div>
+            <!-- Core: Floors & Package Quick Switch -->
+            <div class="inp-grid">
+              <div class="field"><label for="in-upper">⑥⑦ Số tầng lầu trên trệt (1–5)</label>
+                <input id="in-upper" type="number" class="f-inp" min="1" max="5" step="1" value="2" />
               </div>
-              <div id="yard-box" class="inp-grid">
-                <div class="field"><label for="in-yf">Sân trước (m)</label><input id="in-yf" type="number" class="f-inp" min="0" max="15" step="0.5" value="2.5" /></div>
-                <div class="field"><label for="in-yb">Sân sau (m)</label><input id="in-yb" type="number" class="f-inp" min="0" max="10" step="0.5" value="1.5" /></div>
-              </div>
-              <div id="dens-box" style="display:none">
-                <div style="display:flex;justify-content:space-between;font-size:0.84rem"><span>Mật độ xây dựng</span><strong id="out-dens">80%</strong></div>
-                <input id="in-dens" type="range" min="45" max="100" step="5" value="80" />
+              <div class="field"><label for="sel-pkg-quick">Gói thi công</label>
+                <select id="sel-pkg-quick" class="f-sel">
+                  <option value="full" selected>Trọn gói (7,2–7,7 tr/m²)</option>
+                  <option value="tho">Phần thô (4,0–4,2 tr/m²)</option>
+                </select>
               </div>
             </div>
 
             <!-- Architect Advice -->
             <div class="kts-tip" id="kts-tip"></div>
 
-            <!-- B. 10 Construction Items Controls -->
-            <div style="padding-top:0.75rem;border-top:1px solid var(--line);display:grid;gap:0.7rem">
-              <span class="mono" style="color:var(--cta)">2. Quy mô tầng &amp; Kết cấu (10 hạng mục)</span>
-              <div class="inp-grid">
-                <div class="field"><label for="sel-base">① Tầng hầm</label>
-                  <select id="sel-base" class="f-sel">
-                    <option value="0">Không có (0%)</option>
-                    <option value="1.2">1,0–1,3m (120%)</option>
-                    <option value="1.4">1,3–1,5m (140%)</option>
-                    <option value="1.7">1,5–1,8m (170%)</option>
-                    <option value="2.0">1,8–2,2m (200%)</option>
-                  </select>
+            <!-- Collapsible Advanced Options (compact on mobile, all IDs preserved!) -->
+            <details class="calc-adv" id="calc-adv">
+              <summary>⚙ Tùy chọn nâng cao (Hình dáng đất, Móng, Hẻm, Mái, Sân thượng)</summary>
+              <div class="calc-adv__body">
+                <!-- A. 6 Plot Shapes -->
+                <div>
+                  <span class="mono" style="color:var(--cta);display:block;margin-bottom:0.45rem">Hình dáng lô đất (6 chế độ)</span>
+                  <div class="shape-grid" id="shape-tabs" role="tablist">
+                    <button type="button" class="shape-btn is-active" data-shape="rect">Chữ nhật</button>
+                    <button type="button" class="shape-btn" data-shape="trap">Nở / Thóp hậu</button>
+                    <button type="button" class="shape-btn" data-shape="lshape">Đất chữ L</button>
+                    <button type="button" class="shape-btn" data-shape="corner">Lô góc vát</button>
+                    <button type="button" class="shape-btn" data-shape="poly">Đất xéo (Kéo đỉnh)</button>
+                    <button type="button" class="shape-btn" data-shape="deed">Nhập Sổ đỏ</button>
+                  </div>
                 </div>
-                <div class="field"><label for="sel-fnd">② Móng nhà</label>
-                  <select id="sel-fnd" class="f-sel">
-                    <option value="0.4">Móng đơn (40%)</option>
-                    <option value="0.5">Móng cọc (50%)</option>
-                    <option value="0.6" selected>Móng băng (60%)</option>
-                  </select>
-                </div>
-              </div>
 
-              <div class="inp-grid">
-                <div class="field"><label for="in-upper">⑥⑦ Số tầng lầu trên trệt (1–5)</label>
-                  <input id="in-upper" type="number" class="f-inp" min="1" max="5" step="1" value="2" />
+                <!-- Yard / Density mode -->
+                <div style="padding-top:0.75rem;border-top:1px solid var(--line);display:grid;gap:0.65rem">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem">
+                    <span class="mono" style="color:var(--muted)">Chừa sân / Mật độ XD</span>
+                    <div class="pill-row">
+                      <button type="button" class="chip is-active" id="mode-yard" style="padding:0.25rem 0.6rem;font-size:0.76rem">Sân trước–sau</button>
+                      <button type="button" class="chip" id="mode-dens" style="padding:0.25rem 0.6rem;font-size:0.76rem">Mật độ %</button>
+                    </div>
+                  </div>
+                  <div id="yard-box" class="inp-grid">
+                    <div class="field"><label for="in-yf">Sân trước (m)</label><input id="in-yf" type="number" class="f-inp" min="0" max="15" step="0.5" value="2.5" /></div>
+                    <div class="field"><label for="in-yb">Sân sau (m)</label><input id="in-yb" type="number" class="f-inp" min="0" max="10" step="0.5" value="1.5" /></div>
+                  </div>
+                  <div id="dens-box" style="display:none">
+                    <div style="display:flex;justify-content:space-between;font-size:0.84rem"><span>Mật độ xây dựng</span><strong id="out-dens">80%</strong></div>
+                    <input id="in-dens" type="range" min="45" max="100" step="5" value="80" />
+                  </div>
                 </div>
-                <div class="field"><label for="in-bal">⑧ Độ vươn ban công (m)</label>
-                  <input id="in-bal" type="number" class="f-inp" min="0" max="1.8" step="0.1" value="0.9" />
-                </div>
-              </div>
 
-              <!-- Mezzanine (Lửng) -->
-              <div style="display:grid;gap:0.45rem">
-                <div style="display:flex;justify-content:space-between;align-items:center">
-                  <button type="button" class="chip" id="tog-lung">○ ⑤ Tầng lửng (Tùy chọn)</button>
-                  <span id="out-lung-pct" class="mono" style="color:var(--muted);display:none">65% sàn</span>
-                </div>
-                <input id="in-lung-pct" type="range" min="40" max="85" step="5" value="65" style="display:none" aria-label="Tỷ lệ sàn lửng" />
-              </div>
+                <!-- B. Construction Items Controls -->
+                <div style="padding-top:0.75rem;border-top:1px solid var(--line);display:grid;gap:0.7rem">
+                  <span class="mono" style="color:var(--cta)">2. Kết cấu &amp; Hạng mục mở rộng</span>
+                  <div class="inp-grid">
+                    <div class="field"><label for="sel-base">① Tầng hầm</label>
+                      <select id="sel-base" class="f-sel">
+                        <option value="0">Không có (0%)</option>
+                        <option value="1.2">1,0–1,3m (120%)</option>
+                        <option value="1.4">1,3–1,5m (140%)</option>
+                        <option value="1.7">1,5–1,8m (170%)</option>
+                        <option value="2.0">1,8–2,2m (200%)</option>
+                      </select>
+                    </div>
+                    <div class="field"><label for="sel-fnd">② Móng nhà</label>
+                      <select id="sel-fnd" class="f-sel">
+                        <option value="0.4">Móng đơn (40%)</option>
+                        <option value="0.5">Móng cọc (50%)</option>
+                        <option value="0.6" selected>Móng băng (60%)</option>
+                      </select>
+                    </div>
+                  </div>
 
-              <!-- Tum & Roof -->
-              <div class="inp-grid">
-                <div class="field">
-                  <label for="in-tum">⑧⑨ Tum che thang (<span id="out-tum">35%</span>)</label>
-                  <input id="in-tum" type="range" min="0" max="60" step="5" value="35" />
-                </div>
-                <div class="field"><label for="sel-roof">⑩ Mái nhà</label>
-                  <select id="sel-roof" class="f-sel">
-                    <option value="0.3">Mái tole (30%)</option>
-                    <option value="0.4" selected>Mái BTCT (40%)</option>
-                    <option value="0.6">Kèo sắt ngói (60%)</option>
-                    <option value="0.9">BTCT + Ngói (90%)</option>
-                  </select>
-                </div>
-              </div>
-            </div>
+                  <div class="inp-grid">
+                    <div class="field"><label for="in-bal">⑧ Độ vươn ban công (m)</label>
+                      <input id="in-bal" type="number" class="f-inp" min="0" max="1.8" step="0.1" value="0.9" />
+                    </div>
+                    <div class="field"><label for="sel-roof">⑩ Mái nhà</label>
+                      <select id="sel-roof" class="f-sel">
+                        <option value="0.3">Mái tole (30%)</option>
+                        <option value="0.4" selected>Mái BTCT (40%)</option>
+                        <option value="0.6">Kèo sắt ngói (60%)</option>
+                        <option value="0.9">BTCT + Ngói (90%)</option>
+                      </select>
+                    </div>
+                  </div>
 
-            <!-- D. Urban Conditions & Custom Unit Price -->
-            <div style="padding-top:0.75rem;border-top:1px solid var(--line);display:grid;gap:0.65rem">
-              <span class="mono" style="color:var(--cta)">3. Điều kiện đô thị &amp; Đơn giá</span>
-              <div class="inp-grid">
-                <div class="field"><label for="sel-alley">Điều kiện đường / hẻm</label>
-                  <select id="sel-alley" class="f-sel">
-                    <option value="0">Đường ≥ 5m (+0%)</option>
-                    <option value="0.04">Hẻm 2,5–4m (+4%)</option>
-                    <option value="0.08">Hẻm &lt; 2,5m (+8%)</option>
-                  </select>
+                  <!-- Mezzanine (Lửng) -->
+                  <div style="display:grid;gap:0.45rem">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                      <button type="button" class="chip" id="tog-lung">○ ⑤ Tầng lửng (Tùy chọn)</button>
+                      <span id="out-lung-pct" class="mono" style="color:var(--muted);display:none">65% sàn</span>
+                    </div>
+                    <input id="in-lung-pct" type="range" min="40" max="85" step="5" value="65" style="display:none" aria-label="Tỷ lệ sàn lửng" />
+                  </div>
+
+                  <!-- Tum & Sân thượng -->
+                  <div class="field">
+                    <label for="in-tum">⑧⑨ Tum che thang &amp; Sân thượng (<span id="out-tum">35%</span>)</label>
+                    <input id="in-tum" type="range" min="0" max="60" step="5" value="35" />
+                  </div>
                 </div>
-                <div class="field"><label for="in-custom-price">Đơn giá riêng (tr/m²)</label>
-                  <input id="in-custom-price" type="number" class="f-inp" min="0" max="20" step="0.1" placeholder="Mặc định gói" />
+
+                <!-- D. Urban Conditions & Custom Unit Price -->
+                <div style="padding-top:0.75rem;border-top:1px solid var(--line);display:grid;gap:0.65rem">
+                  <span class="mono" style="color:var(--cta)">3. Điều kiện đô thị &amp; Đơn giá riêng</span>
+                  <div class="inp-grid">
+                    <div class="field"><label for="sel-alley">Điều kiện đường / hẻm</label>
+                      <select id="sel-alley" class="f-sel">
+                        <option value="0">Đường ≥ 5m (+0%)</option>
+                        <option value="0.04">Hẻm 2,5–4m (+4%)</option>
+                        <option value="0.08">Hẻm &lt; 2,5m (+8%)</option>
+                      </select>
+                    </div>
+                    <div class="field"><label for="in-custom-price">Đơn giá riêng (tr/m²)</label>
+                      <input id="in-custom-price" type="number" class="f-inp" min="0" max="20" step="0.1" placeholder="Mặc định gói" />
+                    </div>
+                  </div>
+                  <button type="button" class="chip" id="tog-2mt" style="justify-self:start">○ Hoàn thiện 2 mặt tiền (+5%)</button>
                 </div>
               </div>
-              <button type="button" class="chip" id="tog-2mt" style="justify-self:start">○ Hoàn thiện 2 mặt tiền (+5%)</button>
-            </div>
+            </details>
           </div>
 
           <!-- RIGHT COLUMN: DUAL DIAGRAMS + PRICING + 10-ITEM BREAKDOWN -->
@@ -1128,96 +1388,6 @@
               </div>
               <div id="pdf-msg" style="font-size:0.84rem;color:#f5c99f"></div>
             </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. BENTO GALLERY + 4-WAY FILTER -->
-    <section id="du-an" class="section container">
-      <div class="sec-head">
-        <span class="mono" style="color:var(--cta)">THƯ VIỆN CÔNG TRÌNH THỰC TẾ &amp; MẪU NHÀ</span>
-        <h2>Lọc nhanh theo loại hình, diện tích, số tầng &amp; ngân sách.</h2>
-      </div>
-      <div class="filter-bar">
-        <div class="pill-row" id="g-type-tabs" role="tablist">
-          <button type="button" class="chip is-active" data-type="all">Tất cả (35)</button>
-          <button type="button" class="chip" data-type="nha-pho">Nhà phố &amp; CHDV (10)</button>
-          <button type="button" class="chip" data-type="nha-vuon">Cấp 4 · Mái Thái · Mái Nhật (3)</button>
-          <button type="button" class="chip" data-type="biet-thu">Biệt thự · Hồ bơi · Cổng sân (5)</button>
-          <button type="button" class="chip" data-type="noi-that">Nội thất &amp; Bếp Acrylic (8)</button>
-          <button type="button" class="chip" data-type="thi-cong">Công trường Phần Thô &amp; HT (9)</button>
-          <a href="/nha-vuon-mai-thai-mai-nhat" class="chip" style="text-decoration:none;border-color:var(--cta);color:var(--cta);font-weight:700">Chuyên trang Mái Thái/Nhật ↗</a>
-          <a href="/sua-nha-cai-tao-hoc-mon" class="chip" style="text-decoration:none;border-color:var(--cta);color:var(--cta);font-weight:700">Sửa chữa &amp; Cải tạo ↗</a>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:0.45rem">
-          <select id="g-area" class="f-sel" style="width:auto" aria-label="Lọc diện tích"><option value="all">Mọi diện tích</option><option value="s">&lt; 80m²</option><option value="m">80 – 100m²</option><option value="l">&gt; 100m²</option></select>
-          <select id="g-floor" class="f-sel" style="width:auto" aria-label="Lọc số tầng"><option value="all">Mọi số tầng</option><option value="2">1–2 tầng</option><option value="3">3 tầng</option><option value="4">4+ tầng</option></select>
-          <select id="g-bud" class="f-sel" style="width:auto" aria-label="Lọc ngân sách"><option value="all">Mọi ngân sách</option><option value="low">&lt; 2,5 tỷ</option><option value="mid">2,5 – 4 tỷ</option><option value="high">&gt; 4 tỷ</option></select>
-        </div>
-      </div>
-      <div class="gal-grid" id="gal-grid"></div>
-    </section>
-
-    <!-- 6. BEFORE / AFTER COMPARE (EDITORIAL ARCHITECTURE 3D VS REAL) -->
-    <section id="doi-chieu-3d" class="section section--warm">
-      <div class="container">
-        <div class="ed-head">
-          <div>
-            <span class="mono" style="color:var(--cta)">01–03 · ĐỐI CHIẾU KIẾN TRÚC 3D &amp; THỰC TẾ BÀN GIAO</span>
-            <h2>Từ bản vẽ 3D đến công trình bàn giao chuẩn 98%.</h2>
-          </div>
-          <div style="display:grid;gap:0.65rem">
-            <p style="color:var(--ink-2);margin:0">Chọn từng mẫu nhà phố bên dưới và kéo thanh trượt trực tiếp để đối chiếu tỷ lệ hình khối, vật liệu mặt tiền và chi tiết hoàn thiện ngoài thực tế.</p>
-            <div><a href="/phong-cach-thiet-ke-nha-pho" style="font-weight:700;font-size:0.88rem;color:var(--cta);text-decoration:none">Khám phá 5 Phong cách Thiết kế MK-XDNHA →</a></div>
-          </div>
-        </div>
-
-        <div class="ed-tabs" role="tablist" aria-label="Chọn mẫu nhà đối chiếu 3D và thực tế">
-          <button type="button" class="ed-tab is-active" role="tab" aria-selected="true" data-cmp-idx="0">
-            <span class="ed-tab__num">MẪU 01 · INDOCHINE</span>
-            <span class="ed-tab__title">Biệt thự Phố Góc 2 Mặt Tiền</span>
-            <span class="ed-tab__sub">6×16m · 3 Tầng · Quận 12</span>
-          </button>
-          <button type="button" class="ed-tab" role="tab" aria-selected="false" data-cmp-idx="1">
-            <span class="ed-tab__num">MẪU 02 · NHIỆT ĐỚI</span>
-            <span class="ed-tab__title">Nhà Phố Bê Tông Trần &amp; Lam Gỗ</span>
-            <span class="ed-tab__sub">5×18m · 3 Tầng · Hóc Môn</span>
-          </button>
-          <button type="button" class="ed-tab" role="tab" aria-selected="false" data-cmp-idx="2">
-            <span class="ed-tab__num">MẪU 03 · HIỆN ĐẠI</span>
-            <span class="ed-tab__title">Nhà Phố Gạch Bông Gió 3 Tầng</span>
-            <span class="ed-tab__sub">5×15m · 3 Tầng · Gò Vấp</span>
-          </button>
-        </div>
-
-        <div class="ed-stage">
-          <div class="compare" id="compare-box" tabindex="0" aria-label="Thanh trượt đối chiếu bản vẽ 3D và thực tế bàn giao">
-            <img id="cmp-before" src="" alt="Bản vẽ phối cảnh 3D thiết kế nhà phố MK-XDNHA" />
-            <img id="cmp-after" class="compare__after" src="" alt="Ảnh thực tế bàn giao công trình MK-XDNHA" />
-            <div class="compare__line" id="cmp-line"></div>
-            <div class="compare__knob" id="cmp-knob">◄│►</div>
-          </div>
-
-          <div class="cmp-legend-bar" aria-label="Chú thích đối chiếu ảnh bên trái và bên phải">
-            <span class="cmp-tag">◄ TRÁI: PHỐI CẢNH 3D THIẾT KẾ</span>
-            <span class="cmp-tag">PHẢI: THỰC TẾ BÀN GIAO ►</span>
-          </div>
-
-          <div class="ed-bar">
-            <div class="ed-presets" aria-label="Chế độ xem nhanh">
-              <button type="button" class="ed-preset" data-cmp-pct="94">Xem 100% Bản vẽ 3D</button>
-              <button type="button" class="ed-preset is-on" data-cmp-pct="50">So sánh 50 / 50</button>
-              <button type="button" class="ed-preset" data-cmp-pct="6">Xem 100% Thực tế</button>
-            </div>
-            <span id="cmp-caption" style="font-size:0.84rem;color:var(--ink-2)">Kéo thanh trượt sang trái/phải hoặc dùng phím mũi tên ◄ ►</span>
-          </div>
-
-          <div class="ed-specs">
-            <div class="ed-spec"><small>Quy mô &amp; Khu vực</small><strong id="cmp-s-loc">Quận 12 · 6×16m · 3 Tầng</strong></div>
-            <div class="ed-spec"><small>Tổng mức đầu tư</small><strong id="cmp-s-cost">2,95 tỷ trọn gói</strong></div>
-            <div class="ed-spec"><small>Thời gian thi công</small><strong id="cmp-s-time">5,5 tháng · Đúng tiến độ</strong></div>
-            <div class="ed-spec"><small>Độ khớp 3D / Thực tế</small><strong id="cmp-s-acc" style="color:var(--cta)">98,5% · Không phát sinh</strong></div>
           </div>
         </div>
       </div>
@@ -1400,11 +1570,13 @@
     <a href="https://zalo.me/0927882868" target="_blank" rel="noopener" style="background:#0068ff;color:#fff">Zalo Tư vấn</a>
     <a href="#lien-he" style="background:var(--cta);color:#fff">Khảo sát miễn phí</a>
   </div>
-  <div class="mobile-bar" role="region" aria-label="Liên hệ nhanh">
-    <a href="tel:0927882868" class="btn btn--forest">Gọi Hotline</a>
-    <a href="https://zalo.me/0927882868" target="_blank" rel="noopener" class="btn btn--outline">Nhắn Zalo</a>
-    <a href="#lien-he" class="btn">Khảo sát miễn phí</a>
-  </div>
+  <nav class="mobile-bar" aria-label="Điều hướng nhanh di động">
+    <a href="#du-an" class="mobile-bar__item"><span>🏠</span><span>Dự án</span></a>
+    <a href="#du-toan" class="mobile-bar__item"><span>📐</span><span>Dự toán</span></a>
+    <a href="/xu-huong-thiet-ke-2027" class="mobile-bar__item mobile-bar__item--accent"><span>★</span><span>Xu hướng</span></a>
+    <button type="button" id="mob-ai-btn" class="mobile-bar__item" aria-controls="ai-drawer"><span>✦</span><span>AI Tư vấn</span></button>
+    <a href="https://zalo.me/0927882868" target="_blank" rel="noopener" class="mobile-bar__item mobile-bar__item--zalo"><span>💬</span><span>Zalo</span></a>
+  </nav>
 
   <!-- AI CHUYÊN GIA XÂY DỰNG & SỬA CHỮA CÔNG TRÌNH -->
   <button type="button" class="ai-fab" id="ai-fab" aria-expanded="false" aria-controls="ai-drawer">✦ AI Chuyên Gia Xây Dựng</button>
@@ -1682,15 +1854,22 @@
         });
       }
       const HERO_SLIDES = [
-        { img: RENDERS.np_shop, title: "Nhà phố 1 Mặt tiền 5 Tầng Kết hợp Kinh doanh", meta: "TP.HCM · 5 × 20m · Bàn giao 2026" },
-        { img: RENDERS.np_neo, title: "Nhà phố 1 Mặt tiền Tân Cổ Điển 4 Tầng", meta: "Quận 12 · 5 × 18m · 4 tầng" },
-        { img: RENDERS.breeze, title: "Nhà phố 1 Mặt tiền 3 Tầng Gạch Bông Gió", meta: "Gò Vấp · 5 × 18m · Thông gió tự nhiên" }
+        { id: "hero", img: RENDERS.hero, title: "Nhà phố 4 tầng Biophilic Lam gỗ & Cây xanh", meta: "Quận 7 · 5 × 20m · 4 tầng · 2027" },
+        { id: "np_curve", img: RENDERS.np_curve, title: "Nhà phố Đường cong Bo tròn Đương đại 2027", meta: "Hóc Môn · 4 × 14m · 4 tầng · Tối ưu đất hẹp" },
+        { id: "breeze", img: RENDERS.breeze, title: "Nhà phố 3 tầng Gạch bông gió trắng & Cửa vòm", meta: "Gò Vấp · 5 × 18m · Thông gió tự nhiên" },
+        { id: "np_neo", img: RENDERS.np_neo, title: "Nhà phố Tân Cổ Điển 4 tầng Sắt mỹ thuật", meta: "Quận 12 · 5 × 18m · 4 tầng" }
       ];
       const setHeroSlide = (i) => {
         const s = HERO_SLIDES[i] || HERO_SLIDES[0];
         $("#hero-img").src = s.img || "";
+        $("#hero-img").alt = s.title;
         $("#hero-cap-title").textContent = s.title;
         $("#hero-cap-meta").textContent = s.meta;
+        const dLink = $("#hero-detail-link");
+        if (dLink) {
+          const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+          dLink.href = isLocal ? `/mau-thiet-ke.html?id=${encodeURIComponent(s.id)}` : `/mau-thiet-ke?id=${encodeURIComponent(s.id)}`;
+        }
         $$("#hero-slides .hero-ed__pill").forEach((b, idx) => b.classList.toggle("is-on", idx === i));
       };
       setHeroSlide(0);
@@ -2223,11 +2402,15 @@
         $("#pane-3d").classList.toggle("is-hidden", v === "2d");
         $("#diag-grid").classList.toggle("diag-grid--both", v === "both");
       }));
-      $$(".pkg-box").forEach((b) => b.addEventListener("click", () => {
-        S.pkg = b.dataset.pkg;
-        $$(".pkg-box").forEach((x) => { x.classList.toggle("is-active", x === b); x.setAttribute("aria-checked", String(x === b)); });
+      const syncPkgUI = (pkg) => {
+        S.pkg = pkg;
+        $$(".pkg-box").forEach((x) => { const on = x.dataset.pkg === pkg; x.classList.toggle("is-active", on); x.setAttribute("aria-checked", String(on)); });
+        const qSel = $("#sel-pkg-quick");
+        if (qSel && qSel.value !== pkg) qSel.value = pkg;
         update();
-      }));
+      };
+      $$(".pkg-box").forEach((b) => b.addEventListener("click", () => syncPkgUI(b.dataset.pkg)));
+      if ($("#sel-pkg-quick")) $("#sel-pkg-quick").addEventListener("change", (e) => syncPkgUI(e.target.value));
 
       $("#pdf-lead-form").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -2240,15 +2423,15 @@
       renderShapeInputs();
       update();
 
-      /* ---------- 4-Filter Gallery + Lightbox ---------- */
+      /* ---------- 4-Filter Gallery + Pagination (+6) + Lightbox ---------- */
       const PROJECTS = [
         // 1. NHÀ PHỐ (7 ảnh riêng biệt)
-        { id: "hero", type: "nha-pho", badge: "Nhà phố", area: "m", floor: "4", bud: "mid", price: "3,4 tỷ", title: "Nhà phố 4 tầng Lam gỗ Nhiệt đới", meta: "Quận 7 · 5×20m · 4 tầng", specs: ["5×20m", "4 PN · 5 WC", "Lam gỗ chống nắng"] },
-        { id: "breeze", type: "nha-pho", badge: "Nhà phố", area: "m", floor: "3", bud: "low", price: "2,4 tỷ", title: "Nhà phố 3 tầng Gạch bông gió", meta: "Gò Vấp · 5×18m · 3 tầng", specs: ["5×18m", "3 PN · Gara ô tô", "Thông gió tự nhiên"] },
+        { id: "hero", type: "nha-pho", badge: "Biophilic 4T", area: "m", floor: "4", bud: "mid", price: "3,4 tỷ", title: "Nhà phố 4 tầng Biophilic Lam gỗ & Cây xanh", meta: "Quận 7 · 5×20m · 4 tầng", specs: ["5×20m", "4 PN · 5 WC", "Biophilic · Lam gỗ"] },
+        { id: "breeze", type: "nha-pho", badge: "Nhà phố", area: "m", floor: "3", bud: "low", price: "2,4 tỷ", title: "Nhà phố 3 tầng Gạch bông gió trắng & Cửa vòm", meta: "Gò Vấp · 5×18m · 3 tầng", specs: ["5×18m", "Gạch bông gió trắng", "Cửa vòm · Thông gió"] },
         { id: "np_neo", type: "nha-pho", badge: "Tân cổ điển", area: "m", floor: "4", bud: "mid", price: "3,6 tỷ", title: "Nhà phố Tân Cổ Điển 4 tầng", meta: "Quận 12 · 5×18m · 4 tầng", specs: ["5×18m", "4 PN · Phòng thờ", "Sắt mỹ thuật"] },
-        { id: "np_shop", type: "nha-pho", badge: "Shophouse", area: "l", floor: "4", bud: "high", price: "4,4 tỷ", title: "Nhà phố Shophouse 5 tầng Kinh doanh", meta: "Bình Tân · 5×20m · 5 tầng", specs: ["5×20m", "Trệt+Lửng KD", "Đá Marble đen"] },
+        { id: "np_shop", type: "nha-pho", badge: "Shophouse", area: "l", floor: "4", bud: "high", price: "4,4 tỷ", title: "Nhà phố Shophouse 5 tầng Kinh doanh", meta: "Bình Tân · 5×20m · 5 tầng", specs: ["5×20m", "Trệt+Lửng KD", "Đá Travertine sáng"] },
         { id: "np_4m", type: "nha-pho", badge: "Mặt tiền 4m", area: "s", floor: "4", bud: "low", price: "2,3 tỷ", title: "Nhà phố 4m Ban công Lệch tầng", meta: "Gò Vấp · 4×15m · 4 tầng", specs: ["4×15m", "3 PN · Giếng trời", "Ban công sole"] },
-        { id: "np_curve", type: "nha-pho", badge: "Đường cong", area: "s", floor: "4", bud: "low", price: "2,1 tỷ", title: "Nhà phố Đường cong Bo tròn Đương đại", meta: "Hóc Môn · 4×14m · 4 tầng", specs: ["4×14m", "3 PN · Sân thượng", "Tối ưu đất hẹp"] },
+        { id: "np_curve", type: "nha-pho", badge: "Bo cong 2027", area: "s", floor: "4", bud: "low", price: "2,1 tỷ", title: "Nhà phố Đường cong Bo tròn Đương đại 2027", meta: "Hóc Môn · 4×14m · 4 tầng", specs: ["4×14m", "3 PN · Ban công bo cong", "Tối ưu đất hẹp"] },
         { id: "dusk", type: "nha-pho", badge: "Nhà phố KD", area: "s", floor: "4", bud: "mid", price: "2,9 tỷ", title: "Nhà phố Kết hợp Văn phòng & Ở", meta: "Quận 3 · 4,5×16m · 4 tầng", specs: ["4,5×16m", "Kính Low-E", "Đèn hắt kiến trúc"] },
 
         // 2. BIỆT THỰ & HỒ BƠI (3 ảnh riêng biệt)
@@ -2281,7 +2464,7 @@
         { id: "vuon_nhat", type: "nha-vuon", badge: "Nhà vườn Mái Nhật", area: "l", floor: "2", bud: "low", price: "1,35 tỷ", title: "Nhà Vườn Mái Nhật 1 Tầng Xòe 4 Phía", meta: "Hóc Môn · 12×14m · Hiên rộng 4 mặt thoáng", specs: ["Mái Nhật 24°", "Đua mái 1,1m", "Sân vườn 4 mặt"] },
         { id: "bt_nhat_2t", type: "nha-vuon", badge: "Biệt thự Mái Nhật", area: "l", floor: "2", bud: "mid", price: "2,85 tỷ", title: "Biệt Thự Vườn Mái Nhật 2 Tầng Hiện Đại", meta: "Bình Chánh · 10×18m · Đá tự nhiên & lam gỗ", specs: ["Mái Nhật 2 tầng", "4 PN · Gara xe", "Ốp đá tự nhiên"] },
         { id: "np_thai_3t", type: "nha-pho", badge: "Nhà phố Mái Thái", area: "m", floor: "3", bud: "mid", price: "2,75 tỷ", title: "Nhà Phố Mái Thái 3 Tầng Mặt Tiền 5m", meta: "Quận 12 · 5×18m · Mái chữ A giật cấp", specs: ["5×18m · 3 tầng", "Mái ngói chữ A", "Cổng sắt ô tô"] },
-        { id: "vn_chdv", type: "nha-pho", badge: "CHDV Cho thuê", area: "l", floor: "4", bud: "high", price: "4,6 tỷ", title: "Nhà Phố Căn Hộ Dịch Vụ 5 Tầng (16 Phòng)", meta: "Bình Thạnh · 5,5×20m · Hầm xe máy rộng", specs: ["16 phòng khép kín", "Ban công riêng", "Tối ưu dòng tiền"] },
+        { id: "vn_chdv", type: "nha-pho", badge: "CHDV Cho thuê", area: "l", floor: "4", bud: "high", price: "4,6 tỷ", title: "Nhà Phố Căn Hộ Dịch Vụ 5 Tầng (16 Phòng)", meta: "Bình Thạnh · 5,5×20m · Trệt để xe rộng", specs: ["16 phòng khép kín", "Trệt để xe rộng", "Tối ưu dòng tiền"] },
         { id: "vn_cong", type: "biet-thu", badge: "Cổng CNC & Sân", area: "m", floor: "3", bud: "low", price: "145 tr", title: "Cổng Rào Sắt CNC Đen & Sân Đậu Ô Tô Đá Chẻ", meta: "Hóc Môn · Đá bazan chống trượt · Hoa giấy", specs: ["Cổng CNC cắt laser", "Trụ ốp đá chẻ", "Đậu ô tô 7 chỗ"] },
         { id: "vn_tho", type: "noi-that", badge: "Phòng thờ Việt", area: "s", floor: "3", bud: "low", price: "85 tr", title: "Nội Thất Phòng Thờ Gỗ Tự Nhiên & Vách CNC Hoa Sen", meta: "Tầng thượng · Ánh sáng tự nhiên · Chuẩn phong thủy", specs: ["Gỗ tự nhiên", "Vách CNC hoa sen", "Ánh sáng ấm"] },
         { id: "vn_wc", type: "noi-that", badge: "WC Vách kính", area: "s", floor: "3", bud: "low", price: "65 tr", title: "Phòng Tắm Hoàn Thiện Vách Kính 10mm & Gạch 60×120", meta: "Thiết bị Inax/Toto · Gương đèn LED cảm ứng", specs: ["Kính 10mm", "Gạch 60×120 mờ", "TBVS Inax/Toto"] },
@@ -2290,11 +2473,11 @@
         { id: "vn_betong", type: "thi-cong", badge: "Đổ Bê tông tươi", area: "m", floor: "3", bud: "low", price: "Mác 250–300", title: "Đổ Bê Tông Tươi Sàn Dầm Bằng Xe Bơm Cần & Đầm Dùi", meta: "Lấy mẫu nén kiểm định · Bảo dưỡng ẩm 7 ngày", specs: ["Bê tông Mác 250", "Đầm dùi kỹ thuật", "Bảo dưỡng chuẩn"] },
         { id: "vn_xay", type: "thi-cong", badge: "Xây gạch Tuynel", area: "m", floor: "3", bud: "low", price: "Phần thô", title: "Xây Tường Gạch Tuynel 4 Lỗ & Đóng Lưới Chống Nứt", meta: "Mạch vữa đều · Đóng lưới mắt cáo tiếp giáp cột–tường", specs: ["Gạch Tuynel loại 1", "Lưới chống nứt", "Thẳng đứng Laser"] },
         { id: "vn_nang", type: "thi-cong", badge: "Nâng tầng Thép I", area: "m", floor: "3", bud: "low", price: "4,9 tr/m²", title: "Cải Tạo Nâng Tầng Nhà Cũ Bằng Khung Thép I & Cemboard", meta: "Giảm 40% tải móng cũ · Bao che lưới an toàn", specs: ["Khung thép hình I", "Sàn nhẹ Cemboard", "An toàn kết cấu"] },
-  { id: "bep_inox_kinh", type: "noi-that", badge: "Bếp Inox 304 · 2027", area: "m", floor: "3", bud: "mid", price: "7,2 tr/md", title: "Tủ Bếp Inox 304 Cánh Kính & Đá Nung Kết 2027", meta: "Chống nước 100% · Chống mối mọt · Phụ kiện Hafele", specs: ["Thùng Inox 304 CNC", "Cánh kính cường lực", "Mặt đá nung kết"] },
-  { id: "tu_ao_slim", type: "noi-that", badge: "Tủ Áo Slim · 2027", area: "m", floor: "3", bud: "mid", price: "4,5 tr/m²", title: "Tủ Quần Áo Cánh Kính Khung Nhôm Slim & Đèn LED", meta: "Phòng ngủ Master · Kịch trần · Kính sọc trà chống bụi", specs: ["Khung nhôm Slim 16mm", "Kính cường lực trà", "LED cảm biến mở cửa"] },
-  { id: "op_than_tre", type: "thi-cong", badge: "Tấm Ốp Than Tre", area: "m", floor: "3", bud: "low", price: "580k/m²", title: "Thi Công Vách TV Tấm Ốp Sợi Than Tre & Đèn Ray Nam Châm", meta: "Chống ẩm mốc tường · Không mùi Formaldehyde · Bo cong liền mạch", specs: ["Tấm ốp sợi than tre", "Chống ẩm mốc 100%", "Đèn ray nam châm"] },
+        { id: "bep_inox_kinh", type: "noi-that", badge: "Bếp Inox 304 · 2027", area: "m", floor: "3", bud: "mid", price: "7,2 tr/md", title: "Tủ Bếp Inox 304 Cánh Kính & Đá Nung Kết 2027", meta: "Chống nước 100% · Chống mối mọt · Phụ kiện Hafele", specs: ["Thùng Inox 304 CNC", "Cánh kính cường lực", "Mặt đá nung kết"] },
+        { id: "tu_ao_slim", type: "noi-that", badge: "Tủ Áo Slim · 2027", area: "m", floor: "3", bud: "mid", price: "4,5 tr/m²", title: "Tủ Quần Áo Cánh Kính Khung Nhôm Slim & Đèn LED", meta: "Phòng ngủ Master · Kịch trần · Kính sọc trà chống bụi", specs: ["Khung nhôm Slim 16mm", "Kính cường lực trà", "LED cảm biến mở cửa"] },
+        { id: "op_than_tre", type: "thi-cong", badge: "Tấm Ốp Than Tre", area: "m", floor: "3", bud: "low", price: "580k/m²", title: "Thi Công Vách TV Tấm Ốp Sợi Than Tre & Đèn Ray Nam Châm", meta: "Chống ẩm mốc tường · Không mùi Formaldehyde · Bo cong liền mạch", specs: ["Tấm ốp sợi than tre", "Chống ẩm mốc 100%", "Đèn ray nam châm"] },
       ];
-      let gT = "all", gA = "all", gF = "all", gB = "all", lbList = PROJECTS, lbIdx = 0;
+      let gT = "all", gA = "all", gF = "all", gB = "all", galLimit = 6, lbList = PROJECTS, lbIdx = 0;
       const lb = $("#lightbox");
       const openLb = (list, i) => {
         lbList = list; lbIdx = (i + list.length) % list.length;
@@ -2305,8 +2488,15 @@
       const drawGal = () => {
         const list = PROJECTS.filter((p) => (gT === "all" || p.type === gT) && (gA === "all" || p.area === gA) && (gF === "all" || p.floor === gF) && (gB === "all" || p.bud === gB));
         const grid = $("#gal-grid"); grid.innerHTML = "";
-        if (!list.length) { grid.innerHTML = `<p style="color:var(--muted)">Chưa có mẫu nhà khớp bộ lọc này.</p>`; return; }
-        list.forEach((it, i) => {
+        const moreWrap = $("#gal-more-wrap"), moreBtn = $("#gal-more-btn");
+        if (!list.length) {
+          grid.innerHTML = `<p style="color:var(--muted)">Chưa có mẫu nhà khớp bộ lọc này.</p>`;
+          if (moreWrap) moreWrap.style.display = "none";
+          return;
+        }
+        const isFiltered = gT !== "all" || gA !== "all" || gF !== "all" || gB !== "all";
+        const visible = isFiltered ? list : list.slice(0, galLimit);
+        visible.forEach((it, i) => {
           const el = document.createElement("article"); el.className = "gal-card"; el.tabIndex = 0;
           el.innerHTML = `<div class="gal-card__media"><img src="${RENDERS[it.id] || ""}" alt="${it.title}" loading="lazy" decoding="async"/></div>
             <div class="gal-card__body">
@@ -2329,9 +2519,34 @@
           el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goDetail(); } });
           grid.appendChild(el);
         });
+        if (moreWrap && moreBtn) {
+          const remain = list.length - visible.length;
+          if (!isFiltered && remain > 0) {
+            moreWrap.style.display = "flex";
+            moreBtn.textContent = `Xem thêm dự án (+${Math.min(6, remain)}) · Còn ${remain} mẫu`;
+          } else {
+            moreWrap.style.display = "none";
+          }
+        }
       };
+      if ($("#gal-more-btn")) {
+        $("#gal-more-btn").addEventListener("click", () => { galLimit += 6; drawGal(); });
+      }
       $$("#g-type-tabs .chip").forEach((b) => b.addEventListener("click", () => {
-        gT = b.dataset.type; $$("#g-type-tabs .chip").forEach((x) => x.classList.toggle("is-active", x === b)); drawGal();
+        if (!b.dataset.type) return;
+        gT = b.dataset.type;
+        if (gT === "all") galLimit = 6;
+        $$("#g-type-tabs .chip").forEach((x) => x.classList.toggle("is-active", x === b));
+        drawGal();
+      }));
+      $$("#quick-rail [data-qtype]").forEach((a) => a.addEventListener("click", () => {
+        const qt = a.dataset.qtype;
+        const tab = $(`#g-type-tabs .chip[data-type="${qt}"]`);
+        if (tab) {
+          gT = qt;
+          $$("#g-type-tabs .chip").forEach((x) => x.classList.toggle("is-active", x === tab));
+          drawGal();
+        }
       }));
       $("#g-area").addEventListener("change", (e) => { gA = e.target.value; drawGal(); });
       $("#g-floor").addEventListener("change", (e) => { gF = e.target.value; drawGal(); });
@@ -2432,6 +2647,7 @@
       const aiDrawer = $("#ai-drawer"), aiFab = $("#ai-fab"), aiLog = $("#ai-log");
       const toggleAI = (open) => { aiDrawer.classList.toggle("is-open", open); aiFab.setAttribute("aria-expanded", String(open)); if (open) $("#ai-input").focus(); };
       aiFab.addEventListener("click", () => toggleAI(!aiDrawer.classList.contains("is-open")));
+      if ($("#mob-ai-btn")) $("#mob-ai-btn").addEventListener("click", () => toggleAI(!aiDrawer.classList.contains("is-open")));
       $("#ai-close").addEventListener("click", () => toggleAI(false));
       $("#ai-wide").addEventListener("click", () => aiDrawer.classList.toggle("is-wide"));
 
@@ -2881,7 +3097,7 @@
         { num: "02 / TROPICAL MODERN", title: "Kiến trúc Nhiệt đới — Bê tông trần & lam gỗ chống nắng Tây", img: RENDERS.tropical, price: "7,4 – 7,7 triệu/m²", desc: "Ban công đua sâu kết hợp bồn hoa chống thấm 3 lớp, lam gỗ nhựa WPC ngoài trời giúp giảm 4–6°C nắng hướng Tây TP.HCM." },
         { num: "03 / INDOCHINE HERITAGE", title: "Đông Dương Sang trọng — Giao thoa Pháp cổ & Á Đông", img: RENDERS.indochine, price: "7,6 – 8,2 triệu/m²", desc: "Hệ vòm cong mềm mại, lan can sắt mỹ thuật, cửa lá sách gỗ và tông kem ấm tạo vị thế bề thế cho biệt thự phố hoặc lô góc 2 mặt tiền." },
         { num: "04 / WARM MINIMALIST INTERIOR", title: "Nội thất Thông tầng Ấm cúng — Gỗ sồi & ánh sáng tự nhiên", img: RENDERS.living, price: "Theo dự toán bóc tách", desc: "Thiết kế nội thất song song hồ sơ kết cấu ngay từ đầu, đồng bộ phòng khách thông tầng, bếp đảo đá nung kết và hệ chiếu sáng gián tiếp." },
-        { num: "05 / ROOFTOP & KITCHEN", title: "Bếp Đảo & Sân Thượng Vườn Thư Giãn", img: RENDERS.rooftop, price: "Bảo hành chống thấm 5 năm", desc: "Tận dụng sân thượng làm không gian BBQ & vườn xanh cho gia đình với quy trình chống thấm 3 lớp Sika chuẩn kỹ thuật MK-XDNHA." }
+        { num: "05 / ROOFTOP GARDEN", title: "Sân Thượng Vườn BBQ & Pergola Gỗ", img: RENDERS.rooftop, price: "Bảo hành chống thấm 5 năm", desc: "Tận dụng sân thượng làm không gian BBQ & vườn xanh thư giãn với giàn pergola gỗ nhựa WPC và quy trình chống thấm 3 lớp Sika chuẩn kỹ thuật MK-XDNHA." }
       ];
       $("#st-cards").innerHTML = ST_LIST.map((s) => `
         <article class="st-card">
