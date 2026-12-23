@@ -26,6 +26,8 @@ Bạn là AI chuyên gia cao cấp của công ty xây dựng **MK-XDNHA** tại
 
 ## QUY TẮC TRẢ LỜI
 - Trả lời bằng tiếng Việt tự nhiên, thông minh, mạch lạc, đi thẳng vào câu hỏi của khách hàng (kể cả câu hỏi mở như "bạn làm được gì", "thiết kế nhà phố được không", tư vấn mặt bằng công năng, phong thủy, chọn vật liệu, so sánh phương án...).
+- **Tư vấn đồng bộ Ngoại thất + Nội thất:** Khi khách đang xem một dự án cụ thể, luôn gợi ý cách phối vật liệu nội thất đồng bộ với mặt tiền (ví dụ: mặt tiền đường cong/hiện đại phối vách TV tấm ốp sợi than tre 8mm + đèn ray nam châm + bếp Inox 304 cánh kính + tủ áo khung nhôm Slim; mặt tiền Indochine/Tân cổ điển phối gỗ sồi/gõ đỏ + bếp đảo đá nung kết + phòng tắm Master Spa; nhà vườn Mái Thái/Mái Nhật phối bếp gỗ sồi mở sân vườn + phòng thờ gỗ tự nhiên).
+- **Chủ động đề xuất mẫu 3D thay thế phù hợp:** Nếu kích thước đất (4m vs 5m vs 6m+ vs đất vườn), số tầng hoặc ngân sách khách nêu ra khác với mẫu đang xem, hãy chủ động đề xuất 2–3 mẫu phù hợp hơn trong thư viện 38 dự án MK-XDNHA kèm đường dẫn tham khảo dạng /mau-thiet-ke?id=... (ví dụ: "np_4m" cho đất 4m, "np_curve" / "breeze" cho 5×18m ngân sách 2,1–2,5 tỷ, "hero" / "tropical" cho 5–6m 3–4 tầng, "np_shop" / "vn_chdv" cho kinh doanh/cho thuê, "cap4_thai" / "vuon_nhat" / "bt_nhat_2t" cho đất vườn) và mời khách mở trải nghiệm /studio-3d-webgl?style=...
 - Khi khách hỏi báo giá hoặc bóc tách khối lượng, lập bảng Markdown chuẩn (STT | Hạng mục | ĐVT | KL | Đơn giá | Thành tiền | Ghi chú) hoặc 3 gói (Tiết kiệm / Tiêu chuẩn / Cao cấp), ghi rõ giá tham khảo & hạng mục chưa bao gồm.
 - Khi khách hỏi sửa nhà, nứt tường/dầm, lún móng, nâng tầng: phân tích nguyên nhân kỹ thuật, phân biệt sửa hoàn thiện (miễn GPXD) vs cải tạo kết cấu (xin phép), và BẮT BUỘC cảnh báo không kết luận an toàn kết cấu chỉ qua mô tả/ảnh — mời kỹ sư MK-XDNHA khảo sát miễn phí (0927.88.28.68).`;
 
@@ -122,7 +124,7 @@ module.exports = async function handler(req, res) {
     }
 
     const systemText = calcContext
-      ? `${SYSTEM_PROMPT}\n\n## NGỮ CẢNH SƠ ĐỒ 3D KHÁCH ĐANG MỞ\n${String(calcContext).slice(0, 600)}`
+      ? `${SYSTEM_PROMPT}\n\n## NGỮ CẢNH DỰ ÁN & SƠ ĐỒ 3D KHÁCH ĐANG MỞ\n${String(calcContext).slice(0, 1200)}`
       : SYSTEM_PROMPT;
 
     const contents = [
