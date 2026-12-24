@@ -127,7 +127,7 @@ test('Area Breakdown math matches 100% across all structural designs & mau-thiet
     }
   }
   const hero = DESIGNS.find((d) => d.id === 'hero');
-  assert.equal(hero.areaBreakdown.totalEq, 458.5, 'Hero totalEq must be 458.5 m2');
+  assert.equal(hero.areaBreakdown.totalEq, 733.6, 'Hero 8x20m totalEq must be 733.6 m2');
 
   const mtk = fs.readFileSync(path.join(PUB, 'mau-thiet-ke.html'), 'utf8');
   for (const ev of ['cta_call', 'cta_zalo_header', 'cta_zalo_sticky', 'open_ai_drawer', 'fengshui_calc', 'package_select']) {
@@ -164,6 +164,17 @@ test('Area Breakdown math matches 100% across all structural designs & mau-thiet
   assert.equal(nam2000.canChi, 'Canh Thìn');
   assert.equal(nam2000.cung, 'Ly');
   assert.equal(nam2000.nhom, 'Đông Tứ Trạch');
+});
+
+
+// 7. Mobile CSS Grid Overflow Guard across all 5 core pages
+test('All 5 core pages enforce CSS Grid min-width: 0 mobile overflow protection', () => {
+  for (const fn of ['index.html', 'mau-thiet-ke.html', 'kinh-nghiem-thi-cong.html', 'thu-vien-cong-trinh.html', 'xu-huong-thiet-ke-2027.html']) {
+    const html = fs.readFileSync(path.join(PUB, fn), 'utf8');
+    assert.ok(/min-width:\s*0/.test(html), `Missing CSS Grid min-width: 0 guard in ${fn}`);
+  }
+  const mtk = fs.readFileSync(path.join(PUB, 'mau-thiet-ke.html'), 'utf8');
+  assert.ok(mtk.includes('minmax(0, 1fr)'), 'mau-thiet-ke.html must use minmax(0, 1fr) on .main-grid');
 });
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
