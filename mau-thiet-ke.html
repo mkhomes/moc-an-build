@@ -1,10 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Chi Tiết Dự Án Kiến Trúc &amp; Nội Thất Đồng Bộ | MK-XDNHA</title>
-  <meta name="description" content="Bài viết dự án kiến trúc & nội thất đồng bộ MK-XDNHA: ảnh Retina 4:3, câu chuyện thiết kế, công năng từng tầng, báo giá 3 gói, AI đề xuất phối cảnh 3D, phối màu & phong thủy Bát Trạch." />
+  <title>Chi Tiết Mẫu Thiết Kế, Mặt Bằng &amp; Dự Toán | MK-XDNHA</title>
+  <meta name="description" content="Xem chi tiết mẫu nhà MK-XDNHA: ảnh 4:3, mặt bằng 3D 1:1, 9 góc nhìn đồng bộ, bảng diện tích quy đổi minh bạch, phong thủy Bát Trạch chuẩn và AI Kiến trúc sư tư vấn." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCIgZmlsbD0ibm9uZSI+PHJlY3QgeD0iNjQiIHk9IjgwIiB3aWR0aD0iMTciIGhlaWdodD0iNDYiIHJ4PSIxLjUiIGZpbGw9IiMxMDJBMjAiLz48cmVjdCB4PSI4NiIgeT0iNjYiIHdpZHRoPSIxNyIgaGVpZ2h0PSI2MCIgcng9IjEuNSIgZmlsbD0iIzFCNDMzMiIvPjxyZWN0IHg9IjEwOCIgeT0iNTIiIHdpZHRoPSIxNyIgaGVpZ2h0PSI3NCIgcng9IjEuNSIgZmlsbD0iIzJENkE0RiIvPjxwb2x5Z29uIHBvaW50cz0iMTI5LDg5IDE1Nyw1MiAxNzYsNTIgMTQ3LDg5IDE3NiwxMjYgMTU3LDEyNiIgZmlsbD0iIzQwOTE2QyIvPjwvc3ZnPg==" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,789 +14,729 @@
   <script src="/mk-designs.js"></script>
   <style>
     :root {
-      --bg: #EAEFE9;
-      --bg-warm: #DFE7DD;
-      --card: #F5F8F4;
-      --forest: #0B2219;
-      --cta: #19593B;
-      --cta-h: #103F29;
-      --accent: #2D6A4F;
-      --ink: #071711;
-      --ink-2: #1A332A;
-      --line: rgba(11,34,25,0.16);
-      --neu-out: 8px 8px 18px rgba(16,42,32,0.11), -6px -6px 14px rgba(255,255,255,0.88);
-      --neu-in: inset 3px 3px 7px rgba(16,42,32,0.12), inset -3px -3px 7px rgba(255,255,255,0.86);
-      --r: 18px;
+      --bg: #EAEFE9; --bg-warm: #E0E7DF; --card: #F5F8F4;
+      --forest: #0B2219; --cta: #19593B; --cta-h: #103F29; --accent: #52B788;
+      --ink: #071711; --ink-2: #1E372D; --line: rgba(11,34,25,0.14);
+      --neu-out: 7px 7px 16px rgba(16,42,32,0.10), -5px -5px 12px rgba(255,255,255,0.88);
+      --neu-in: inset 3px 3px 6px rgba(16,42,32,0.10), inset -3px -3px 6px rgba(255,255,255,0.85);
+      --r: 16px;
     }
     * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      overflow-x: clip;
-      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
-    @media (min-width: 860px) { body { padding-bottom: 3rem; } }
-    h1, h2, h3 { font-family: "Lora", Georgia, serif; color: var(--forest); margin: 0; letter-spacing: -0.02em; line-height: 1.28; }
-    a { color: var(--cta); }
-    .container { width: min(1180px, 94vw); margin: 0 auto; }
-    .mono { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; color: var(--cta); display: inline-block; }
+    html, body { margin: 0; overflow-x: clip; font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.58; }
+    body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+    @media (min-width: 860px) { body { padding-bottom: 2.5rem; } }
+    h1, h2, h3 { font-family: "Lora", Georgia, serif; color: var(--forest); margin: 0; letter-spacing: -0.02em; }
+    .container { width: min(1160px, 94vw); margin: 0 auto; }
 
-    /* Sticky Header */
-    .hdr { position: sticky; top: 0; z-index: 40; background: rgba(234,239,233,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; padding: 0.65rem 0; }
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; border-radius: 999px;
-      background: var(--card); color: var(--forest); text-decoration: none; font-weight: 700; font-size: 0.86rem;
-      border: 1px solid rgba(255,255,255,0.85); box-shadow: 4px 4px 10px rgba(16,42,32,0.09), -3px -3px 8px rgba(255,255,255,0.85);
-      min-height: 48px;
+    /* Phase 1: Ultra-compact 1-line Mobile Header (<= 52px) */
+    .hdr { position: sticky; top: 0; z-index: 40; background: rgba(234,239,233,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; height: 50px; }
+    .hdr-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
+      height: 36px; padding: 0 0.78rem; border-radius: 999px; white-space: nowrap;
+      font-family: inherit; font-weight: 700; font-size: 0.82rem; text-decoration: none; cursor: pointer;
+      background: var(--card); color: var(--forest); border: 1px solid var(--line);
+      box-shadow: 3px 3px 8px rgba(16,42,32,0.08), -2px -2px 6px rgba(255,255,255,0.85);
     }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 48px;
-      padding: 0.62rem 1.15rem; border-radius: 999px; border: 1.5px solid transparent;
-      background: var(--cta); color: #fff; font-family: inherit; font-weight: 700; font-size: 0.88rem;
-      cursor: pointer; text-decoration: none; box-shadow: 0 8px 18px rgba(25,89,59,0.24); transition: .18s;
-      text-align: center;
-    }
-    .btn:hover { background: var(--cta-h); transform: translateY(-1px); }
-    .btn--out { background: var(--card); color: var(--forest); border-color: rgba(11,34,25,0.16); box-shadow: var(--neu-out); }
-    .btn--out:hover { background: #fff; color: var(--forest); }
-    .btn--zalo { background: #005CE6; color: #fff; box-shadow: 0 8px 18px rgba(0,92,230,0.24); }
-    .btn--zalo:hover { background: #0047B3; }
+    .hdr-btn--pri { background: var(--cta); color: #fff; border-color: var(--cta); box-shadow: 0 4px 12px rgba(25,89,59,0.24); }
+    .hdr-right { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
 
-    /* Breadcrumb */
-    .crumb {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
-      margin: 1rem 0 0.75rem; font-size: 0.82rem; font-weight: 600; color: var(--ink-2);
-    }
-    .crumb a { text-decoration: none; color: var(--cta); font-weight: 700; }
-    .crumb a:hover { text-decoration: underline; }
-    .crumb span[aria-hidden] { opacity: 0.55; }
+    /* Compact Mobile Breadcrumb vs Full Desktop Breadcrumb */
+    .crumb-mob { display: flex; align-items: center; gap: 0.35rem; margin: 0.55rem 0 0.5rem; font-size: 0.78rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb-mob a { color: var(--cta); text-decoration: none; font-weight: 700; }
+    .crumb-desk { display: none; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin: 0.85rem 0 0.65rem; font-size: 0.82rem; color: var(--ink-2); }
+    .crumb-desk a { color: var(--cta); text-decoration: none; font-weight: 700; }
+    @media (min-width: 768px) { .crumb-mob { display: none; } .crumb-desk { display: flex; } }
 
-    /* Main Split Layout */
-    .main-grid { display: grid; gap: 1.35rem; align-items: start; }
-    @media (min-width: 980px) { .main-grid { grid-template-columns: 1.16fr 0.84fr; } }
+    /* Main Layout */
+    .main-grid { display: grid; gap: 1.15rem; align-items: start; }
+    @media (min-width: 960px) { .main-grid { grid-template-columns: 1.16fr 0.84fr; } }
 
-    .card {
-      background: var(--card); border: 1.5px solid rgba(255,255,255,0.86); border-radius: var(--r);
-      padding: 1.25rem; box-shadow: var(--neu-out);
+    .card { background: var(--card); border: 1.5px solid rgba(255,255,255,0.84); border-radius: var(--r); padding: 1rem; box-shadow: var(--neu-out); }
+    @media (min-width: 768px) { .card { padding: 1.25rem; } }
+
+    /* Above-the-fold Hero Frame (ZERO overlays on photo!) */
+    .hero-frame { border-radius: var(--r); overflow: hidden; background: #DCE5DC; box-shadow: var(--neu-out); cursor: zoom-in; }
+    .hero-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; }
+    .hero-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.55rem; }
+    .act-btn {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      min-height: 40px; padding: 0.4rem 0.7rem; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--card); color: var(--forest); font-family: inherit; font-weight: 700; font-size: 0.82rem;
+      text-decoration: none; cursor: pointer; box-shadow: 4px 4px 10px rgba(16,42,32,0.07), -3px -3px 8px rgba(255,255,255,0.85);
     }
 
-    /* Clean 4:3 Hero Photo — STRICT ZERO OVERLAYS */
-    .hero-frame {
-      border-radius: var(--r); overflow: hidden; background: #0B2219;
-      box-shadow: var(--neu-out); cursor: zoom-in; border: 1.5px solid rgba(255,255,255,0.86);
-    }
-    .hero-frame img {
-      display: block; width: 100%; aspect-ratio: 4 / 3;
-      object-fit: cover; object-position: center 25%;
-      transition: transform .35s ease;
-    }
-    .hero-frame:hover img { transform: scale(1.02); }
+    /* Core Title + Price + Specs */
+    .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem; }
+    .sub-line { font-size: 0.76rem; font-weight: 700; color: var(--cta); }
+    .price-val { font-size: 1.28rem; font-weight: 800; color: var(--cta); }
+    .d-title { font-size: clamp(1.28rem, 2.8vw, 1.85rem); line-height: 1.24; margin-top: 0.25rem; }
+    .d-meta { font-size: 0.86rem; color: var(--ink-2); font-weight: 600; margin-top: 0.22rem; }
+    .spec-chips { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-top: 0.6rem; }
+    .spec-chip { padding: 0.28rem 0.65rem; border-radius: 999px; background: var(--bg-warm); color: var(--ink); font-size: 0.78rem; font-weight: 700; }
 
-    /* Clean Action Bar BELOW Hero Photo */
-    .hero-actions {
-      display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-top: 0.8rem;
+    /* Compact Summary Bullets + Accordion */
+    .layout-list { margin: 0.65rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.38rem; font-size: 0.88rem; color: var(--ink-2); }
+    .acc-list { display: grid; gap: 0.55rem; margin-top: 0.9rem; }
+    .acc-item { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .acc-item summary {
+      padding: 0.72rem 0.9rem; font-weight: 700; font-size: 0.88rem; color: var(--forest);
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
     }
-    @media (min-width: 520px) { .hero-actions { grid-template-columns: repeat(3, 1fr); } }
-    .hero-actions .btn { width: 100%; padding: 0.65rem 0.9rem; font-size: 0.86rem; }
+    .acc-item summary::-webkit-details-marker { display: none; }
+    .acc-item summary::after { content: "+"; font-size: 1.1rem; font-weight: 800; color: var(--cta); }
+    .acc-item[open] summary::after { content: "−"; }
+    .acc-body { padding: 0 0.9rem 0.85rem; font-size: 0.88rem; color: var(--ink-2); line-height: 1.65; }
 
-    /* Editorial Story & Specs */
-    .spec-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
-    .spec-chip { padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--bg-warm); color: var(--forest); font-size: 0.82rem; font-weight: 700; border: 1px solid rgba(11,34,25,0.1); }
-    .story-wrap { margin-top: 1rem; display: grid; gap: 0.75rem; font-size: 0.95rem; color: var(--ink-2); }
-    .story-wrap p { margin: 0; }
-    .layout-list { margin: 0.65rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; font-size: 0.92rem; color: var(--ink-2); }
+    /* Phase 3: Transparent Area Breakdown Table (3 compact cols) & Selectable 3 Packages */
+    .tbl-clean { width: 100%; border-collapse: collapse; margin-top: 0.65rem; font-size: 0.83rem; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    .tbl-clean th, .tbl-clean td { padding: 0.52rem 0.6rem; text-align: left; border-bottom: 1px solid var(--line); }
+    .tbl-clean th { background: var(--forest); color: #fff; font-weight: 700; font-size: 0.78rem; }
+    .tbl-clean td:last-child, .tbl-clean th:last-child { text-align: right; white-space: nowrap; font-weight: 700; }
+    .tbl-clean tr.tbl-tot td { background: #E3F3EA; color: var(--forest); font-weight: 800; border-bottom: 0; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.48rem; margin-top: 0.75rem; }
+    @media (max-width: 520px) { .pkg-grid { grid-template-columns: 1fr; } }
+    .pkg-btn {
+      text-align: left; padding: 0.68rem 0.78rem; border-radius: 12px; border: 1.5px solid var(--line);
+      background: var(--bg); color: var(--ink); font-family: inherit; cursor: pointer; display: grid; gap: 0.18rem; transition: .15s;
+    }
+    .pkg-btn.is-on { border-color: var(--cta); background: #E6F4EC; box-shadow: 0 4px 12px rgba(25,89,59,0.14); }
+    .pkg-btn strong { font-size: 0.82rem; color: var(--forest); }
+    .pkg-btn span { font-size: 0.8rem; color: var(--ink-2); font-weight: 600; }
 
-    /* 3-Package Cost Cards */
-    .pkg-grid { display: grid; gap: 0.75rem; margin-top: 0.85rem; }
-    @media (min-width: 640px) { .pkg-grid { grid-template-columns: repeat(3, 1fr); } }
-    .pkg-card {
-      padding: 0.95rem; border-radius: 14px; background: var(--bg);
-      border: 1.5px solid var(--line); box-shadow: var(--neu-in);
-      display: grid; gap: 0.35rem; align-content: start;
-    }
-    .pkg-card--std {
-      background: linear-gradient(155deg, rgba(25,89,59,0.12), rgba(245,248,244,0.95));
-      border-color: var(--cta); box-shadow: var(--neu-out);
-    }
-    .pkg-lbl { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--cta); }
-    .pkg-txt { font-size: 0.86rem; color: var(--ink); font-weight: 600; line-height: 1.5; }
+    /* 1:1 Floor Plan Blueprint & 9-Shot Swipe Gallery */
+    .fp-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.55rem 0 0.7rem; }
+    .fp-tab { min-height: 38px; padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--forest); font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .fp-tab.is-on { background: var(--cta); color: #fff; border-color: var(--cta); }
+    .fp-3d-img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: #fff; border: 1px solid var(--line); margin-bottom: 0.65rem; cursor: zoom-in; }
+    .fp-svg-wrap { width: 100%; border-radius: 12px; background: #FDFEFE; border: 1.5px solid rgba(11,34,25,0.16); padding: 0.45rem; }
+    .fp-svg-wrap svg { display: block; width: 100%; height: auto; }
 
-    /* Synchronized Interiors Grid — STRICT ZERO OVERLAYS */
-    .int-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 0.95rem; }
-    @media (min-width: 520px) { .int-grid { grid-template-columns: repeat(2, 1fr); } }
-    .int-card {
-      background: var(--bg); border-radius: 16px; overflow: hidden;
-      border: 1.5px solid rgba(255,255,255,0.86); box-shadow: var(--neu-out);
-      display: flex; flex-direction: column; cursor: zoom-in; transition: transform .2s ease;
+    .gal-mode-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
+    .mode-btn { min-height: 34px; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--forest); font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .mode-btn.is-on { background: var(--cta); color: #fff; border-color: var(--cta); }
+    .int-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    @media (min-width: 768px) { .int-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 767px) {
+      .int-grid.is-swipe { display: flex; overflow-x: auto; gap: 0.7rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 0.4rem; }
+      .int-grid.is-swipe .int-card { flex: 0 0 82%; scroll-snap-align: start; }
+      .int-grid.is-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
     }
-    .int-card:hover { transform: translateY(-2px); }
-    .int-card img {
-      display: block; width: 100%; aspect-ratio: 4 / 3;
-      object-fit: cover; object-position: center 30%;
+    .int-card { background: var(--bg); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; display: flex; flex-direction: column; }
+    .int-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .int-card__b { padding: 0.58rem 0.68rem; display: grid; gap: 0.16rem; }
+    .int-card__room { font-size: 0.72rem; font-weight: 800; color: var(--cta); }
+    .int-card__title { font-size: 0.84rem; font-weight: 700; color: var(--forest); line-height: 1.3; }
+    .int-card__mat { font-size: 0.76rem; color: var(--ink-2); }
+
+    /* Phase 2: Unified Interactive Tools Tabs (Palettes + Feng Shui + AI 3D) */
+    .tool-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; background: var(--bg); padding: 0.3rem; border-radius: 14px; border: 1px solid var(--line); }
+    .tool-tab {
+      min-height: 42px; padding: 0.4rem 0.35rem; border-radius: 10px; border: 0; background: transparent;
+      color: var(--ink-2); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: .15s;
     }
-    .int-card__b { padding: 0.9rem 1rem; display: grid; gap: 0.3rem; }
-    .int-room { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cta); }
-    .int-title { font-size: 0.95rem; font-weight: 700; color: var(--forest); line-height: 1.38; }
-    .int-mat { font-size: 0.82rem; color: var(--ink-2); line-height: 1.48; }
+    .tool-tab.is-on { background: var(--cta); color: #fff; box-shadow: 0 4px 10px rgba(25,89,59,0.22); }
+    .tool-pane { display: none; margin-top: 0.9rem; }
+    .tool-pane.is-on { display: block; }
+
+    .mlock-tbl { width: 100%; border-collapse: collapse; margin-top: 0.7rem; font-size: 0.83rem; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    .mlock-tbl th, .mlock-tbl td { padding: 0.52rem 0.65rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .mlock-tbl th { width: 35%; color: var(--forest); background: var(--bg); font-weight: 700; }
+    .pal-grid { display: grid; gap: 0.5rem; margin-top: 0.65rem; }
+    .pal-btn { width: 100%; text-align: left; padding: 0.65rem 0.8rem; border-radius: 12px; cursor: pointer; border: 1.5px solid var(--line); background: var(--bg); font-family: inherit; display: grid; gap: 0.3rem; }
+    .pal-btn.is-on { border-color: var(--cta); background: #E6F4EC; }
+    .swatches { display: flex; gap: 0.38rem; }
+    .sw { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.18); }
+
+    /* Feng Shui Separated Blocks */
+    .fs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.6rem; }
+    @media (max-width: 520px) { .fs-grid { grid-template-columns: 1fr; } }
+    .inp, .sel { width: 100%; min-height: 44px; padding: 0.5rem 0.75rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); box-shadow: var(--neu-in); font-family: inherit; font-size: 16px; color: var(--ink); font-weight: 600; }
+    .fs-split { display: grid; gap: 0.6rem; margin-top: 0.75rem; }
+    @media (min-width: 640px) { .fs-split { grid-template-columns: 1fr 1fr; } }
+    .fs-box { padding: 0.8rem 0.9rem; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 0.84rem; display: grid; gap: 0.32rem; }
+    .fs-box h4 { margin: 0; font-size: 0.84rem; color: var(--cta); font-weight: 800; }
+    .fs-note { margin-top: 0.55rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: #FFF8E6; border: 1px solid rgba(180,83,9,0.25); font-size: 0.78rem; color: #78350F; }
 
     /* AI 3D Recommender */
-    .rec-groups { display: grid; gap: 0.95rem; margin-top: 0.9rem; }
-    .rec-grp { display: grid; gap: 0.45rem; }
-    .rec-lbl { font-size: 0.82rem; font-weight: 800; color: var(--forest); }
-    .rec-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .rec-pill {
-      min-height: 48px; padding: 0.5rem 0.95rem; border-radius: 12px;
-      border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
-      font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
-      transition: .16s; box-shadow: 3px 3px 8px rgba(16,42,32,0.08), -2px -2px 6px rgba(255,255,255,0.8);
-    }
-    .rec-pill:hover { border-color: var(--cta); }
-    .rec-pill.is-on { background: var(--cta); border-color: var(--cta); color: #fff; box-shadow: 0 6px 14px rgba(25,89,59,0.28); }
-    .rec-results { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.05rem; }
-    @media (min-width: 640px) { .rec-results { grid-template-columns: repeat(3, 1fr); } }
-    .rec-card {
-      background: var(--bg); border-radius: 16px; overflow: hidden;
-      border: 1.5px solid rgba(255,255,255,0.88); box-shadow: var(--neu-out);
-      display: flex; flex-direction: column;
-    }
-    .rec-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; }
-    .rec-card__b { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
-    .match-badge {
-      display: inline-flex; align-items: center; gap: 0.3rem; align-self: flex-start;
-      padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--forest); color: #fff;
-      font-size: 0.74rem; font-weight: 800;
-    }
-    .rec-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-top: auto; padding-top: 0.4rem; }
-    .rec-links a { min-height: 44px; padding: 0.4rem 0.55rem; font-size: 0.78rem; border-radius: 10px; }
+    .rec-grid { display: grid; gap: 0.65rem; margin-top: 0.6rem; }
+    .rec-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.3rem; }
+    .rec-pill { min-height: 36px; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .rec-pill.is-on { background: var(--cta); color: #fff; border-color: var(--cta); }
+    .rec-res { display: grid; gap: 0.65rem; margin-top: 0.8rem; }
+    .rec-item { display: grid; grid-template-columns: 92px 1fr; gap: 0.7rem; padding: 0.65rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); align-items: center; }
+    .rec-item img { width: 92px; height: 69px; object-fit: cover; border-radius: 8px; display: block; }
 
-    /* Interactive Color Palettes */
-    .pal-grid { display: grid; gap: 0.65rem; margin-top: 0.8rem; }
-    .pal-btn {
-      width: 100%; text-align: left; padding: 0.8rem 0.95rem; border-radius: 14px; cursor: pointer;
-      border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-family: inherit;
-      display: grid; gap: 0.35rem; transition: .18s; min-height: 52px;
-    }
-    .pal-btn.is-on { border-color: var(--cta); background: color-mix(in srgb, var(--cta) 10%, var(--card)); box-shadow: var(--neu-out); }
-    .swatches { display: flex; gap: 0.45rem; align-items: center; }
-    .sw { width: 24px; height: 24px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.2); }
-
-    /* Feng Shui Calculator */
-    .fs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-top: 0.8rem; }
-    @media (max-width: 560px) { .fs-grid { grid-template-columns: 1fr; } }
-    .inp, .sel {
-      width: 100%; min-height: 48px; padding: 0.65rem 0.9rem; border-radius: 12px;
-      border: 1.5px solid var(--line); background: var(--bg); box-shadow: var(--neu-in);
-      font-family: inherit; font-size: 16px; color: var(--ink); font-weight: 600;
-    }
-    .fs-res {
-      margin-top: 0.85rem; padding: 1rem 1.05rem; border-radius: 14px;
-      background: linear-gradient(135deg, rgba(25,89,59,0.11), rgba(25,89,59,0.03));
-      border: 1.5px solid rgba(25,89,59,0.3); font-size: 0.9rem; display: grid; gap: 0.45rem; color: var(--ink);
-    }
-
-    /* Proactive AI Design Concierge */
+    /* AI Chat Box */
     .ai-box { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
-    @media (min-width: 980px) { .ai-box { position: sticky; top: 5.2rem; max-height: calc(100vh - 6.4rem); } }
-    .ai-head { padding: 1.05rem 1.2rem; background: linear-gradient(135deg, #0B2219, #19593B); color: #fff; }
-    .ai-head h2 { color: #fff; font-size: 1.12rem; margin-top: 0.2rem; }
-    .ai-log { padding: 1rem; display: grid; gap: 0.75rem; overflow-y: auto; max-height: 420px; background: var(--bg); }
-    .msg { padding: 0.8rem 1rem; border-radius: 14px; font-size: 0.9rem; line-height: 1.58; max-width: 94%; }
+    @media (min-width: 960px) { .ai-box { position: sticky; top: 4.1rem; max-height: calc(100vh - 5rem); } }
+    .ai-head { padding: 0.9rem 1.05rem; background: linear-gradient(135deg, #0B2219, #19593B); color: #fff; }
+    .ai-head h2 { color: #fff; font-size: 1.05rem; }
+    .ai-log { padding: 0.85rem; display: grid; gap: 0.6rem; overflow-y: auto; max-height: 340px; background: var(--bg); }
+    .msg { padding: 0.68rem 0.85rem; border-radius: 12px; font-size: 0.85rem; line-height: 1.52; max-width: 92%; }
     .msg--bot { background: var(--card); color: var(--ink); border: 1px solid var(--line); justify-self: start; }
     .msg--user { background: var(--cta); color: #fff; justify-self: end; }
-    .ai-quick {
-      display: flex; gap: 0.5rem; padding: 0.65rem 0.9rem; overflow-x: auto; flex-wrap: nowrap;
-      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; border-top: 1px solid var(--line); background: var(--card);
-    }
-    .q-chip {
-      flex: 0 0 auto; scroll-snap-align: start; min-height: 44px; padding: 0.42rem 0.85rem; border-radius: 999px;
-      border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-family: inherit;
-      font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-    .q-chip:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
-    .ai-form { display: flex; gap: 0.5rem; padding: 0.75rem 0.9rem; border-top: 1px solid var(--line); background: var(--card); }
+    .ai-quick { display: flex; gap: 0.4rem; padding: 0.55rem 0.8rem; overflow-x: auto; border-top: 1px solid var(--line); background: var(--card); }
+    .q-chip { flex: 0 0 auto; min-height: 36px; padding: 0.3rem 0.72rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .ai-form { display: flex; gap: 0.45rem; padding: 0.65rem 0.8rem; border-top: 1px solid var(--line); background: var(--card); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 42px; padding: 0.5rem 1rem; border-radius: 999px; border: 0; background: var(--cta); color: #fff; font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer; text-decoration: none; }
 
-    /* Related Designs (6 clean 4:3 cards, ZERO overlays) */
-    .rel-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 0.95rem; }
-    @media (min-width: 520px) { .rel-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 900px) { .rel-grid { grid-template-columns: repeat(3, 1fr); } }
-    .rel-card {
-      text-decoration: none; color: inherit; background: var(--card); border-radius: 16px; overflow: hidden;
-      border: 1.5px solid rgba(255,255,255,0.86); box-shadow: var(--neu-out); display: flex; flex-direction: column;
-      transition: transform .18s;
+    /* Phase 2: Horizontal Swipe Related & Guides on Mobile */
+    .rel-rail { display: flex; overflow-x: auto; gap: 0.75rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 0.45rem; margin-top: 0.7rem; }
+    .rel-card { flex: 0 0 74%; scroll-snap-align: start; text-decoration: none; color: inherit; background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--neu-out); display: flex; flex-direction: column; }
+    .rel-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; display: block; }
+    .rel-card__b { padding: 0.7rem 0.8rem; display: grid; gap: 0.2rem; }
+    @media (min-width: 768px) {
+      .rel-rail { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+      .rel-card { flex: none; }
     }
-    .rel-card:hover { transform: translateY(-2px); }
-    .rel-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; display: block; }
-    .rel-card__b { padding: 0.9rem 1rem; display: grid; gap: 0.3rem; }
+    .guide-rail { display: flex; overflow-x: auto; gap: 0.65rem; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; margin-top: 0.65rem; }
+    .guide-link { flex: 0 0 78%; scroll-snap-align: start; padding: 0.8rem 0.95rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--forest); font-weight: 700; font-size: 0.86rem; box-shadow: var(--neu-out); }
+    @media (min-width: 768px) { .guide-rail { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; } .guide-link { flex: none; } }
 
-    /* Related Guides (3 cards) */
-    .guide-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin-top: 0.95rem; }
-    @media (min-width: 700px) { .guide-grid { grid-template-columns: repeat(3, 1fr); } }
-    .guide-card {
-      text-decoration: none; color: var(--forest); background: var(--card); border-radius: 16px;
-      padding: 1.1rem; border: 1.5px solid rgba(255,255,255,0.86); box-shadow: var(--neu-out);
-      display: grid; gap: 0.45rem; align-content: space-between; min-height: 112px; transition: .18s;
-    }
-    .guide-card:hover { border-color: var(--cta); transform: translateY(-2px); }
-    .guide-card strong { font-size: 0.96rem; line-height: 1.42; color: var(--forest); }
-    .guide-card span { font-size: 0.8rem; font-weight: 700; color: var(--cta); }
+    /* Fullscreen Lightbox */
+    .zoom-modal { position: fixed; inset: 0; z-index: 120; background: rgba(7,23,17,0.95); display: none; place-items: center; padding: 1rem; }
+    .zoom-modal.is-open { display: grid; }
+    .zoom-modal img { max-width: 95vw; max-height: 78vh; border-radius: 10px; object-fit: contain; }
+    .zoom-nav { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; color: #fff; font-size: 0.86rem; }
+    .zoom-nav button { min-height: 40px; padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; cursor: pointer; }
 
-    /* Fullscreen Project Lightbox with Prev/Next */
-    .zoom-modal {
-      position: fixed; inset: 0; z-index: 120; background: rgba(7,23,17,0.96);
-      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 0.85rem; padding: 1rem;
-    }
-    .zoom-modal.is-open { display: flex; }
-    .zoom-bar {
-      width: min(980px, 96vw); display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; color: #fff;
-    }
-    .zoom-stage {
-      position: relative; width: min(1040px, 96vw); display: flex; align-items: center; justify-content: center;
-    }
-    .zoom-stage img { max-width: 100%; max-height: 74vh; border-radius: 12px; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-    .zoom-nav {
-      display: flex; align-items: center; justify-content: center; gap: 0.75rem;
-    }
-    .zoom-btn {
-      min-width: 48px; min-height: 48px; padding: 0 1rem; border-radius: 999px;
-      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
-      font-family: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer;
-    }
-    .zoom-btn:hover { background: var(--cta); border-color: var(--cta); }
-    .zoom-cap { color: #E2EFE8; font-size: 0.9rem; text-align: center; max-width: 760px; }
-
-    /* Mobile Bottom Sticky Bar */
+    /* Phase 1: Compact Mobile Sticky Bottom Bar (<= 64px, 3 distinct actions) */
     .mob-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
-      display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px;
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
       background: rgba(245,248,244,0.97); backdrop-filter: blur(12px); border-top: 1px solid var(--line);
     }
-    .mob-bar a, .mob-bar button { min-height: 48px; border-radius: 12px; font-size: 0.82rem; padding: 0 8px; }
-    @media (min-width: 860px) { .mob-bar { display: none; } }
-  
-    /* Deep 4-Section Editorial Article & 2D Floor Plan Blueprint */
-    .art-sections { display: grid; gap: 1rem; margin-top: 1rem; }
-    .art-sec { padding: 0.95rem 1.05rem; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
-    .art-sec h3 { font-size: 1rem; color: var(--forest); margin: 0 0 0.4rem; font-family: "Be Vietnam Pro", sans-serif; font-weight: 800; }
-    .art-sec p { margin: 0; font-size: 0.92rem; color: var(--ink-2); line-height: 1.72; }
-    .fp-box { margin-top: 1.15rem; padding: 1.05rem; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
-    .fp-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.65rem 0 0.85rem; }
-    .fp-tab { min-height: 40px; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--forest); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .fp-tab.is-on { background: var(--cta); color: #fff; border-color: var(--cta); }
-    .fp-svg-wrap { width: 100%; overflow-x: auto; border-radius: 12px; background: #FDFEFE; border: 1.5px solid rgba(11,34,25,0.16); padding: 0.6rem; }
-    .fp-svg-wrap svg { display: block; width: 100%; height: auto; min-width: 310px; }
-
-  
-    /* Master Plan Material Lock Table (2-col Mobile-First) & Swipe 9-Shot Gallery */
-    .mlock-tbl { width: 100%; border-collapse: collapse; margin-top: 0.7rem; font-size: 0.86rem; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-    .mlock-tbl th, .mlock-tbl td { padding: 0.58rem 0.7rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-    .mlock-tbl tr:last-child th, .mlock-tbl tr:last-child td { border-bottom: 0; }
-    .mlock-tbl th { width: 36%; color: var(--forest); font-weight: 700; background: var(--bg); }
-    .mlock-tbl td { color: var(--ink-2); }
-    .fp-3d-img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: #fff; border: 1px solid var(--line); margin-bottom: 0.7rem; cursor: zoom-in; }
-    .gal-mode-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
-    .mode-btn { min-height: 36px; padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--forest); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .mode-btn.is-on { background: var(--cta); color: #fff; border-color: var(--cta); }
-    @media (max-width: 767px) {
-      .int-grid.is-swipe { display: flex !important; overflow-x: auto; gap: 0.75rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 0.45rem; }
-      .int-grid.is-swipe .int-card { flex: 0 0 82%; scroll-snap-align: start; }
-      .int-grid.is-2col { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 0.65rem; }
+    .mob-bar a, .mob-bar button {
+      height: 44px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 0.84rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; text-decoration: none; border: 1px solid var(--line); cursor: pointer;
     }
-
+    .mob-call { background: var(--card); color: var(--forest); }
+    .mob-zalo { background: #0068FF; color: #fff; border-color: #0068FF !important; }
+    .mob-ai { background: var(--cta); color: #fff; border-color: var(--cta) !important; }
+    @media (min-width: 860px) { .mob-bar { display: none; } }
   </style>
 </head>
 <body>
+  <!-- PHASE 1: COMPACT 1-LINE HEADER (<= 52px) -->
   <header class="hdr">
     <div class="container hdr__in">
-      <a href="/thu-vien-cong-trinh" class="back-btn">← Thư viện 38 Dự án</a>
-      <div style="display:flex;gap:0.5rem">
-        <a href="/studio-3d-webgl" class="btn btn--out" id="hdr-studio">🧊 Studio 3D</a>
-        <a href="https://zalo.me/0927882868" target="_blank" rel="noopener" class="btn btn--zalo">💬 Zalo KTS</a>
+      <a href="/thu-vien-cong-trinh" class="hdr-btn">← 40 Mẫu</a>
+      <div class="hdr-right">
+        <a href="/studio-3d-webgl" id="hdr-3d" class="hdr-btn">🧊 3D</a>
+        <a href="https://zalo.me/0927882868" target="_blank" rel="noopener" id="hdr-zalo" class="hdr-btn hdr-btn--pri">Zalo</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- BREADCRUMB NAVIGATION -->
-    <nav class="crumb" aria-label="Đường dẫn trang">
-      <a href="/">Trang chủ</a>
-      <span aria-hidden="true">/</span>
-      <a href="/thu-vien-cong-trinh">Thư viện công trình</a>
-      <span aria-hidden="true">/</span>
-      <a href="/thu-vien-cong-trinh" id="crumb-line" style="color:var(--cta);text-decoration:none;font-weight:700">Nhà phố hiện đại</a> <span>›</span> <span id="crumb-badge">Phong cách</span>
-      <span aria-hidden="true">/</span>
+    <!-- Compact Breadcrumb on Mobile / Full Breadcrumb on Desktop -->
+    <nav class="crumb-mob" aria-label="Đường dẫn rút gọn">
+      <a href="/thu-vien-cong-trinh" id="crumb-mob-style">← Mẫu nhà</a>
+      <span>/</span>
+      <strong id="crumb-mob-title" style="color:var(--forest);overflow:hidden;text-overflow:ellipsis">Chi tiết</strong>
+    </nav>
+    <nav class="crumb-desk" aria-label="Đường dẫn trang">
+      <a href="/">Trang chủ</a> <span>›</span>
+      <a href="/thu-vien-cong-trinh" id="crumb-line">Nhà phố hiện đại</a> <span>›</span>
+      <span id="crumb-badge">Phong cách</span> <span>›</span>
       <strong id="crumb-title" style="color:var(--forest)">Chi tiết</strong>
     </nav>
 
     <div class="main-grid">
-      <!-- LEFT COLUMN: EDITORIAL ARTICLE, INTERIORS, AI 3D RECOMMENDER, PALETTES, FENG SHUI -->
-      <div style="display:grid;gap:1.25rem">
-        <!-- 4:3 RETINA HERO PHOTO (ZERO OVERLAYS) + CLEAN ACTION BAR BELOW -->
+      <!-- LEFT COLUMN -->
+      <div style="display:grid;gap:1rem">
+        <!-- ABOVE-THE-FOLD HERO PHOTO (ZERO OVERLAYS) -->
         <div>
-          <div class="hero-frame" id="hero-zoom-trigger" role="button" tabindex="0" aria-label="Phóng to ảnh mặt tiền dự án">
-            <img id="d-img" src="" alt="Mẫu thiết kế MK-XDNHA" fetchpriority="high" decoding="async" />
+          <div class="hero-frame" id="hero-zoom-trigger">
+            <img id="d-img" src="" width="1080" height="810" alt="Mẫu thiết kế MK-XDNHA" fetchpriority="high" decoding="async" />
           </div>
-          <div class="hero-actions">
-            <button type="button" class="btn btn--out" id="btn-zoom-hero">🔍 Phóng to 2×</button>
-            <a href="/studio-3d-webgl" class="btn btn--out" id="btn-open-studio">🧊 Mở Studio 3D</a>
-            <a href="https://zalo.me/0927882868" target="_blank" rel="noopener" class="btn btn--zalo" id="btn-zalo-plan">💬 Nhận bản vẽ Zalo</a>
+          <div class="hero-bar">
+            <button type="button" class="act-btn" id="act-zoom">🔍 Phóng to toàn màn hình</button>
+            <a href="/studio-3d-webgl" class="act-btn" id="act-3d">🧊 Mở Studio 3D</a>
           </div>
         </div>
 
-        <!-- EDITORIAL STORY, LAYOUT & 3-PACKAGE COST CARDS -->
-        <article class="card">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem">
-            <span class="mono" id="d-badge">MK-XDNHA</span>
-            <strong style="font-size:1.38rem;color:var(--cta)" id="d-price"></strong>
+        <!-- CORE SUMMARY + ACCORDION TECHNICAL DETAILS -->
+        <section class="card">
+          <div class="head-row">
+            <span class="sub-line" id="d-badge">MK-XDNHA</span>
+            <strong class="price-val" id="d-price"></strong>
           </div>
-          <h1 id="d-title" style="font-size:clamp(1.48rem,3.1vw,2.05rem);margin-top:0.3rem"></h1>
-          <div id="d-meta" style="color:var(--ink-2);font-size:0.94rem;margin-top:0.3rem;font-weight:600"></div>
+          <h1 class="d-title" id="d-title"></h1>
+          <div class="d-meta" id="d-meta"></div>
           <div class="spec-chips" id="d-specs"></div>
 
-          <div class="story-wrap" id="d-story"></div>
-
-          <h2 style="font-size:1.12rem;margin-top:1.35rem">📐 Công năng từng tầng &amp; Giải pháp kiến trúc</h2>
+          <h2 style="font-size:1.02rem;margin-top:0.95rem">Công năng chính từng tầng</h2>
           <ul class="layout-list" id="d-layout"></ul>
-          <div class="fp-box" id="d-floorplans"><strong style="font-size:0.96rem;color:var(--forest)">📐 Sơ đồ mặt bằng bố trí công năng từng tầng</strong><div class="fp-tabs" id="fp-tabs"></div><img id="fp-3d-img" class="fp-3d-img" src="" alt="Mặt bằng 3D tách lớp" loading="lazy" decoding="async" /><div class="fp-svg-wrap" id="fp-svg"></div><div style="font-size:0.78rem;color:var(--ink-2);margin-top:0.5rem">Mặt tiền phía bên trái · Giếng trời &amp; cầu thang lấy sáng trung tâm · Bố trí điều chỉnh theo đúng kích thước sổ đỏ thực tế.</div></div>
 
-          <h2 style="font-size:1.12rem;margin-top:1.35rem">💰 Khung báo giá tham khảo 3 gói MK-XDNHA</h2>
-          <div class="pkg-grid" id="d-costs"></div>
-        </article>
-
-        <!-- SYNCHRONIZED INTERIOR ROOMS (ZERO OVERLAYS, 4:3 RETINA) -->
-        <section class="card" aria-labelledby="h-interiors">
-          <span class="mono">NỘI THẤT &amp; CHI TIẾT ĐỒNG BỘ</span>
-          <h2 id="h-interiors" style="font-size:1.25rem;margin-top:0.2rem">Không Gian Nội Thất Đồng Bộ Trong Dự Án</h2>
-          <p style="margin:0.35rem 0 0;font-size:0.88rem;color:var(--ink-2)">Chạm vào bất kỳ ảnh nào bên dưới để xem toàn màn hình sắc nét và lướt toàn bộ bộ ảnh dự án.</p>
-          <div class="gal-mode-bar"><span style="font-size:0.82rem;color:var(--ink-2);font-weight:600">Trọn bộ 9 góc nhìn khóa đồng bộ tọa độ &amp; vật liệu</span><div style="display:flex;gap:0.35rem"><button type="button" class="mode-btn is-on" id="gal-swipe-btn">Trượt ngang</button><button type="button" class="mode-btn" id="gal-grid-btn">Lưới 2 cột</button></div></div><div class="int-grid is-swipe" id="d-interiors"></div>
+          <!-- Phase 2: Accordion for 4 Deep Technical Sections -->
+          <div class="acc-list" id="d-story"></div>
         </section>
 
-        <!-- AI 3D RECOMMENDER -->
-        <section class="card" id="ai-3d-recommender" aria-labelledby="h-rec">
-          <span class="mono">✨ GỢI Ý THÔNG MINH THEO 38 DỰ ÁN THỰC TẾ</span>
-          <h2 id="h-rec" style="font-size:1.25rem;margin-top:0.2rem">AI Đề Xuất Phối Cảnh 3D Phù Hợp Nhu Cầu Của Bạn</h2>
-          <p style="margin:0.35rem 0 0;font-size:0.88rem;color:var(--ink-2)">Chọn thông số lô đất &amp; gu kiến trúc của gia đình, hệ thống sẽ chấm điểm độ khớp (% Match) trên toàn bộ 38 dự án MK-XDNHA.</p>
+        <!-- PHASE 3: TRANSPARENT AREA BREAKDOWN & 3-PACKAGE PRICING -->
+        <section class="card" id="d-area-card">
+          <h2 style="font-size:1.08rem">Bảng bóc tách diện tích quy đổi &amp; Dự toán 3 gói</h2>
+          <table class="tbl-clean" id="d-area-tbl" aria-label="Bảng tính diện tích quy đổi"></table>
+          <div id="d-area-note" style="font-size:0.78rem;color:var(--ink-2);margin-top:0.45rem"></div>
+          <div class="pkg-grid" id="d-packages"></div>
+        </section>
 
-          <div class="rec-groups">
-            <div class="rec-grp" data-rec="frontage">
-              <span class="rec-lbl">1. Mặt tiền / Khuôn đất</span>
-              <div class="rec-pills">
-                <button type="button" class="rec-pill" data-val="4m">Nhà phố 4m</button>
-                <button type="button" class="rec-pill is-on" data-val="5m">Nhà phố 5m</button>
-                <button type="button" class="rec-pill" data-val="6m+">Biệt thự / 6m+</button>
-                <button type="button" class="rec-pill" data-val="vuon">Đất vườn rộng</button>
-              </div>
-            </div>
-            <div class="rec-grp" data-rec="floors">
-              <span class="rec-lbl">2. Quy mô số tầng</span>
-              <div class="rec-pills">
-                <button type="button" class="rec-pill" data-val="1">1 tầng / Cấp 4</button>
-                <button type="button" class="rec-pill is-on" data-val="2-3">2 – 3 tầng</button>
-                <button type="button" class="rec-pill" data-val="4-5">4 – 5 tầng</button>
-              </div>
-            </div>
-            <div class="rec-grp" data-rec="budget">
-              <span class="rec-lbl">3. Ngân sách dự kiến</span>
-              <div class="rec-pills">
-                <button type="button" class="rec-pill" data-val="low">Dưới 2,5 tỷ</button>
-                <button type="button" class="rec-pill is-on" data-val="mid">2,5 – 4 tỷ</button>
-                <button type="button" class="rec-pill" data-val="high">Trên 4 tỷ</button>
-              </div>
-            </div>
-            <div class="rec-grp" data-rec="style">
-              <span class="rec-lbl">4. Gu thiết kế yêu thích</span>
-              <div class="rec-pills">
-                <button type="button" class="rec-pill" data-val="curve">Đường cong mềm</button>
-                <button type="button" class="rec-pill is-on" data-val="tropical">Nhiệt đới / Biophilic</button>
-                <button type="button" class="rec-pill" data-val="neoclassic">Tân cổ điển / Indochine</button>
-                <button type="button" class="rec-pill" data-val="vuon">Mái Thái / Mái Nhật</button>
-                <button type="button" class="rec-pill" data-val="commercial">Kinh doanh / CHDV</button>
-              </div>
+        <!-- 1:1 FLOOR PLAN (3D CUTAWAY + BLUEPRINT SVG) -->
+        <section class="card" id="d-floorplans">
+          <h2 style="font-size:1.08rem">Mặt bằng bố trí công năng (Khung 1:1 đọc rõ trên điện thoại)</h2>
+          <div class="fp-tabs" id="fp-tabs"></div>
+          <img id="fp-3d-img" class="fp-3d-img" src="" width="1080" height="1080" alt="Mặt bằng 3D tách lớp" loading="lazy" decoding="async" />
+          <div class="fp-svg-wrap" id="fp-svg"></div>
+        </section>
+
+        <!-- 9-SHOT SYNCHRONIZED SWIPE GALLERY -->
+        <section class="card">
+          <h2 style="font-size:1.08rem;margin-bottom:0.4rem">Bộ 9 góc nhìn đồng bộ tọa độ &amp; vật liệu</h2>
+          <div class="gal-mode-bar">
+            <span style="font-size:0.78rem;color:var(--ink-2)">Vuốt ngang hoặc chạm ảnh để phóng to 01 → 09</span>
+            <div style="display:flex;gap:0.35rem">
+              <button type="button" class="mode-btn is-on" id="gal-swipe-btn">Trượt ngang</button>
+              <button type="button" class="mode-btn" id="gal-grid-btn">Lưới 2 cột</button>
             </div>
           </div>
-
-          <button type="button" class="btn" id="btn-run-rec" style="margin-top:1rem;width:100%">✨ AI Đề xuất 3 Phối cảnh 3D hợp nhất</button>
-          <div class="rec-results" id="rec-results" aria-live="polite"></div>
-          <button type="button" class="btn btn--out" id="btn-rec-ask-ai" style="margin-top:0.9rem;width:100%;display:none">💬 Nhờ AI Kiến trúc sư phân tích 3 mẫu này</button>
+          <div class="int-grid is-swipe" id="d-interiors"></div>
         </section>
 
-        <!-- COLOR & MATERIAL PALETTE PICKER -->
-        <section class="card">
-          <span class="mono">🎨 PHỐI MÀU &amp; VẬT LIỆU ĐỀ XUẤT</span>
-          <h2 style="font-size:1.2rem;margin-top:0.2rem">Chọn thử bảng màu yêu thích (AI sẽ tư vấn đồng bộ ngoại – nội thất)</h2>
-          <div class="pal-grid" id="d-palettes"></div>
-        </section>
-
-        <!-- FENG SHUI BAT TRACH CALCULATOR (EXACT CAN-CHI NAP AM) -->
-        <section class="card">
-          <span class="mono">🧭 TÍNH PHONG THỦY BÁT TRẠCH THEO TUỔI &amp; HƯỚNG ĐẤT</span>
-          <h2 style="font-size:1.2rem;margin-top:0.2rem">Xem mệnh Ngũ hành, màu sơn hợp tuổi &amp; hướng bố trí đẹp</h2>
-          <div class="fs-grid">
-            <label style="display:grid;gap:5px;font-size:0.82rem;font-weight:700">Năm sinh gia chủ
-              <input id="fs-year" type="number" min="1940" max="2015" value="1980" class="inp" />
-            </label>
-            <label style="display:grid;gap:5px;font-size:0.82rem;font-weight:700">Giới tính
-              <select id="fs-gender" class="sel"><option value="nam">Nam</option><option value="nu">Nữ</option></select>
-            </label>
-            <label style="display:grid;gap:5px;font-size:0.82rem;font-weight:700">Hướng đất dự kiến
-              <select id="fs-dir" class="sel">
-                <option value="Đông Nam">Đông Nam</option><option value="Đông">Đông</option>
-                <option value="Nam">Nam</option><option value="Bắc">Bắc</option>
-                <option value="Tây">Tây</option><option value="Tây Bắc">Tây Bắc</option>
-                <option value="Tây Nam">Tây Nam</option><option value="Đông Bắc">Đông Bắc</option>
-              </select>
-            </label>
+        <!-- PHASE 2: UNIFIED INTERACTIVE TOOLS TABS (PALETTES + FENG SHUI + AI 3D) -->
+        <section class="card" id="tools-card">
+          <div class="tool-tabs" role="tablist">
+            <button type="button" class="tool-tab is-on" data-pane="pane-pal" role="tab">🎨 Phối màu &amp; Vật liệu</button>
+            <button type="button" class="tool-tab" data-pane="pane-fs" role="tab">🧭 Bát Trạch</button>
+            <button type="button" class="tool-tab" data-pane="pane-ai3d" role="tab">✨ AI Đề xuất 3D</button>
           </div>
-          <div class="fs-res" id="fs-out"></div>
-          <button type="button" class="btn" id="fs-ask-ai" style="margin-top:0.85rem;width:100%">✨ Gửi kết quả Phong thủy này để AI tư vấn sâu cho mẫu nhà →</button>
+
+          <!-- TAB 1: PALETTES & MATERIAL LOCK -->
+          <div class="tool-pane is-on" id="pane-pal">
+            <h3 style="font-size:1rem">Hồ sơ vật liệu cố định (Khóa đồng bộ cả bộ ảnh)</h3>
+            <table class="mlock-tbl" id="d-material-lock"></table>
+            <h3 style="font-size:1rem;margin-top:0.9rem">Chọn thử bảng màu yêu thích</h3>
+            <div class="pal-grid" id="d-palettes"></div>
+          </div>
+
+          <!-- TAB 2: STANDARDIZED BAT TRACH FENG SHUI -->
+          <div class="tool-pane" id="pane-fs">
+            <h3 style="font-size:1rem">Tra cứu Niên mệnh Ngũ hành &amp; Cung phi Bát Trạch</h3>
+            <div class="fs-grid">
+              <label style="display:grid;gap:4px;font-size:0.78rem;font-weight:700">Năm sinh gia chủ
+                <input id="fs-year" type="number" min="1940" max="2015" value="1980" class="inp" />
+              </label>
+              <label style="display:grid;gap:4px;font-size:0.78rem;font-weight:700">Giới tính (tính Cung phi)
+                <select id="fs-gender" class="sel"><option value="nam">Nam</option><option value="nu">Nữ</option></select>
+              </label>
+              <label style="display:grid;gap:4px;font-size:0.78rem;font-weight:700">Hướng đất dự kiến
+                <select id="fs-dir" class="sel">
+                  <option value="Đông Nam">Đông Nam</option><option value="Đông">Đông</option>
+                  <option value="Nam">Nam</option><option value="Bắc">Bắc</option>
+                  <option value="Tây">Tây</option><option value="Tây Bắc">Tây Bắc</option>
+                  <option value="Tây Nam">Tây Nam</option><option value="Đông Bắc">Đông Bắc</option>
+                </select>
+              </label>
+            </div>
+            <div class="fs-split" id="fs-out"></div>
+            <div class="fs-note">⚠ <strong>Lưu ý:</strong> Kết quả mang tính tham khảo — Kiến trúc sư MK-XDNHA sẽ rà soát chi tiết theo thực địa, tọa độ la bàn &amp; sổ đỏ thực tế.</div>
+            <button type="button" class="btn" id="fs-ask-ai" style="margin-top:0.7rem;width:100%">Gửi kết quả này để AI tư vấn bố trí bếp &amp; bàn thờ →</button>
+          </div>
+
+          <!-- TAB 3: AI 3D RECOMMENDER -->
+          <div class="tool-pane" id="pane-ai3d">
+            <h3 style="font-size:1rem">Chọn nhu cầu để AI gợi ý 3 phối cảnh 3D hợp nhất</h3>
+            <div class="rec-grid">
+              <div><strong style="font-size:0.8rem">1. Mặt tiền / Loại đất</strong>
+                <div class="rec-pills" data-rec="frontage">
+                  <button type="button" class="rec-pill" data-val="4m">Nhà phố 4m</button>
+                  <button type="button" class="rec-pill is-on" data-val="5m">Nhà phố 5m</button>
+                  <button type="button" class="rec-pill" data-val="6m+">Biệt thự / 6m+</button>
+                  <button type="button" class="rec-pill" data-val="vuon">Đất vườn rộng</button>
+                </div>
+              </div>
+              <div><strong style="font-size:0.8rem">2. Quy mô tầng</strong>
+                <div class="rec-pills" data-rec="floors">
+                  <button type="button" class="rec-pill" data-val="1">1 tầng / Cấp 4</button>
+                  <button type="button" class="rec-pill is-on" data-val="2-3">2 – 3 tầng</button>
+                  <button type="button" class="rec-pill" data-val="4-5">4 – 5 tầng</button>
+                </div>
+              </div>
+              <div><strong style="font-size:0.8rem">3. Ngân sách dự kiến</strong>
+                <div class="rec-pills" data-rec="budget">
+                  <button type="button" class="rec-pill" data-val="low">Dưới 2,5 tỷ</button>
+                  <button type="button" class="rec-pill is-on" data-val="mid">2,5 – 4 tỷ</button>
+                  <button type="button" class="rec-pill" data-val="high">Trên 4 tỷ</button>
+                </div>
+              </div>
+              <div><strong style="font-size:0.8rem">4. Gu thiết kế</strong>
+                <div class="rec-pills" data-rec="style">
+                  <button type="button" class="rec-pill" data-val="curve">Đường cong mềm</button>
+                  <button type="button" class="rec-pill is-on" data-val="tropical">Nhiệt đới</button>
+                  <button type="button" class="rec-pill" data-val="neoclassic">Tân cổ điển / Indochine</button>
+                  <button type="button" class="rec-pill" data-val="vuon">Mái Thái / Mái Nhật</button>
+                  <button type="button" class="rec-pill" data-val="commercial">Kinh doanh / CHDV</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn" id="rec-run" style="margin-top:0.75rem;width:100%">✨ AI Tìm 3 Phối cảnh 3D hợp nhất</button>
+            <div class="rec-res" id="rec-out"></div>
+          </div>
         </section>
       </div>
 
-      <!-- RIGHT COLUMN: PROACTIVE AI DESIGN CONCIERGE -->
-      <aside class="card ai-box" id="ai-section" aria-label="AI Chuyên Gia Tư Vấn Mẫu Thiết Kế">
+      <!-- RIGHT COLUMN: AI ARCHITECT CONCIERGE -->
+      <aside class="card ai-box" id="ai-section" aria-label="AI Kiến trúc sư tư vấn">
         <div class="ai-head">
-          <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.12em;color:#8CE2B5;text-transform:uppercase">✦ AI KIẾN TRÚC SƯ TƯ VẤN RIÊNG DỰ ÁN NÀY</span>
-          <h2>Chăm sóc &amp; Tư vấn Ngoại – Nội thất · Phong thủy · Báo giá</h2>
+          <div style="font-size:0.7rem;font-weight:800;letter-spacing:0.1em;color:#8CE2B5">AI KIẾN TRÚC SƯ MK-XDNHA</div>
+          <h2>Tư vấn chỉnh công năng · Vật liệu · Báo giá</h2>
         </div>
         <div class="ai-log" id="ai-log"></div>
         <div class="ai-quick" id="ai-quick">
-          <button type="button" class="q-chip" data-q="Tư vấn phối màu sơn mặt tiền và vật liệu nội thất đồng bộ đẹp nhất cho dự án này">🎨 Phối ngoại – nội thất</button>
-          <button type="button" class="q-chip" data-q="Tư vấn phong thủy bố trí cửa chính, bếp và phòng thờ cho mẫu này">🧭 Xem phong thủy</button>
-          <button type="button" class="q-chip" data-q="Đất nhà tôi rộng 5x18m, chỉnh công năng hoặc gợi ý mẫu 3D nào hợp hơn?">📐 Chỉnh theo đất nhà mình</button>
-          <button type="button" class="q-chip" data-q="Bóc tách báo giá tham khảo 3 gói Tiết kiệm, Tiêu chuẩn và Cao cấp cho mẫu này">💰 Bóc tách 3 gói</button>
+          <button type="button" class="q-chip" data-q="Bóc tách chi tiết chi phí Phần thô và Trọn gói cho mẫu này">💰 Bóc tách chi phí</button>
+          <button type="button" class="q-chip" data-q="Tư vấn tối ưu vật liệu theo nguyên tắc 80/20 để tiết kiệm 30% cho mẫu này">🧱 Tối ưu 80/20</button>
+          <button type="button" class="q-chip" data-q="Đất nhà tôi rộng 5x18m, chỉnh công năng mẫu này thế nào cho thoáng?">📐 Chỉnh theo đất</button>
         </div>
         <form class="ai-form" id="ai-form">
-          <input id="ai-input" class="inp" type="text" placeholder="Nhập kích thước đất, năm sinh hoặc nhu cầu của anh/chị…" required />
-          <button type="submit" class="btn" style="flex-shrink:0;padding:0.55rem 1.1rem">Gửi</button>
+          <input id="ai-input" class="inp" type="text" placeholder="Nhập kích thước đất, năm sinh hoặc câu hỏi…" required />
+          <button type="submit" class="btn" style="flex-shrink:0;padding:0.45rem 0.9rem">Gửi</button>
         </form>
       </aside>
     </div>
 
-    <!-- 6 SIMILAR PROJECT ARTICLES -->
-    <section style="margin-top:2.2rem" aria-labelledby="h-rel">
-      <span class="mono">KHÁM PHÁ THÊM</span>
-      <h2 id="h-rel" style="font-size:1.38rem;margin-top:0.2rem">6 Bài Viết Dự Án Tương Tự</h2>
-      <div class="rel-grid" id="rel-grid"></div>
+    <!-- PHASE 2: COMPACT HORIZONTAL SWIPE RELATED PROJECTS (4 ITEMS) & GUIDES (3 ITEMS) -->
+    <section style="margin-top:1.5rem">
+      <h2 style="font-size:1.18rem">4 Dự án tương tự nổi bật</h2>
+      <div class="rel-rail" id="rel-grid"></div>
     </section>
 
-    <!-- 3 RELATED TECHNICAL & PRICING GUIDES -->
-    <section style="margin-top:2.1rem" aria-labelledby="h-guides">
-      <span class="mono">CẨM NANG XÂY DỰNG MK-XDNHA</span>
-      <h2 id="h-guides" style="font-size:1.32rem;margin-top:0.2rem">Bài Viết Kỹ Thuật &amp; Báo Giá Liên Quan</h2>
-      <div class="guide-grid" id="rel-guides"></div>
+    <section style="margin-top:1.25rem">
+      <h2 style="font-size:1.12rem">Cẩm nang kỹ thuật &amp; dự toán liên quan</h2>
+      <div class="guide-rail" id="rel-guides"></div>
     </section>
   </main>
 
-  <!-- FULLSCREEN PROJECT LIGHTBOX (PREV / NEXT ACROSS EXTERIOR + INTERIORS) -->
-  <div id="zoom-modal" class="zoom-modal" role="dialog" aria-modal="true" aria-label="Xem bộ ảnh dự án toàn màn hình">
-    <div class="zoom-bar">
-      <strong id="zoom-counter" style="font-size:0.9rem">1 / 1</strong>
-      <button type="button" id="zoom-close" class="zoom-btn" aria-label="Đóng xem ảnh">✕ Đóng</button>
-    </div>
-    <div class="zoom-stage">
-      <img id="zoom-img" src="" alt="Ảnh dự án MK-XDNHA" />
-    </div>
-    <div class="zoom-cap" id="zoom-cap"></div>
-    <div class="zoom-nav">
-      <button type="button" id="zoom-prev" class="zoom-btn">← Ảnh trước</button>
-      <button type="button" id="zoom-next" class="zoom-btn">Ảnh sau →</button>
+  <!-- FULLSCREEN LIGHTBOX (01 -> 09) -->
+  <div id="zoom-modal" class="zoom-modal" role="dialog" aria-modal="true" aria-label="Phóng to ảnh">
+    <button type="button" id="zoom-close" style="position:fixed;top:0.85rem;right:0.85rem;background:rgba(255,255,255,0.18);color:#fff;border:0;width:42px;height:42px;border-radius:999px;font-size:1.35rem;cursor:pointer">×</button>
+    <div style="text-align:center">
+      <img id="zoom-img" src="" alt="Ảnh phóng to MK-XDNHA" />
+      <div id="zoom-cap" style="color:#E2E8F0;font-size:0.84rem;margin-top:0.45rem"></div>
+      <div class="zoom-nav" style="justify-content:center">
+        <button type="button" id="zoom-prev">← Trước</button>
+        <span id="zoom-idx">1 / 1</span>
+        <button type="button" id="zoom-next">Sau →</button>
+      </div>
     </div>
   </div>
 
-  <!-- MOBILE STICKY ACTION BAR -->
-  <div class="mob-bar">
-    <a href="tel:0927882868" class="btn btn--out">☎ Gọi KTS</a>
-    <a href="https://zalo.me/0927882868" target="_blank" rel="noopener" class="btn btn--zalo">Zalo mẫu này</a>
-    <button type="button" class="btn" id="mob-jump-ai">✦ Hỏi AI mẫu này</button>
-  </div>
+  <!-- PHASE 1: COMPACT MOBILE STICKY BOTTOM BAR (<= 64px, 3 DISTINCT ACTIONS) -->
+  <nav class="mob-bar" aria-label="Liên hệ nhanh">
+    <a href="tel:0927882868" id="mob-call" class="mob-call">☎ Gọi</a>
+    <a href="https://zalo.me/0927882868" target="_blank" rel="noopener" id="mob-zalo" class="mob-zalo">💬 Zalo</a>
+    <button type="button" id="mob-jump-ai" class="mob-ai">✦ AI</button>
+  </nav>
 
   <script>
     (() => {
       const $ = (s) => document.querySelector(s);
-      const $$ = (s) => Array.from(document.querySelectorAll(s));
+      const $$ = (s) => [...document.querySelectorAll(s)];
+
+      // Phase 4: Safe GA4 / GTM Event Tracking Helper
+      window.dataLayer = window.dataLayer || [];
+      function mkTrack(event, params = {}) {
+        const payload = Object.assign({ event, page: location.pathname + location.search }, params);
+        window.dataLayer.push(payload);
+        if (typeof window.gtag === "function") {
+          try { window.gtag("event", event, params); } catch {}
+        }
+      }
+      window.mkTrack = mkTrack;
+
       const designs = Array.isArray(window.MK_DESIGNS) ? window.MK_DESIGNS : [];
       const imgs = window.MK_IMG || {};
       const params = new URLSearchParams(location.search);
       const reqId = params.get("id") || (designs[0] && designs[0].id) || "hero";
-      const design = designs.find((d) => d.id === reqId) || designs[0] || {
-        id: "hero", imgKey: "img_01", badge: "Nhà phố", price: "3,4 tỷ",
-        title: "Nhà phố 4 tầng Biophilic Lam gỗ Lớn & Vườn treo",
-        meta: "Quận 7 · 5×20m · 4 tầng + Sân thượng",
-        specs: ["5×20m", "Lam gỗ chống nắng", "Vườn treo 4 tầng"],
-        story: ["Thiết kế nhà phố 4 tầng tối ưu thông gió và ánh sáng tự nhiên."],
-        layout: ["Tầng Trệt: Khách + Bếp + Gara"],
-        interiors: [],
-        costPackages: { tietKiem: "7,2 tr/m²", tieuChuan: "7,5 tr/m²", caoCap: "8,0 tr/m²" },
-        aiProfile: { frontage: "5m", floors: "4-5", budget: "mid", style: "tropical", studioPreset: "tropical" },
-        palettes: [],
-        relatedGuides: []
-      };
+      const design = designs.find((d) => d.id === reqId) || designs[0];
+      if (!design) return;
 
-      const imgSrc = imgs[design.imgKey] || "";
-      const preset = (design.aiProfile && design.aiProfile.studioPreset) || "tropical";
-      const studioUrl = `/studio-3d-webgl?style=${encodeURIComponent(preset)}&from=${encodeURIComponent(design.id)}`;
-
-      document.title = `${design.title} | Kiến Trúc & Nội Thất Đồng Bộ — MK-XDNHA`;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc && design.story && design.story[0]) {
-        metaDesc.setAttribute("content", `${design.title} (${design.meta}, ${design.price}). ${design.story[0]}`);
-      }
-
-      // Dynamic JSON-LD Article
-      const ld = document.createElement("script");
-      ld.type = "application/ld+json";
-      ld.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": design.title,
-        "description": (design.story && design.story.join(" ")) || design.meta,
-        "image": imgSrc.startsWith("http") ? imgSrc : `${location.origin}${imgSrc}`,
-        "author": { "@type": "Organization", "name": "MK-XDNHA" },
-        "publisher": { "@type": "Organization", "name": "MK-XDNHA" },
-        "mainEntityOfPage": location.href,
-        "datePublished": "2026-10-01",
-        "dateModified": "2026-12-23"
-      });
-      document.head.appendChild(ld);
-
-      // Populate Hero, Breadcrumb & Editorial Article
-      $("#d-img").src = imgSrc;
+      const heroSrc = imgs[design.imgKey] || "";
+      document.title = `${design.title} | Mặt Bằng & Dự Toán — MK-XDNHA`;
+      $("#d-img").src = heroSrc;
       $("#d-img").alt = design.title;
-      $("#btn-open-studio").href = studioUrl;
-      $("#hdr-studio").href = studioUrl;
-      const lineEl = $("#crumb-line");
-      if (lineEl) { lineEl.textContent = design.lineLabel || design.badge || "Mẫu nhà"; lineEl.href = "/thu-vien-cong-trinh?line=" + encodeURIComponent(design.line || "all"); }
+
+      const preset = (design.aiProfile && design.aiProfile.studioPreset) || "modern";
+      const studioHref = `/studio-3d-webgl?style=${encodeURIComponent(preset)}&from=${encodeURIComponent(design.id)}`;
+      $("#hdr-3d").href = studioHref;
+      $("#act-3d").href = studioHref;
+
+      // Breadcrumbs
+      $("#crumb-mob-style").textContent = "← " + (design.styleTag || design.lineLabel || "Mẫu nhà");
+      $("#crumb-mob-style").href = "/thu-vien-cong-trinh?line=" + encodeURIComponent(design.line || "all");
+      $("#crumb-mob-title").textContent = design.title;
+      $("#crumb-line").textContent = design.lineLabel || design.badge || "Mẫu nhà";
+      $("#crumb-line").href = "/thu-vien-cong-trinh?line=" + encodeURIComponent(design.line || "all");
       $("#crumb-badge").textContent = design.styleTag || design.badge || "Hiện đại";
       $("#crumb-title").textContent = design.title;
-      $("#d-badge").textContent = (design.lineLabel ? design.lineLabel + " · " : "") + (design.styleTag || design.badge || "MK-XDNHA");
+
+      // Core metadata
+      $("#d-badge").textContent = (design.lineLabel ? design.lineLabel + " · " : "") + (design.styleTag || "");
       $("#d-price").textContent = design.price || "";
       $("#d-title").textContent = design.title;
       $("#d-meta").textContent = design.meta || "";
       $("#d-specs").innerHTML = (design.specs || []).map((s) => `<span class="spec-chip">${s}</span>`).join("");
-      $("#d-story").innerHTML = Array.isArray(design.articleSections) && design.articleSections.length
-        ? `<div class="art-sections">${design.articleSections.map((sec) => `<article class="art-sec"><h3>${sec.heading}</h3><p>${sec.body}</p></article>`).join("")}</div>`
-        : (design.story || []).map((p) => `<p>${p}</p>`).join("");
       $("#d-layout").innerHTML = (design.layout || []).map((l) => `<li>${l}</li>`).join("");
-      // Interactive 2D Architectural Floor Plan SVG Renderer
-      const fps = Array.isArray(design.floorPlans) && design.floorPlans.length ? design.floorPlans : [];
-      const fpBox = $("#d-floorplans");
-      if (fpBox && fps.length) {
+
+      // Phase 2: Accordion for 4 Deep Technical Sections (1st open, others collapsible)
+      const secs = Array.isArray(design.articleSections) ? design.articleSections : [];
+      $("#d-story").innerHTML = secs.map((sec, idx) => `
+        <details class="acc-item"${idx === 0 ? " open" : ""}>
+          <summary>${sec.heading}</summary>
+          <div class="acc-body">${sec.body}</div>
+        </details>`).join("");
+
+      // Phase 3: Transparent Area Breakdown Table & Selectable 3 Packages
+      const ab = design.areaBreakdown;
+      const fmtNum = (n) => Math.abs(n - Math.round(n)) < 0.05 ? String(Math.round(n)) : n.toFixed(1).replace(".", ",");
+      if (ab && Array.isArray(ab.rows) && ab.totalEq) {
+        $("#d-area-tbl").innerHTML = `
+          <thead><tr><th>Hạng mục</th><th>m² × Hệ số</th><th>Quy đổi</th></tr></thead>
+          <tbody>
+            ${ab.rows.map((r) => `<tr><td>${r.item}</td><td>${fmtNum(r.base)} × ${fmtNum(r.coef)}%</td><td>${fmtNum(r.eq)} m²</td></tr>`).join("")}
+            <tr class="tbl-tot"><td colspan="2">Tổng diện tích quy đổi</td><td>${fmtNum(ab.totalEq)} m²</td></tr>
+          </tbody>`;
+        $("#d-area-note").textContent = ab.note || "";
+      } else {
+        $("#d-area-tbl").innerHTML = `<tbody><tr class="tbl-tot"><td>Đơn giá tham khảo</td><td>${design.price}</td></tr></tbody>`;
+        $("#d-area-note").textContent = (ab && ab.note) || "";
+      }
+
+      const cp = design.costPackages || {};
+      const pkgDefs = [
+        { id: "tietKiem", label: "Gói Tiết kiệm", val: cp.tietKiem || "" },
+        { id: "tieuChuan", label: "Gói Tiêu chuẩn", val: cp.tieuChuan || "" },
+        { id: "caoCap", label: "Gói Cao cấp", val: cp.caoCap || "" },
+      ].filter((x) => x.val);
+      let selectedPkg = pkgDefs[1] || pkgDefs[0] || { id: "tieuChuan", label: "Gói Tiêu chuẩn", val: design.price };
+      $("#d-packages").innerHTML = pkgDefs.map((p, i) => `
+        <button type="button" class="pkg-btn${i === 1 ? " is-on" : ""}" data-pkg="${p.id}">
+          <strong>${p.label}</strong><span>${p.val}</span>
+        </button>`).join("");
+      $$("#d-packages .pkg-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          $$("#d-packages .pkg-btn").forEach((x) => x.classList.remove("is-on"));
+          b.classList.add("is-on");
+          selectedPkg = pkgDefs.find((x) => x.id === b.dataset.pkg) || selectedPkg;
+          mkTrack("package_select", { design_id: design.id, package: selectedPkg.id, price: selectedPkg.val });
+        });
+      });
+
+      // 9-Shot Lightbox Gallery
+      const gallery9 = Array.isArray(design.gallery9) && design.gallery9.length ? design.gallery9 : (design.interiors || []);
+      const lbSlides = gallery9.map((g) => ({ src: imgs[g.imgKey] || "", cap: `${g.room} — ${g.title}` }));
+      let lbIdx = 0;
+      const zModal = $("#zoom-modal");
+      function openLightbox(idx) {
+        if (!lbSlides.length) return;
+        lbIdx = (idx + lbSlides.length) % lbSlides.length;
+        $("#zoom-img").src = lbSlides[lbIdx].src;
+        $("#zoom-cap").textContent = lbSlides[lbIdx].cap;
+        $("#zoom-idx").textContent = `${lbIdx + 1} / ${lbSlides.length}`;
+        zModal.classList.add("is-open");
+      }
+      $("#hero-zoom-trigger").addEventListener("click", () => openLightbox(2));
+      $("#act-zoom").addEventListener("click", () => openLightbox(2));
+      $("#zoom-close").addEventListener("click", () => zModal.classList.remove("is-open"));
+      $("#zoom-prev").addEventListener("click", () => openLightbox(lbIdx - 1));
+      $("#zoom-next").addEventListener("click", () => openLightbox(lbIdx + 1));
+      zModal.addEventListener("click", (e) => { if (e.target === zModal) zModal.classList.remove("is-open"); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") zModal.classList.remove("is-open"); });
+
+      // 1:1 Floor Plan Viewer (3D Cutaway + Crisp SVG Blueprint)
+      const fps = Array.isArray(design.floorPlans) ? design.floorPlans : [];
+      if (fps.length) {
         const renderFp = (idx) => {
           const fp = fps[idx] || fps[0];
           $("#fp-tabs").innerHTML = fps.map((f, i) => `<button type="button" class="fp-tab${i===idx?" is-on":""}" data-fp="${i}">${f.floor}</button>`).join("");
-          $("#fp-tabs").querySelectorAll(".fp-tab").forEach((b) => b.addEventListener("click", () => renderFp(Number(b.dataset.fp))));
+          $$("#fp-tabs .fp-tab").forEach((b) => b.addEventListener("click", () => renderFp(Number(b.dataset.fp))));
+          const fp3d = $("#fp-3d-img");
+          const fpKey = idx === 0 ? (design.floorPlanImgs && design.floorPlanImgs.tret) : (design.floorPlanImgs && design.floorPlanImgs.lau);
+          fp3d.src = imgs[fpKey] || imgs.img_57 || "";
+          fp3d.alt = `${fp.floor} (3D tách lớp) — ${design.title}`;
+          fp3d.onclick = () => openLightbox(idx === 0 ? 0 : 1);
           const rects = (fp.rooms || []).map((r) => `
             <g>
-              <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="6" fill="${r.tone || '#F4F7F2'}" stroke="#19593B" stroke-width="1.5"/>
-              <text x="${r.x + r.w/2}" y="${r.y + r.h/2 - 5}" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#0B2219">${r.name}</text>
-              <text x="${r.x + r.w/2}" y="${r.y + r.h/2 + 9}" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="8.5" font-weight="600" fill="#19593B">${r.size}</text>
+              <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="6" fill="${r.tone || '#F4F7F2'}" stroke="#19593B" stroke-width="1.6"/>
+              <text x="${r.x + r.w/2}" y="${r.y + r.h/2 - 5}" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="10.5" font-weight="700" fill="#0B2219">${r.name}</text>
+              <text x="${r.x + r.w/2}" y="${r.y + r.h/2 + 10}" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#19593B">${r.size}</text>
             </g>`).join("");
-          const fp3d = $("#fp-3d-img");
-          if (fp3d && design.floorPlanImgs) {
-            const fpKey = idx === 0 ? design.floorPlanImgs.tret : design.floorPlanImgs.lau;
-            fp3d.src = imgs[fpKey] || imgs.img_57 || "";
-            fp3d.alt = `${fp.floor} (3D tách lớp) — ${design.title}`;
-            fp3d.onclick = () => openLightbox(idx === 0 ? 0 : 1);
-          }
-          $("#fp-svg").innerHTML = `<svg viewBox="0 0 400 176" role="img" aria-label="Sơ đồ mặt bằng ${fp.floor} - ${design.title}"><rect x="2" y="2" width="396" height="172" rx="10" fill="#FFFFFF" stroke="#0B2219" stroke-width="2" stroke-dasharray="4 3"/>${rects}<text x="14" y="170" font-family="Be Vietnam Pro,sans-serif" font-size="7.5" fill="#19593B" font-weight="700">← MẶT TIỀN ĐƯỜNG</text><text x="386" y="170" text-anchor="end" font-family="Be Vietnam Pro,sans-serif" font-size="7.5" fill="#475569">MẶT HẬU / THÔNG GIÓ →</text></svg>`;
+          $("#fp-svg").innerHTML = `<svg viewBox="0 0 400 178" role="img" aria-label="Sơ đồ ${fp.floor}"><rect x="2" y="2" width="396" height="174" rx="10" fill="#FFFFFF" stroke="#0B2219" stroke-width="2" stroke-dasharray="4 3"/>${rects}<text x="14" y="172" font-family="Be Vietnam Pro,sans-serif" font-size="8.5" fill="#19593B" font-weight="700">← MẶT TIỀN</text><text x="386" y="172" text-anchor="end" font-family="Be Vietnam Pro,sans-serif" font-size="8.5" fill="#475569">MẶT HẬU →</text></svg>`;
         };
         renderFp(0);
-      } else if (fpBox) { fpBox.style.display = "none"; }
+      } else {
+        $("#d-floorplans").style.display = "none";
+      }
 
-      const cp = design.costPackages || {};
-      $("#d-costs").innerHTML = `
-        <div class="pkg-card">
-          <span class="pkg-lbl">Gói Tiết kiệm</span>
-          <div class="pkg-txt">${cp.tietKiem || "Liên hệ KTS để bóc tách theo diện tích thực tế."}</div>
-        </div>
-        <div class="pkg-card pkg-card--std">
-          <span class="pkg-lbl">★ Gói Tiêu chuẩn (Phổ biến)</span>
-          <div class="pkg-txt">${cp.tieuChuan || "Hoàn thiện đồng bộ chuẩn kỹ thuật MK-XDNHA."}</div>
-        </div>
-        <div class="pkg-card">
-          <span class="pkg-lbl">Gói Cao cấp</span>
-          <div class="pkg-txt">${cp.caoCap || "Vật liệu nhập khẩu & nội thất may đo cao cấp."}</div>
-        </div>`;
-
-      // Gallery Array for Fullscreen Lightbox (Exterior Hero + Synchronized Interiors)
-      const gallery = [
-        { src: imgSrc, cap: `Mặt tiền / Tổng thể · ${design.title} (${design.meta})` },
-        ...(design.interiors || []).map((r) => ({
-          src: imgs[r.imgKey] || "",
-          cap: `${r.room} · ${r.title} — ${r.materials}`
-        }))
-      ].filter((g) => g.src);
-
-      // Render Synchronized Interior Rooms (ZERO overlays on photos)
-      $("#d-interiors").innerHTML = (design.interiors || []).map((r, i) => `
-        <article class="int-card" data-gidx="${i + 1}" role="button" tabindex="0" aria-label="Xem ảnh ${r.title}">
-          <img src="${imgs[r.imgKey] || ""}" alt="${r.title}" loading="lazy" decoding="async" />
+      // 9-Shot Gallery + Swipe / 2-Col Toggle
+      $("#d-interiors").innerHTML = gallery9.map((g, i) => `
+        <article class="int-card" data-lbi="${i}">
+          <img src="${imgs[g.imgKey] || ""}" width="800" height="600" alt="${g.title}" loading="lazy" decoding="async" />
           <div class="int-card__b">
-            <span class="int-room">${r.room}</span>
-            <strong class="int-title">${r.title}</strong>
-            <span class="int-mat">${r.materials}</span>
+            <span class="int-card__room">${g.room}</span>
+            <span class="int-card__title">${g.title}</span>
+            <span class="int-card__mat">${g.materials || ""}</span>
           </div>
         </article>`).join("");
+      $$("#d-interiors .int-card").forEach((c) => c.addEventListener("click", () => openLightbox(Number(c.dataset.lbi))));
+      const swBtn = $("#gal-swipe-btn"), grBtn = $("#gal-grid-btn"), intWrap = $("#d-interiors");
+      swBtn.addEventListener("click", () => { intWrap.classList.add("is-swipe"); intWrap.classList.remove("is-2col"); swBtn.classList.add("is-on"); grBtn.classList.remove("is-on"); });
+      grBtn.addEventListener("click", () => { intWrap.classList.remove("is-swipe"); intWrap.classList.add("is-2col"); grBtn.classList.add("is-on"); swBtn.classList.remove("is-on"); });
 
-      // Fullscreen Lightbox with Prev/Next
-      let gIdx = 0;
-      const zModal = $("#zoom-modal");
-      function openLightbox(idx) {
-        if (!gallery.length) return;
-        gIdx = (idx + gallery.length) % gallery.length;
-        $("#zoom-img").src = gallery[gIdx].src;
-        $("#zoom-cap").textContent = gallery[gIdx].cap;
-        $("#zoom-counter").textContent = `${gIdx + 1} / ${gallery.length}`;
-        zModal.classList.add("is-open");
+      // Phase 2: Unified Interactive Tools Tabs
+      $$(".tool-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          $$(".tool-tab").forEach((t) => t.classList.remove("is-on"));
+          $$(".tool-pane").forEach((p) => p.classList.remove("is-on"));
+          tab.classList.add("is-on");
+          $("#" + tab.dataset.pane).classList.add("is-on");
+        });
+      });
+
+      // Tab 1: Material Lock & Palettes
+      if (Array.isArray(design.materialLock)) {
+        $("#d-material-lock").innerHTML = design.materialLock.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
       }
-      function closeLightbox() { zModal.classList.remove("is-open"); }
-
-      $("#hero-zoom-trigger").addEventListener("click", () => openLightbox(0));
-      $("#hero-zoom-trigger").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(0); } });
-      $("#btn-zoom-hero").addEventListener("click", () => openLightbox(0));
-      $$("#d-interiors .int-card").forEach((el) => {
-        const idx = Number(el.dataset.gidx) || 0;
-        el.addEventListener("click", () => openLightbox(idx));
-        el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(idx); } });
-      });
-      $("#zoom-prev").addEventListener("click", () => openLightbox(gIdx - 1));
-      $("#zoom-next").addEventListener("click", () => openLightbox(gIdx + 1));
-      $("#zoom-close").addEventListener("click", closeLightbox);
-      zModal.addEventListener("click", (e) => { if (e.target === zModal) closeLightbox(); });
-      document.addEventListener("keydown", (e) => {
-        if (!zModal.classList.contains("is-open")) return;
-        if (e.key === "Escape") closeLightbox();
-        if (e.key === "ArrowLeft") openLightbox(gIdx - 1);
-        if (e.key === "ArrowRight") openLightbox(gIdx + 1);
-      });
-
-      // Color Palettes
-      let pickedPalette = (design.palettes && design.palettes[0]) || { name: "Gỗ Ấm – Trắng Ngà", note: "Hài hòa, bền dáng" };
+      let pickedPalette = (design.palettes && design.palettes[0]) || { name: "Gỗ Ấm – Trắng Kem", note: "Bền dáng" };
       const palWrap = $("#d-palettes");
       (design.palettes || []).forEach((pal, idx) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "pal-btn" + (idx === 0 ? " is-on" : "");
-        b.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem"><strong>${pal.name}</strong><div class="swatches">${pal.colors.map((c) => `<span class="sw" style="background:${c}"></span>`).join("")}</div></div><span style="font-size:0.82rem;color:var(--ink-2)">${pal.note}</span>`;
+        b.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem"><strong style="font-size:0.84rem">${pal.name}</strong><div class="swatches">${pal.colors.map((c) => `<span class="sw" style="background:${c}"></span>`).join("")}</div></div><span style="font-size:0.78rem;color:var(--ink-2)">${pal.note}</span>`;
         b.addEventListener("click", () => {
-          palWrap.querySelectorAll(".pal-btn").forEach((x) => x.classList.remove("is-on"));
+          $$(".pal-btn").forEach((x) => x.classList.remove("is-on"));
           b.classList.add("is-on");
           pickedPalette = pal;
-          pushMsg(`Anh/chị vừa chọn bảng màu <strong>${pal.name}</strong> (${pal.note}). Em có thể tư vấn chi tiết mã sơn Dulux/Jotun & vật liệu nội thất đồng bộ (tấm ốp than tre, tủ bếp Inox 304, đá nung kết) khớp bảng màu này cho dự án <em>${design.title}</em> ạ!`, "bot");
         });
         palWrap.appendChild(b);
       });
 
-      // Bat Trach Feng Shui Calculator (100% Exact Can-Chi Nap Am)
-      const MENH_BY_YEAR = (y) => {
-        const can = [1,1,2,2,3,3,4,4,5,5][(y + 6) % 10];
-        const chi = [0,0,1,1,2,2,0,0,1,1,2,2][(y + 8) % 12];
-        let sum = can + chi;
-        if (sum > 5) sum -= 5;
-        return [
-          null,
-          { menh: "Kim", mau: "Trắng ngà, Xám đá, Vàng kem, Ánh kim", ky: "Đỏ, Cam đậm" },
-          { menh: "Thủy", mau: "Xanh đậm, Đen kính, Trắng sứ, Xám bạc", ky: "Vàng đất, Nâu đậm" },
-          { menh: "Hỏa", mau: "Gỗ ấm, Kem sáng, Xanh lá nhấn, Cam đất", ky: "Đen, Xanh biển đậm" },
-          { menh: "Thổ", mau: "Kem ấm, Vàng cát, Nâu gỗ, Đỏ gạch nhấn", ky: "Xanh lá quá nhiều" },
-          { menh: "Mộc", mau: "Xanh rừng MK-XDNHA, Gỗ tự nhiên, Xanh than, Kem sáng", ky: "Trắng bạc toàn khối" }
-        ][sum];
+      // Phase 3: Standardized Bat Trach Feng Shui (Strictly Separating Nien Menh vs Cung Phi)
+      const CAN = ["Canh", "Tân", "Nhâm", "Quý", "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ"];
+      const CHI = ["Thân", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"];
+      const NAP_AM_30 = [
+        ["Hải Trung Kim", "Kim"], ["Lư Trung Hỏa", "Hỏa"], ["Đại Lâm Mộc", "Mộc"], ["Lộ Bàng Thổ", "Thổ"], ["Kiếm Phong Kim", "Kim"],
+        ["Sơn Đầu Hỏa", "Hỏa"], ["Giản Hạ Thủy", "Thủy"], ["Thành Đầu Thổ", "Thổ"], ["Bạch Lạp Kim", "Kim"], ["Dương Liễu Mộc", "Mộc"],
+        ["Tuyền Trung Thủy", "Thủy"], ["Ốc Thượng Thổ", "Thổ"], ["Tích Lịch Hỏa", "Hỏa"], ["Tùng Bách Mộc", "Mộc"], ["Trường Lưu Thủy", "Thủy"],
+        ["Sa Trung Kim", "Kim"], ["Sơn Hạ Hỏa", "Hỏa"], ["Bình Địa Mộc", "Mộc"], ["Bích Thượng Thổ", "Thổ"], ["Kim Bạch Kim", "Kim"],
+        ["Phú Đăng Hỏa", "Hỏa"], ["Thiên Hà Thủy", "Thủy"], ["Đại Trạch Thổ", "Thổ"], ["Thoa Xuyến Kim", "Kim"], ["Tang Đố Mộc", "Mộc"],
+        ["Đại Khê Thủy", "Thủy"], ["Sa Trung Thổ", "Thổ"], ["Thiên Thượng Hỏa", "Hỏa"], ["Thạch Lựu Mộc", "Mộc"], ["Đại Hải Thủy", "Thủy"]
+      ];
+      const MAU_BY_MENH = {
+        Kim: { mau: "Trắng ngà, Xám đá, Vàng kem, Ánh kim", ky: "Đỏ, Cam đậm" },
+        Thủy: { mau: "Xanh đậm, Đen kính, Trắng sứ, Xám bạc", ky: "Vàng đất, Nâu đậm" },
+        Hỏa: { mau: "Gỗ ấm, Kem sáng, Xanh lá nhấn, Cam đất", ky: "Đen, Xanh biển đậm" },
+        Thổ: { mau: "Kem ấm, Vàng cát, Nâu gỗ, Đỏ gạch nhấn", ky: "Xanh lá quá nhiều" },
+        Mộc: { mau: "Xanh rừng, Gỗ tự nhiên, Xanh than, Kem sáng", ky: "Trắng bạc toàn khối" }
+      };
+      const CUNG_PHI = {
+        1: { cung: "Khảm", hanh: "Thủy", nhom: "Đông Tứ Trạch" },
+        2: { cung: "Khôn", hanh: "Thổ", nhom: "Tây Tứ Trạch" },
+        3: { cung: "Chấn", hanh: "Mộc", nhom: "Đông Tứ Trạch" },
+        4: { cung: "Tốn", hanh: "Mộc", nhom: "Đông Tứ Trạch" },
+        6: { cung: "Càn", hanh: "Kim", nhom: "Tây Tứ Trạch" },
+        7: { cung: "Đoài", hanh: "Kim", nhom: "Tây Tứ Trạch" },
+        8: { cung: "Cấn", hanh: "Thổ", nhom: "Tây Tứ Trạch" },
+        9: { cung: "Ly", hanh: "Hỏa", nhom: "Đông Tứ Trạch" }
       };
       const EAST_DIRS = ["Đông", "Đông Nam", "Nam", "Bắc"];
+
+      function computeFengShui(y, g, dir) {
+        const canChi = `${CAN[y % 10]} ${CHI[y % 12]}`;
+        const idx60 = ((y - 1984) % 60 + 60) % 60;
+        const [napAm, menh] = NAP_AM_30[Math.floor(idx60 / 2)];
+        // Standard Bat Trach Cung Phi formula (handles <2000 & >=2000)
+        let s = String(y).split("").reduce((a, b) => a + Number(b), 0);
+        while (s > 9) s = String(s).split("").reduce((a, b) => a + Number(b), 0);
+        // Universal 4-digit-sum Bat Trach formula (exact for both <2000 & >=2000: 1980 Nam=2 Khôn, 1980 Nữ=4 Tốn, 2000 Nam=9 Ly, 2000 Nữ=6 Càn)
+        let q = g === "nam" ? (11 - s) : (4 + s);
+        while (q > 9) q -= 9;
+        while (q <= 0) q += 9;
+        if (q === 5) q = g === "nam" ? 2 : 8;
+        const cpInfo = CUNG_PHI[q];
+        const isEast = cpInfo.nhom === "Đông Tứ Trạch";
+        const hopHuong = isEast ? "Đông, Đông Nam, Nam, Bắc" : "Tây, Tây Bắc, Tây Nam, Đông Bắc";
+        const match = (isEast && EAST_DIRS.includes(dir)) || (!isEast && !EAST_DIRS.includes(dir));
+        return { y, g, dir, canChi, napAm, menh, mau: MAU_BY_MENH[menh].mau, ky: MAU_BY_MENH[menh].ky, cung: cpInfo.cung, cungHanh: cpInfo.hanh, nhom: cpInfo.nhom, hopHuong, match };
+      }
+
       let lastFsSummary = "";
-      function calcFengShui() {
+      function renderFengShui(track = false) {
         const y = Math.max(1940, Math.min(2015, parseInt($("#fs-year").value, 10) || 1980));
         const g = $("#fs-gender").value;
         const dir = $("#fs-dir").value;
-        let s = String(y).split("").reduce((a, b) => a + Number(b), 0);
-        while (s > 9) s = String(s).split("").reduce((a, b) => a + Number(b), 0);
-        let quai = g === "nam" ? (11 - s) : (4 + s);
-        while (quai > 9) quai -= 9;
-        if (quai === 5) quai = g === "nam" ? 2 : 8;
-        const isEast = [1, 3, 4, 9].includes(quai);
-        const nhom = isEast ? "Đông Tứ Trạch" : "Tây Tứ Trạch";
-        const hopHuong = isEast ? "Đông, Đông Nam, Nam, Bắc" : "Tây, Tây Bắc, Tây Nam, Đông Bắc";
-        const match = (isEast && EAST_DIRS.includes(dir)) || (!isEast && !EAST_DIRS.includes(dir));
-        const m = MENH_BY_YEAR(y);
-        lastFsSummary = `Gia chủ sinh năm ${y} (${g === "nam" ? "Nam" : "Nữ"}), mệnh ${m.menh}, thuộc ${nhom}. Hướng đất dự kiến: ${dir} (${match ? "Hợp mệnh" : "Cần hóa giải nhẹ bằng hướng bếp & cửa"}). Màu hợp: ${m.mau}.`;
+        const r = computeFengShui(y, g, dir);
+        lastFsSummary = `Gia chủ ${r.y} (${r.canChi}, ${g === "nam" ? "Nam" : "Nữ"}): Niên mệnh ${r.napAm} (${r.menh}); Cung phi Bát Trạch: Cung ${r.cung} (${r.cungHanh}) thuộc ${r.nhom}. Hướng đất ${r.dir}: ${r.match ? "Hợp hướng" : "Cần hóa giải bằng hướng bếp/bàn thờ về " + r.hopHuong}.`;
         $("#fs-out").innerHTML = `
-          <div><strong>• Mệnh Ngũ hành:</strong> Mệnh <strong>${m.menh}</strong> · Thuộc <strong>${nhom}</strong></div>
-          <div><strong>• Đánh giá hướng đất (${dir}):</strong> ${match ? "✅ Rất hợp cung mệnh gia chủ!" : "⚠ Chưa trùng trạch — KTS sẽ xoay hướng bếp & bàn thờ về " + hopHuong + " để hóa giải."}</div>
-          <div><strong>• Màu sơn &amp; vật liệu hợp mệnh:</strong> ${m.mau} <span style="color:var(--ink-2)">(Hạn chế: ${m.ky})</span></div>
-          <div><strong>• Hướng cửa/bàn thờ/bếp đẹp:</strong> ${hopHuong}</div>`;
+          <div class="fs-box">
+            <h4>1. Niên mệnh Ngũ hành (Chọn màu sơn &amp; vật liệu)</h4>
+            <div><strong>Tuổi Can Chi:</strong> ${r.canChi} (${r.y})</div>
+            <div><strong>Nạp Âm:</strong> <strong>${r.napAm}</strong> (Hành ${r.menh})</div>
+            <div><strong>Màu hợp:</strong> ${r.mau}</div>
+            <div style="color:var(--ink-2)"><strong>Hạn chế:</strong> ${r.ky}</div>
+          </div>
+          <div class="fs-box">
+            <h4>2. Cung phi Bát Trạch (Xem hướng nhà, bếp &amp; bàn thờ)</h4>
+            <div><strong>Cung phi (${g === "nam" ? "Nam" : "Nữ"}):</strong> Cung <strong>${r.cung}</strong> (Hành ${r.cungHanh}) · <strong>${r.nhom}</strong></div>
+            <div><strong>Hướng đất (${r.dir}):</strong> ${r.match ? "✅ Hợp cung mệnh gia chủ" : "⚠ Chưa trùng trạch — xoay bếp & bàn thờ về " + r.hopHuong}</div>
+            <div><strong>4 Hướng tốt:</strong> ${r.hopHuong}</div>
+          </div>`;
+        if (track) mkTrack("fengshui_calc", { year: r.y, gender: g, direction: dir, cung: r.cung, nhom: r.nhom });
       }
-      ["#fs-year", "#fs-gender", "#fs-dir"].forEach((id) => $(id).addEventListener("input", calcFengShui));
-      calcFengShui();
+      ["#fs-year", "#fs-gender", "#fs-dir"].forEach((id) => $(id).addEventListener("change", () => renderFengShui(true)));
+      renderFengShui(false);
 
-      // AI 3D Recommender across all 38 designs
-      const LABELS = {
-        frontage: { "4m": "Nhà phố 4m", "5m": "Nhà phố 5m", "6m+": "Biệt thự / 6m+", vuon: "Đất vườn rộng" },
-        floors: { "1": "1 tầng / Cấp 4", "2-3": "2–3 tầng", "4-5": "4–5 tầng" },
-        budget: { low: "Dưới 2,5 tỷ", mid: "2,5 – 4 tỷ", high: "Trên 4 tỷ" },
-        style: { curve: "Đường cong mềm", tropical: "Nhiệt đới / Biophilic", neoclassic: "Tân cổ điển / Indochine", vuon: "Mái Thái / Mái Nhật", commercial: "Kinh doanh / CHDV" }
-      };
-      const userProf = {
-        frontage: (design.aiProfile && design.aiProfile.frontage) || "5m",
-        floors: (design.aiProfile && design.aiProfile.floors) || "2-3",
-        budget: (design.aiProfile && design.aiProfile.budget) || "mid",
-        style: (design.aiProfile && design.aiProfile.style) || "tropical"
-      };
-      $$(".rec-grp").forEach((grp) => {
+      // Tab 3: AI 3D Recommender
+      const recState = { frontage: "5m", floors: "2-3", budget: "mid", style: "tropical" };
+      $$(".rec-pills").forEach((grp) => {
         const key = grp.dataset.rec;
-        grp.querySelectorAll(".rec-pill").forEach((btn) => {
-          btn.classList.toggle("is-on", btn.dataset.val === userProf[key]);
-          btn.addEventListener("click", () => {
+        grp.querySelectorAll(".rec-pill").forEach((b) => {
+          b.addEventListener("click", () => {
             grp.querySelectorAll(".rec-pill").forEach((x) => x.classList.remove("is-on"));
-            btn.classList.add("is-on");
-            userProf[key] = btn.dataset.val;
+            b.classList.add("is-on");
+            recState[key] = b.dataset.val;
           });
         });
       });
-
-      let lastTop3 = [];
       function runRecommender() {
-        const scored = designs.map((d) => {
-          const p = d.aiProfile || {};
-          let pts = 20;
-          const reasons = [];
-          if (p.style === userProf.style) { pts += 28; reasons.push(`đúng gu ${LABELS.style[userProf.style]}`); }
-          if (p.frontage === userProf.frontage) { pts += 22; reasons.push(`hợp đất ${LABELS.frontage[userProf.frontage]}`); }
-          if (p.floors === userProf.floors) { pts += 16; reasons.push(`quy mô ${LABELS.floors[userProf.floors]}`); }
-          if (p.budget === userProf.budget) { pts += 12; reasons.push(`ngân sách ${LABELS.budget[userProf.budget]}`); }
-          if (d.type === "nha-pho" || d.type === "biet-thu" || d.type === "nha-vuon") pts += 2;
-          const pct = Math.min(99, pts);
-          const reason = reasons.length ? `Khớp ${reasons.slice(0, 3).join(", ")}.` : `Gợi ý linh hoạt có thể tùy biến theo ${LABELS.frontage[userProf.frontage]}.`;
-          return { d, pct, reason };
-        }).sort((a, b) => b.pct - a.pct).slice(0, 3);
-
-        lastTop3 = scored;
-        $("#rec-results").innerHTML = scored.map(({ d, pct, reason }) => {
-          const sp = (d.aiProfile && d.aiProfile.studioPreset) || "modern";
-          return `
-            <article class="rec-card">
-              <img src="${imgs[d.imgKey] || ""}" alt="${d.title}" loading="lazy" decoding="async" />
-              <div class="rec-card__b">
-                <span class="match-badge">✦ Khớp ${pct}%</span>
-                <strong style="font-size:0.93rem;line-height:1.35;color:var(--forest)">${d.title}</strong>
-                <span style="font-size:0.8rem;color:var(--cta);font-weight:700">${d.price} · ${d.meta}</span>
-                <span style="font-size:0.8rem;color:var(--ink-2)">${reason}</span>
-                <div class="rec-links">
-                  <a class="btn btn--out" href="/mau-thiet-ke?id=${encodeURIComponent(d.id)}">Đọc bài viết</a>
-                  <a class="btn" href="/studio-3d-webgl?style=${encodeURIComponent(sp)}&from=${encodeURIComponent(d.id)}">Mở 3D</a>
-                </div>
+        const scored = designs.filter((d) => d.aiProfile).map((d) => {
+          const p = d.aiProfile;
+          let sc = 52;
+          if (p.frontage === recState.frontage) sc += 16;
+          if (p.floors === recState.floors) sc += 12;
+          if (p.budget === recState.budget) sc += 10;
+          if (p.style === recState.style) sc += 9;
+          if (d.id === design.id) sc -= 4;
+          return { d, score: Math.min(99, sc) };
+        }).sort((a, b) => b.score - a.score).slice(0, 3);
+        $("#rec-out").innerHTML = scored.map(({ d, score }) => `
+          <div class="rec-item">
+            <img src="${imgs[d.imgKey] || ""}" width="92" height="69" alt="${d.title}" loading="lazy" decoding="async" />
+            <div style="display:grid;gap:0.2rem">
+              <div style="font-size:0.74rem;font-weight:800;color:var(--cta)">Khớp ${score}% · ${d.price}</div>
+              <strong style="font-size:0.86rem;line-height:1.3">${d.title}</strong>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.15rem">
+                <a href="/mau-thiet-ke?id=${encodeURIComponent(d.id)}" style="font-size:0.76rem;font-weight:700;color:var(--cta)">Xem bài viết →</a>
+                <a href="/studio-3d-webgl?style=${encodeURIComponent(d.aiProfile.studioPreset || 'modern')}&from=${encodeURIComponent(d.id)}" style="font-size:0.76rem;font-weight:700;color:var(--forest)">Mở 3D →</a>
               </div>
-            </article>`;
-        }).join("");
-        $("#btn-rec-ask-ai").style.display = "inline-flex";
+            </div>
+          </div>`).join("");
       }
-      $("#btn-run-rec").addEventListener("click", runRecommender);
+      $("#rec-run").addEventListener("click", runRecommender);
+      runRecommender();
 
-      // Proactive AI Design Concierge
+      // AI Chat Concierge
       const aiLog = $("#ai-log");
       const history = [];
       const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br/>");
@@ -807,22 +747,17 @@
         aiLog.appendChild(div);
         aiLog.scrollTop = aiLog.scrollHeight;
       }
-
-      pushMsg(`Chào anh/chị! Em là <strong>AI Kiến trúc sư MK-XDNHA</strong> đang đồng hành cùng anh/chị xem dự án <strong>${design.title}</strong> (${design.meta} · Tham khảo ${design.price}).<br/><br/>Để em tư vấn đồng bộ ngoại – nội thất hoặc đề xuất mẫu 3D sát đất nhà mình nhất, anh/chị chia sẻ giúp em:<br/>1️⃣ Lô đất nhà mình rộng <strong>mấy mét × mấy mét</strong>?<br/>2️⃣ Gia chủ <strong>sinh năm bao nhiêu</strong> &amp; thích tông màu nào?<br/>3️⃣ Dự kiến xây <strong>phần thô hay trọn gói</strong> ạ?`, "bot");
+      pushMsg(`Chào anh/chị! Em là <strong>AI Kiến trúc sư MK-XDNHA</strong> đang hỗ trợ mẫu <strong>${design.title}</strong> (${design.meta} · Tham khảo ${design.price}). Anh/chị cần điều chỉnh công năng theo sổ đỏ hoặc bóc tách chi tiết gói vật tư nào ạ?`, "bot");
 
       async function askAI(text) {
         pushMsg(esc(text), "user");
         history.push({ role: "user", text });
         const thinking = document.createElement("div");
         thinking.className = "msg msg--bot";
-        thinking.textContent = "⏳ AI Kiến trúc sư đang phân tích ngoại – nội thất & phương án 3D…";
+        thinking.textContent = "⏳ AI Kiến trúc sư đang phân tích…";
         aiLog.appendChild(thinking);
         aiLog.scrollTop = aiLog.scrollHeight;
-
-        const top3Note = lastTop3.length
-          ? ` Top 3 mẫu AI đề xuất theo nhu cầu (${LABELS.frontage[userProf.frontage]}, ${LABELS.floors[userProf.floors]}, ${LABELS.budget[userProf.budget]}, ${LABELS.style[userProf.style]}): ${lastTop3.map((x) => `${x.d.title} (${x.pct}%, ${x.d.price})`).join(" | ")}.`
-          : "";
-        const ctx = `Khách đang xem bài viết dự án: ${design.title} (${design.meta}, giá ${design.price}, thông số: ${(design.specs || []).join(", ")}). Bảng màu chọn: ${pickedPalette.name} (${pickedPalette.note}). Phong thủy: ${lastFsSummary}.${top3Note} Hãy tư vấn đồng bộ vật liệu ngoại – nội thất và đề xuất mẫu 3D thay thế nếu đất/ngân sách khách khác mẫu hiện tại.`;
+        const ctx = `Mẫu đang xem: ${design.title} (${design.meta}, giá ${design.price}). Gói đang chọn: ${selectedPkg.label} (${selectedPkg.val}). Bảng màu: ${pickedPalette.name}. Phong thủy: ${lastFsSummary}`;
         try {
           const r = await fetch("/api/chat", {
             method: "POST",
@@ -836,74 +771,61 @@
             return;
           }
         } catch {}
-        const fb = `Với dự án **${design.title}** (${design.meta}):\n• **Đồng bộ ngoại – nội thất:** Phối bảng màu **${pickedPalette.name}** kết hợp vách TV tấm ốp sợi than tre 8mm, tủ bếp Inox 304 cánh kính & đá nung kết sẽ cực bền đẹp 20 năm.\n• **Phong thủy:** ${lastFsSummary}\n• **Chi phí tham khảo:** ${design.price} (Phần thô 4,0–4,2 tr/m² · Trọn gói 7,2–7,7 tr/m²).\n\nAnh/chị nhắn Zalo **0927.88.28.68** để KTS gửi trọn bộ bản vẽ mặt bằng + phối cảnh 3D miễn phí nhé!`;
+        const fb = `Với mẫu **${design.title}** (${design.meta}):\n• **Gói đang chọn:** ${selectedPkg.label} (${selectedPkg.val}).\n• **Phong thủy:** ${lastFsSummary}\n• Anh/chị nhắn trực tiếp Zalo **0927.88.28.68** để KTS gửi bản vẽ mặt bằng chi tiết miễn phí nhé!`;
         thinking.innerHTML = esc(fb);
         history.push({ role: "model", text: fb });
       }
-
-      $("#ai-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const v = $("#ai-input").value.trim();
-        if (!v) return;
-        $("#ai-input").value = "";
-        askAI(v);
-      });
+      $("#ai-form").addEventListener("submit", (e) => { e.preventDefault(); const v = $("#ai-input").value.trim(); if (!v) return; $("#ai-input").value = ""; askAI(v); });
       $$("#ai-quick .q-chip").forEach((c) => c.addEventListener("click", () => askAI(c.dataset.q)));
       $("#fs-ask-ai").addEventListener("click", () => {
+        mkTrack("open_ai_drawer", { source: "fengshui_tab", design_id: design.id });
         $("#ai-section").scrollIntoView({ behavior: "smooth" });
-        askAI(`Nhờ AI phân tích phong thủy & phối màu ngoại – nội thất cho mẫu "${design.title}" với thông tin: ${lastFsSummary}`);
+        askAI(`Tư vấn bố trí cửa chính, bếp & bàn thờ cho mẫu "${design.title}" theo kết quả: ${lastFsSummary}`);
       });
-      $("#btn-rec-ask-ai").addEventListener("click", () => {
-        $("#ai-section").scrollIntoView({ behavior: "smooth" });
-        const list = lastTop3.map((x, i) => `${i + 1}. ${x.d.title} (khớp ${x.pct}%, ${x.d.price})`).join("; ");
-        askAI(`Nhu cầu của tôi: Đất ${LABELS.frontage[userProf.frontage]}, ${LABELS.floors[userProf.floors]}, ngân sách ${LABELS.budget[userProf.budget]}, gu ${LABELS.style[userProf.style]}. Nhờ AI Kiến trúc sư so sánh ưu nhược điểm & vật liệu đồng bộ của 3 mẫu đề xuất: ${list}`);
-      });
+
+      // Phase 4: Event Tracking bindings
+      $("#hdr-zalo").addEventListener("click", () => mkTrack("cta_zalo_header", { design_id: design.id }));
+      $("#mob-call").addEventListener("click", () => mkTrack("cta_call", { design_id: design.id }));
+      $("#mob-zalo").addEventListener("click", () => mkTrack("cta_zalo_sticky", { design_id: design.id }));
       $("#mob-jump-ai").addEventListener("click", () => {
+        mkTrack("open_ai_drawer", { source: "sticky_bar", design_id: design.id });
         $("#ai-section").scrollIntoView({ behavior: "smooth" });
         $("#ai-input").focus();
       });
 
-      // Smart Similarity Scoring for 6 Related Project Articles (same type + budget + style)
-      const curP = design.aiProfile || {};
-      const relList = designs
-        .filter((d) => d.id !== design.id)
-        .map((d) => {
-          const p = d.aiProfile || {};
-          let s = 0;
-          if (d.type === design.type) s += 40;
-          if (d.bud === design.bud) s += 20;
-          if (p.style && p.style === curP.style) s += 25;
-          if (p.floors && p.floors === curP.floors) s += 10;
-          if (p.frontage && p.frontage === curP.frontage) s += 5;
-          return { d, s };
-        })
-        .sort((a, b) => b.s - a.s)
-        .slice(0, 6)
-        .map((x) => x.d);
-
-      $("#rel-grid").innerHTML = relList.map((d) => `
+      // Phase 2: 4 Highlight Related Projects + 3 Guides (Horizontal Swipe on Mobile)
+      const rel = designs.filter((d) => d.id !== design.id).sort((a, b) => {
+        const sa = (a.line === design.line ? 3 : 0) + (a.bud === design.bud ? 1 : 0);
+        const sb = (b.line === design.line ? 3 : 0) + (b.bud === design.bud ? 1 : 0);
+        return sb - sa;
+      }).slice(0, 4);
+      $("#rel-grid").innerHTML = rel.map((d) => `
         <a class="rel-card" href="/mau-thiet-ke?id=${encodeURIComponent(d.id)}">
-          <img src="${imgs[d.imgKey] || ""}" alt="${d.title}" loading="lazy" decoding="async" />
+          <img src="${imgs[d.imgKey] || ""}" width="800" height="600" alt="${d.title}" loading="lazy" decoding="async" />
           <div class="rel-card__b">
-            <span class="mono" style="font-size:0.68rem">${d.badge || "MK-XDNHA"} · ${d.price}</span>
-            <strong style="font-size:0.94rem;line-height:1.38;color:var(--forest)">${d.title}</strong>
-            <span style="font-size:0.8rem;color:var(--ink-2)">${d.meta}</span>
+            <span style="font-size:0.74rem;font-weight:800;color:var(--cta)">${d.price}</span>
+            <strong style="font-size:0.86rem;line-height:1.3">${d.title}</strong>
+            <span style="font-size:0.76rem;color:var(--ink-2)">${d.meta}</span>
           </div>
         </a>`).join("");
 
-      // 3 Related Guides
-      const guides = Array.isArray(design.relatedGuides) && design.relatedGuides.length
-        ? design.relatedGuides
-        : [
-            { title: "Xu Hướng Thiết Kế Kiến Trúc & Nội Thất 2027", href: "/xu-huong-thiet-ke-2027" },
-            { title: "Cách Tính Diện Tích Xây Dựng Nhà Phố Chuẩn 2026", href: "/cach-tinh-dien-tich-xay-dung-nha-pho" },
-            { title: "Tra Cứu Vật Tư Chính Hãng CO/CQ Tại MK-XDNHA", href: "/tra-cuu-vat-tu" }
-          ];
-      $("#rel-guides").innerHTML = guides.slice(0, 3).map((g) => `
-        <a class="guide-card" href="${g.href}">
-          <strong>${g.title}</strong>
-          <span>Đọc hướng dẫn chi tiết →</span>
-        </a>`).join("");
+      const guides = (design.relatedGuides && design.relatedGuides.length) ? design.relatedGuides.slice(0, 3) : [
+        { title: "7 Kinh Nghiệm Thi Công & Chọn Vật Liệu 80/20", href: "/kinh-nghiem-thi-cong" },
+        { title: "Cách Tính Diện Tích Xây Dựng Chuẩn", href: "/cach-tinh-dien-tich-xay-dung-nha-pho" },
+        { title: "Tra Cứu Vật Tư Chính Hãng CO/CQ", href: "/tra-cuu-vat-tu" }
+      ];
+      $("#rel-guides").innerHTML = guides.map((g) => `<a class="guide-link" href="${g.href}">${g.title} →</a>`).join("");
+
+      // Dynamic JSON-LD Article
+      const ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org", "@type": "Article",
+        headline: design.title, description: `${design.meta} · ${design.price}`,
+        author: { "@type": "Organization", name: "MK-XDNHA" },
+        mainEntityOfPage: `https://mk-xdnha.vn/mau-thiet-ke?id=${design.id}`
+      });
+      document.head.appendChild(ld);
     })();
   </script>
 </body>

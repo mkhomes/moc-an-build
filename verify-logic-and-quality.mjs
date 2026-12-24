@@ -116,5 +116,55 @@ test('Flat GitHub-safe architecture: zero nested public/assets/, 64/64 WebP imag
   }
 });
 
+
+// 6. Verify Exact Area Breakdown Math & Separated Bat Trach + 6 GA4 Tracking Events
+test('Area Breakdown math matches 100% across all structural designs & mau-thiet-ke.html includes all 6 GA4 events & separated Bat Trach', () => {
+  for (const d of DESIGNS) {
+    assert.ok(d.areaBreakdown && Array.isArray(d.areaBreakdown.rows), `Missing areaBreakdown on ${d.id}`);
+    if (d.areaBreakdown.totalEq) {
+      const sum = Math.round(d.areaBreakdown.rows.reduce((a, r) => a + r.eq, 0) * 10) / 10;
+      assert.equal(sum, d.areaBreakdown.totalEq, `Area sum mismatch on ${d.id}: ${sum} vs ${d.areaBreakdown.totalEq}`);
+    }
+  }
+  const hero = DESIGNS.find((d) => d.id === 'hero');
+  assert.equal(hero.areaBreakdown.totalEq, 458.5, 'Hero totalEq must be 458.5 m2');
+
+  const mtk = fs.readFileSync(path.join(PUB, 'mau-thiet-ke.html'), 'utf8');
+  for (const ev of ['cta_call', 'cta_zalo_header', 'cta_zalo_sticky', 'open_ai_drawer', 'fengshui_calc', 'package_select']) {
+    assert.ok(mtk.includes(ev), `Missing tracking event ${ev} in mau-thiet-ke.html`);
+  }
+  assert.ok(mtk.includes('Thạch Lựu Mộc') && mtk.includes('Cung phi Bát Trạch') && mtk.toLowerCase().includes('mang tính tham khảo'), 'Missing separated Nien Menh / Cung Phi Bat Trach or disclaimer');
+
+  // Unit-test Bat Trach function extracted from mau-thiet-ke.html
+  const m = mtk.match(/const CAN = \[[\s\S]*?function computeFengShui[\s\S]*?\n      \}/);
+  assert.ok(m, 'Could not extract computeFengShui from mau-thiet-ke.html');
+  const fnCtx = {};
+  vm.runInNewContext(m[0] + '; this.computeFengShui = computeFengShui;', fnCtx);
+  const nam1980 = fnCtx.computeFengShui(1980, 'nam', 'Đông Nam');
+  assert.equal(nam1980.canChi, 'Canh Thân');
+  assert.equal(nam1980.napAm, 'Thạch Lựu Mộc');
+  assert.equal(nam1980.menh, 'Mộc');
+  assert.equal(nam1980.cung, 'Khôn');
+  assert.equal(nam1980.cungHanh, 'Thổ');
+  assert.equal(nam1980.nhom, 'Tây Tứ Trạch');
+  assert.equal(nam1980.match, false);
+
+  const nu1980 = fnCtx.computeFengShui(1980, 'nu', 'Đông Nam');
+  assert.equal(nu1980.cung, 'Tốn');
+  assert.equal(nu1980.nhom, 'Đông Tứ Trạch');
+  assert.equal(nu1980.match, true);
+
+  const nam1990 = fnCtx.computeFengShui(1990, 'nam', 'Đông');
+  assert.equal(nam1990.canChi, 'Canh Ngọ');
+  assert.equal(nam1990.napAm, 'Lộ Bàng Thổ');
+  assert.equal(nam1990.cung, 'Khảm');
+  assert.equal(nam1990.nhom, 'Đông Tứ Trạch');
+
+  const nam2000 = fnCtx.computeFengShui(2000, 'nam', 'Nam');
+  assert.equal(nam2000.canChi, 'Canh Thìn');
+  assert.equal(nam2000.cung, 'Ly');
+  assert.equal(nam2000.nhom, 'Đông Tứ Trạch');
+});
+
 console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);
