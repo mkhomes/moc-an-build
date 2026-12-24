@@ -49,8 +49,10 @@
     @media (min-width: 768px) { .crumb-mob { display: none; } .crumb-desk { display: flex; } }
 
     /* Main Layout */
-    .main-grid { display: grid; gap: 1.15rem; align-items: start; }
-    @media (min-width: 960px) { .main-grid { grid-template-columns: 1.16fr 0.84fr; } }
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.15rem; align-items: start; }
+    @media (min-width: 960px) { .main-grid { grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr); } }
+    .main-grid > *, .card, .card > *, .hero-frame, .hero-bar, .ai-box, .tool-pane, .fp-svg-wrap, section, article { min-width: 0; max-width: 100%; }
+    img { max-width: 100%; }
 
     .card { background: var(--card); border: 1.5px solid rgba(255,255,255,0.84); border-radius: var(--r); padding: 1rem; box-shadow: var(--neu-out); }
     @media (min-width: 768px) { .card { padding: 1.25rem; } }

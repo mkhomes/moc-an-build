@@ -420,6 +420,10 @@
     .thumb-zalo { background: #0068FF; color: #FFFFFF; }
     .thumb-est { background: var(--brass); color: #111C18; }
     @media (min-width: 900px) { .mobile-thumb-bar { display: none; } }
+  
+    /* Mobile Grid Overflow Guard */
+    main, section, article, .container > *, .guide-card, .part-grid > *, .vs-wrap > *, .photo-row > *, .grid > *, .card { min-width: 0; max-width: 100%; }
+    img { max-width: 100%; }
   </style>
   <script src="/mk-images-hero.js"></script>
   <script src="/mk-images.js"></script>

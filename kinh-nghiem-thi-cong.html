@@ -112,6 +112,10 @@
     .mob-bar a { min-height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; border-radius: 10px; font-size: 0.78rem; font-weight: 700; color: var(--forest); background: var(--bg); }
     .mob-bar a.pri { background: var(--cta); color: #fff; }
     @media (min-width: 860px) { .mob-bar { display: none; } }
+  
+    /* Mobile Grid Overflow Guard */
+    main, section, article, .container > *, .guide-card, .part-grid > *, .vs-wrap > *, .photo-row > *, .grid > *, .card { min-width: 0; max-width: 100%; }
+    img { max-width: 100%; }
   </style>
 </head>
 <body>
