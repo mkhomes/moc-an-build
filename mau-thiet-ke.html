@@ -278,6 +278,19 @@
     }
     .mob-bar a, .mob-bar button { min-height: 48px; border-radius: 12px; font-size: 0.82rem; padding: 0 8px; }
     @media (min-width: 860px) { .mob-bar { display: none; } }
+  
+    /* Deep 4-Section Editorial Article & 2D Floor Plan Blueprint */
+    .art-sections { display: grid; gap: 1rem; margin-top: 1rem; }
+    .art-sec { padding: 0.95rem 1.05rem; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+    .art-sec h3 { font-size: 1rem; color: var(--forest); margin: 0 0 0.4rem; font-family: "Be Vietnam Pro", sans-serif; font-weight: 800; }
+    .art-sec p { margin: 0; font-size: 0.92rem; color: var(--ink-2); line-height: 1.72; }
+    .fp-box { margin-top: 1.15rem; padding: 1.05rem; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); }
+    .fp-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.65rem 0 0.85rem; }
+    .fp-tab { min-height: 40px; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--forest); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .fp-tab.is-on { background: var(--cta); color: #fff; border-color: var(--cta); }
+    .fp-svg-wrap { width: 100%; overflow-x: auto; border-radius: 12px; background: #FDFEFE; border: 1.5px solid rgba(11,34,25,0.16); padding: 0.6rem; }
+    .fp-svg-wrap svg { display: block; width: 100%; height: auto; min-width: 310px; }
+
   </style>
 </head>
 <body>
@@ -298,7 +311,7 @@
       <span aria-hidden="true">/</span>
       <a href="/thu-vien-cong-trinh">Thư viện công trình</a>
       <span aria-hidden="true">/</span>
-      <span id="crumb-badge">Dự án</span>
+      <a href="/thu-vien-cong-trinh" id="crumb-line" style="color:var(--cta);text-decoration:none;font-weight:700">Nhà phố hiện đại</a> <span>›</span> <span id="crumb-badge">Phong cách</span>
       <span aria-hidden="true">/</span>
       <strong id="crumb-title" style="color:var(--forest)">Chi tiết</strong>
     </nav>
@@ -332,6 +345,7 @@
 
           <h2 style="font-size:1.12rem;margin-top:1.35rem">📐 Công năng từng tầng &amp; Giải pháp kiến trúc</h2>
           <ul class="layout-list" id="d-layout"></ul>
+          <div class="fp-box" id="d-floorplans"><strong style="font-size:0.96rem;color:var(--forest)">📐 Sơ đồ mặt bằng bố trí công năng từng tầng</strong><div class="fp-tabs" id="fp-tabs"></div><div class="fp-svg-wrap" id="fp-svg"></div><div style="font-size:0.78rem;color:var(--ink-2);margin-top:0.5rem">Mặt tiền phía bên trái · Giếng trời &amp; cầu thang lấy sáng trung tâm · Bố trí điều chỉnh theo đúng kích thước sổ đỏ thực tế.</div></div>
 
           <h2 style="font-size:1.12rem;margin-top:1.35rem">💰 Khung báo giá tham khảo 3 gói MK-XDNHA</h2>
           <div class="pkg-grid" id="d-costs"></div>
@@ -380,7 +394,7 @@
             <div class="rec-grp" data-rec="style">
               <span class="rec-lbl">4. Gu thiết kế yêu thích</span>
               <div class="rec-pills">
-                <button type="button" class="rec-pill" data-val="curve">Đường cong 2027</button>
+                <button type="button" class="rec-pill" data-val="curve">Đường cong mềm</button>
                 <button type="button" class="rec-pill is-on" data-val="tropical">Nhiệt đới / Biophilic</button>
                 <button type="button" class="rec-pill" data-val="neoclassic">Tân cổ điển / Indochine</button>
                 <button type="button" class="rec-pill" data-val="vuon">Mái Thái / Mái Nhật</button>
@@ -538,15 +552,37 @@
       $("#d-img").alt = design.title;
       $("#btn-open-studio").href = studioUrl;
       $("#hdr-studio").href = studioUrl;
-      $("#crumb-badge").textContent = design.badge || "Dự án";
+      const lineEl = $("#crumb-line");
+      if (lineEl) { lineEl.textContent = design.lineLabel || design.badge || "Mẫu nhà"; lineEl.href = "/thu-vien-cong-trinh?line=" + encodeURIComponent(design.line || "all"); }
+      $("#crumb-badge").textContent = design.styleTag || design.badge || "Hiện đại";
       $("#crumb-title").textContent = design.title;
-      $("#d-badge").textContent = design.badge || "MK-XDNHA";
+      $("#d-badge").textContent = (design.lineLabel ? design.lineLabel + " · " : "") + (design.styleTag || design.badge || "MK-XDNHA");
       $("#d-price").textContent = design.price || "";
       $("#d-title").textContent = design.title;
       $("#d-meta").textContent = design.meta || "";
       $("#d-specs").innerHTML = (design.specs || []).map((s) => `<span class="spec-chip">${s}</span>`).join("");
-      $("#d-story").innerHTML = (design.story || []).map((p) => `<p>${p}</p>`).join("");
+      $("#d-story").innerHTML = Array.isArray(design.articleSections) && design.articleSections.length
+        ? `<div class="art-sections">${design.articleSections.map((sec) => `<article class="art-sec"><h3>${sec.heading}</h3><p>${sec.body}</p></article>`).join("")}</div>`
+        : (design.story || []).map((p) => `<p>${p}</p>`).join("");
       $("#d-layout").innerHTML = (design.layout || []).map((l) => `<li>${l}</li>`).join("");
+      // Interactive 2D Architectural Floor Plan SVG Renderer
+      const fps = Array.isArray(design.floorPlans) && design.floorPlans.length ? design.floorPlans : [];
+      const fpBox = $("#d-floorplans");
+      if (fpBox && fps.length) {
+        const renderFp = (idx) => {
+          const fp = fps[idx] || fps[0];
+          $("#fp-tabs").innerHTML = fps.map((f, i) => `<button type="button" class="fp-tab${i===idx?" is-on":""}" data-fp="${i}">${f.floor}</button>`).join("");
+          $("#fp-tabs").querySelectorAll(".fp-tab").forEach((b) => b.addEventListener("click", () => renderFp(Number(b.dataset.fp))));
+          const rects = (fp.rooms || []).map((r) => `
+            <g>
+              <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="6" fill="${r.tone || '#F4F7F2'}" stroke="#19593B" stroke-width="1.5"/>
+              <text x="${r.x + r.w/2}" y="${r.y + r.h/2 - 5}" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="9.5" font-weight="700" fill="#0B2219">${r.name}</text>
+              <text x="${r.x + r.w/2}" y="${r.y + r.h/2 + 9}" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-size="8.5" font-weight="600" fill="#19593B">${r.size}</text>
+            </g>`).join("");
+          $("#fp-svg").innerHTML = `<svg viewBox="0 0 400 176" role="img" aria-label="Sơ đồ mặt bằng ${fp.floor} - ${design.title}"><rect x="2" y="2" width="396" height="172" rx="10" fill="#FFFFFF" stroke="#0B2219" stroke-width="2" stroke-dasharray="4 3"/>${rects}<text x="14" y="170" font-family="Be Vietnam Pro,sans-serif" font-size="7.5" fill="#19593B" font-weight="700">← MẶT TIỀN ĐƯỜNG</text><text x="386" y="170" text-anchor="end" font-family="Be Vietnam Pro,sans-serif" font-size="7.5" fill="#475569">MẶT HẬU / THÔNG GIÓ →</text></svg>`;
+        };
+        renderFp(0);
+      } else if (fpBox) { fpBox.style.display = "none"; }
 
       const cp = design.costPackages || {};
       $("#d-costs").innerHTML = `
@@ -678,7 +714,7 @@
         frontage: { "4m": "Nhà phố 4m", "5m": "Nhà phố 5m", "6m+": "Biệt thự / 6m+", vuon: "Đất vườn rộng" },
         floors: { "1": "1 tầng / Cấp 4", "2-3": "2–3 tầng", "4-5": "4–5 tầng" },
         budget: { low: "Dưới 2,5 tỷ", mid: "2,5 – 4 tỷ", high: "Trên 4 tỷ" },
-        style: { curve: "Đường cong 2027", tropical: "Nhiệt đới / Biophilic", neoclassic: "Tân cổ điển / Indochine", vuon: "Mái Thái / Mái Nhật", commercial: "Kinh doanh / CHDV" }
+        style: { curve: "Đường cong mềm", tropical: "Nhiệt đới / Biophilic", neoclassic: "Tân cổ điển / Indochine", vuon: "Mái Thái / Mái Nhật", commercial: "Kinh doanh / CHDV" }
       };
       const userProf = {
         frontage: (design.aiProfile && design.aiProfile.frontage) || "5m",

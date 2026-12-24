@@ -67,6 +67,10 @@
     {
       "source": "/xu-huong-thiet-ke-2027",
       "destination": "/xu-huong-thiet-ke-2027.html"
+    },
+    {
+      "source": "/kinh-nghiem-thi-cong",
+      "destination": "/kinh-nghiem-thi-cong.html"
     }
   ],
   "headers": [

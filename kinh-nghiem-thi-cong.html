@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Kinh Nghiệm Thi Công Thực Chiến — Xây Thô &amp; Hoàn Thiện | MK-XDNHA</title>
+  <meta name="description" content="Kho 6 bài kinh nghiệm thi công thực chiến ngoài công trường của MK-XDNHA: xây 5 hàng gạch đinh chân tường, xử lý nứt chân chim, chống thấm đa lớp thử nước 48h, ốp lát gạch khổ lớn, sơn hiệu ứng và so sánh trần lam sóng vs trần nhôm kèm checklist nghiệm thu." />
+  <link rel="canonical" href="https://mk-xdnha.vn/kinh-nghiem-thi-cong" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCIgZmlsbD0ibm9uZSI+PHJlY3QgeD0iNjQiIHk9IjgwIiB3aWR0aD0iMTciIGhlaWdodD0iNDYiIHJ4PSIxLjUiIGZpbGw9IiMxMDJBMjAiLz48cmVjdCB4PSI4NiIgeT0iNjYiIHdpZHRoPSIxNyIgaGVpZ2h0PSI2MCIgcng9IjEuNSIgZmlsbD0iIzFCNDMzMiIvPjxyZWN0IHg9IjEwOCIgeT0iNTIiIHdpZHRoPSIxNyIgaGVpZ2h0PSI3NCIgcng9IjEuNSIgZmlsbD0iIzJENkE0RiIvPjxwb2x5Z29uIHBvaW50cz0iMTI5LDg5IDE1Nyw1MiAxNzYsNTIgMTQ3LDg5IDE3NiwxMjYgMTU3LDEyNiIgZmlsbD0iIzQwOTE2QyIvPjwvc3ZnPg==" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="/mk-images-hero.js"></script>
+  <script src="/mk-images.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Kho Kinh Nghiệm Thi Công Thực Chiến — Xây Thô & Hoàn Thiện",
+    "author": { "@type": "Organization", "name": "MK-XDNHA" },
+    "publisher": { "@type": "Organization", "name": "MK-XDNHA", "url": "https://mk-xdnha.vn" },
+    "mainEntityOfPage": "https://mk-xdnha.vn/kinh-nghiem-thi-cong"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #EAEFE9; --bg-warm: #E0E7DF; --card: #F5F8F4;
+      --forest: #0B2219; --cta: #19593B; --cta-h: #103F29;
+      --ink: #071711; --ink-2: #243C32; --line: rgba(11,34,25,0.14);
+      --ok: #19593B; --ok-bg: #E3F3EA; --bad: #991B1B; --bad-bg: #FDECEC;
+      --neu: 8px 8px 18px rgba(16,42,32,0.10), -6px -6px 14px rgba(255,255,255,0.88);
+      --r: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: clip; font-family: "Be Vietnam Pro", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; scroll-behavior: smooth; }
+    body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    @media (min-width: 860px) { body { padding-bottom: 3rem; } }
+    h1, h2, h3 { font-family: "Lora", Georgia, serif; color: var(--forest); margin: 0; letter-spacing: -0.02em; }
+    .container { width: min(1120px, 94vw); margin: 0 auto; }
+
+    .hdr { position: sticky; top: 0; z-index: 40; background: rgba(234,239,233,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .hdr__in { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 58px; padding: 0.45rem 0; }
+    .brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--forest); font-weight: 800; font-size: 0.98rem; white-space: nowrap; }
+    .hdr__nav { display: none; gap: 1rem; align-items: center; }
+    .hdr__nav a { text-decoration: none; color: var(--ink-2); font-size: 0.88rem; font-weight: 600; }
+    .hdr__nav a:hover { color: var(--cta); }
+    @media (min-width: 860px) { .hdr__nav { display: flex; } }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 44px; padding: 0.5rem 1.05rem; border-radius: 999px; background: var(--cta); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.85rem; border: 0; cursor: pointer; white-space: nowrap; }
+    .btn--out { background: var(--card); color: var(--forest); box-shadow: var(--neu); }
+
+    .hero { padding: clamp(1.75rem, 4vw, 3rem) 0 1.25rem; }
+    .hero h1 { font-size: clamp(1.65rem, 3.6vw, 2.55rem); line-height: 1.2; max-width: 24ch; }
+    .hero p { color: var(--ink-2); font-size: clamp(0.94rem, 1.8vw, 1.04rem); max-width: 68ch; margin: 0.7rem 0 0; }
+
+    /* Jump Rail */
+    .toc-rail { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.5rem 0 1rem; -webkit-overflow-scrolling: touch; }
+    .toc-pill { flex: 0 0 auto; min-height: 42px; display: inline-flex; align-items: center; padding: 0.45rem 0.95rem; border-radius: 999px; background: var(--card); color: var(--forest); text-decoration: none; font-size: 0.84rem; font-weight: 700; box-shadow: 4px 4px 10px rgba(16,42,32,0.08), -3px -3px 8px rgba(255,255,255,0.85); white-space: nowrap; }
+    .toc-pill:hover { background: var(--cta); color: #fff; }
+
+    .group-head { margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1.5px solid var(--line); }
+    .group-head h2 { font-size: clamp(1.3rem, 2.6vw, 1.75rem); }
+    .group-head p { margin: 0.3rem 0 0; color: var(--ink-2); font-size: 0.92rem; }
+
+    /* Article Card */
+    .guide-card { background: var(--card); border: 1.5px solid rgba(255,255,255,0.85); border-radius: var(--r); padding: clamp(1.1rem, 2.5vw, 1.65rem); box-shadow: var(--neu); margin-bottom: 1.4rem; }
+    .guide-card__title { font-size: clamp(1.22rem, 2.4vw, 1.55rem); line-height: 1.3; margin-bottom: 0.9rem; }
+
+    .part-grid { display: grid; gap: 1rem; }
+    @media (min-width: 820px) { .part-grid--2 { grid-template-columns: 1fr 1fr; } }
+
+    .part-box { background: var(--bg); border-radius: 14px; padding: 1rem 1.1rem; border: 1px solid var(--line); }
+    .part-box h3 { font-family: "Be Vietnam Pro", sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--forest); margin-bottom: 0.45rem; }
+    .part-box p, .part-box li { font-size: 0.9rem; color: var(--ink-2); margin: 0; }
+    .part-box ul, .part-box ol { margin: 0.35rem 0 0; padding-left: 1.15rem; display: grid; gap: 0.38rem; }
+
+    /* Wrong vs Right Diagram */
+    .vs-wrap { display: grid; gap: 0.75rem; margin-top: 0.85rem; }
+    @media (min-width: 640px) { .vs-wrap { grid-template-columns: 1fr 1fr; } }
+    .vs-box { border-radius: 12px; padding: 0.8rem; border: 1px solid var(--line); background: #fff; }
+    .vs-box--bad { border-color: rgba(153,27,27,0.28); background: var(--bad-bg); }
+    .vs-box--ok { border-color: rgba(25,89,59,0.32); background: var(--ok-bg); }
+    .vs-box strong { display: block; font-size: 0.84rem; margin-bottom: 0.35rem; }
+    .vs-box--bad strong { color: var(--bad); }
+    .vs-box--ok strong { color: var(--ok); }
+    .vs-box svg { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
+
+    /* Real Site Photo Strip (ZERO overlays on photo) */
+    .photo-row { display: grid; gap: 0.85rem; margin-top: 0.95rem; grid-template-columns: 1fr; }
+    @media (min-width: 600px) { .photo-row--2 { grid-template-columns: 1fr 1fr; } }
+    .site-fig { margin: 0; background: var(--bg); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+    .site-fig img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; }
+    .site-fig figcaption { padding: 0.6rem 0.8rem; font-size: 0.83rem; color: var(--ink-2); font-weight: 600; }
+
+    /* Comparison Table */
+    .cmp-tbl { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.87rem; background: #fff; border-radius: 12px; overflow: hidden; }
+    .cmp-tbl th, .cmp-tbl td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); }
+    .cmp-tbl th { background: var(--forest); color: #fff; font-weight: 700; }
+
+    /* Interactive Site Checklist */
+    .chk-box { margin-top: 0.95rem; background: #F0F6F2; border: 1.5px solid rgba(25,89,59,0.25); border-radius: 14px; padding: 0.95rem 1.05rem; }
+    .chk-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
+    .chk-head h3 { font-family: "Be Vietnam Pro", sans-serif; font-size: 0.94rem; font-weight: 800; color: var(--forest); }
+    .chk-stat { font-size: 0.8rem; font-weight: 700; color: var(--cta); }
+    .chk-list { display: grid; gap: 0.45rem; }
+    .chk-item { display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer; font-size: 0.88rem; color: var(--ink); padding: 0.35rem 0.4rem; border-radius: 8px; }
+    .chk-item:hover { background: rgba(25,89,59,0.06); }
+    .chk-item input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--cta); flex-shrink: 0; }
+    .chk-item.is-done span { text-decoration: line-through; color: var(--ink-2); opacity: 0.78; }
+
+    /* Mobile Bottom Bar */
+    .mob-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: rgba(245,248,244,0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+    .mob-bar a { min-height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; border-radius: 10px; font-size: 0.78rem; font-weight: 700; color: var(--forest); background: var(--bg); }
+    .mob-bar a.pri { background: var(--cta); color: #fff; }
+    @media (min-width: 860px) { .mob-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="container hdr__in">
+      <a href="/" class="brand">
+        <span style="display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#102A20"><svg width="28" height="28" viewBox="20 34 140 105" fill="none"><rect x="34" y="74" width="17" height="46" rx="1.5" fill="#245742"/><rect x="56" y="60" width="17" height="60" rx="1.5" fill="#337A5B"/><rect x="78" y="46" width="17" height="74" rx="1.5" fill="#48A177"/><polygon points="99,83 127,46 146,46 117,83 146,120 127,120" fill="#74D3A2"/><rect x="28" y="126" width="124" height="5" rx="2.5" fill="#48A177"/></svg></span>
+        <span>MK-XDNHA</span>
+      </a>
+      <nav class="hdr__nav" aria-label="Điều hướng">
+        <a href="/">Trang chủ</a>
+        <a href="/thu-vien-cong-trinh">Thư viện mẫu nhà</a>
+        <a href="/tra-cuu-vat-tu">Tra cứu vật tư</a>
+        <a href="/xu-huong-thiet-ke-2027">Xu hướng thiết kế</a>
+      </nav>
+      <a href="https://zalo.me/0927882868" target="_blank" rel="noopener" class="btn">Zalo KTS 0927.88.28.68</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Kho Kinh Nghiệm Thi Công Thực Chiến Ngoài Công Trường</h1>
+      <p>Tổng hợp 6 kỹ thuật cốt lõi trong xây thô và hoàn thiện nhà ở dân dụng tại TP.HCM. Mỗi bài viết đi thẳng vào lỗi thực tế hay gặp, nguyên nhân kỹ thuật, cách làm đúng chuẩn của đội ngũ MK-XDNHA và danh sách tick nghiệm thu để gia chủ tự kiểm tra trực tiếp tại công trình.</p>
+    </section>
+
+    <nav class="toc-rail" aria-label="Chọn nhanh bài viết">
+      <a class="toc-pill" href="#bai-1">1. Xây 5 hàng gạch đinh chân tường</a>
+      <a class="toc-pill" href="#bai-2">2. Xử lý nứt chân chim tô trát</a>
+      <a class="toc-pill" href="#bai-3">3. Chống thấm đa lớp &amp; thử nước</a>
+      <a class="toc-pill" href="#bai-4">4. Lót gạch &amp; ốp tường chuẩn</a>
+      <a class="toc-pill" href="#bai-5">5. Sơn hiệu ứng &amp; phối ánh sáng</a>
+      <a class="toc-pill" href="#bai-6">6. Trần lam sóng vs Trần nhôm</a>
+    </nav>
+
+    <!-- NHÓM 1 -->
+    <div class="group-head">
+      <h2>Nhóm 1: Xây Thô &amp; Xử Lý Lỗi Hiện Trường</h2>
+      <p>Ba hạng mục âm bên trong kết cấu — nếu làm sai ở giai đoạn thô sẽ rất tốn kém để đục phá sửa chữa sau khi dọn vào ở.</p>
+    </div>
+
+    <!-- BÀI 1 -->
+    <article class="guide-card" id="bai-1">
+      <h2 class="guide-card__title">1. Kỹ thuật xây gạch chân tường lên 5 hàng bằng gạch đinh đặc</h2>
+      <div class="part-grid part-grid--2">
+        <div class="part-box">
+          <h3>Hiện tượng / Lỗi thường gặp</h3>
+          <p>Sau 1–2 mùa mưa, chân tường tầng trệt, vách ngoài nhà vệ sinh (WC), ban công hoặc sân thượng xuất hiện các mảng sơn phồng rộp, ố mốc trắng (muối hóa) và bong tróc thành từng mảng cao khoảng 25–40cm tính từ mặt sàn.</p>
+        </div>
+        <div class="part-box">
+          <h3>Nguyên nhân kỹ thuật</h3>
+          <p>Gạch ống 4 lỗ có khoang rỗng lớn nên hoạt động như ống mao dẫn hút nước từ nền ẩm hoặc sàn WC ngấm ngược lên tường. Khi nước bị chặn bởi lớp sơn phủ, hơi ẩm đẩy phồng lớp bột bả và làm hư hại bề mặt tường.</p>
+        </div>
+      </div>
+
+      <div class="vs-wrap">
+        <div class="vs-box vs-box--bad">
+          <strong>Cách làm sai: Xây gạch ống 4 lỗ ngay từ chân sàn</strong>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Sơ đồ lỗi xây gạch ống ở chân tường bị thấm ngược">
+            <rect x="0" y="84" width="320" height="26" fill="#CBD5E1"/>
+            <text x="160" y="101" text-anchor="middle" font-size="10" fill="#334155" font-weight="700">Sàn bê tông ẩm / Sàn WC</text>
+            <rect x="70" y="18" width="180" height="66" fill="#FDE8E8" stroke="#991B1B" stroke-width="1.5"/>
+            <rect x="82" y="28" width="32" height="16" rx="2" fill="#fff" stroke="#991B1B"/>
+            <rect x="122" y="28" width="32" height="16" rx="2" fill="#fff" stroke="#991B1B"/>
+            <rect x="162" y="28" width="32" height="16" rx="2" fill="#fff" stroke="#991B1B"/>
+            <rect x="202" y="28" width="32" height="16" rx="2" fill="#fff" stroke="#991B1B"/>
+            <rect x="82" y="54" width="32" height="18" rx="2" fill="#FEE2E2" stroke="#991B1B"/>
+            <rect x="122" y="54" width="32" height="18" rx="2" fill="#FEE2E2" stroke="#991B1B"/>
+            <rect x="162" y="54" width="32" height="18" rx="2" fill="#FEE2E2" stroke="#991B1B"/>
+            <rect x="202" y="54" width="32" height="18" rx="2" fill="#FEE2E2" stroke="#991B1B"/>
+            <text x="160" y="13" text-anchor="middle" font-size="9.5" fill="#991B1B" font-weight="700">Nước thấm mao dẫn lên khoang rỗng → Bong sơn chân tường</text>
+          </svg>
+        </div>
+        <div class="vs-box vs-box--ok">
+          <strong>Cách làm đúng: 5 hàng gạch đinh đặc (30–35cm) khóa ẩm</strong>
+          <svg viewBox="0 0 320 110" role="img" aria-label="Sơ đồ đúng xây 5 hàng gạch đinh đặc chân tường chống thấm ngược">
+            <rect x="0" y="84" width="320" height="26" fill="#CBD5E1"/>
+            <text x="160" y="101" text-anchor="middle" font-size="10" fill="#0B2219" font-weight="700">Sàn bê tông + Mạch vữa đặc chống thấm</text>
+            <rect x="70" y="18" width="180" height="24" fill="#F1F5F9" stroke="#19593B" stroke-width="1.2"/>
+            <text x="160" y="34" text-anchor="middle" font-size="9.5" fill="#0B2219" font-weight="600">Gạch ống Tuynel phía trên (khô ráo)</text>
+            <rect x="70" y="42" width="180" height="42" fill="#B45309" fill-opacity="0.22" stroke="#19593B" stroke-width="1.6"/>
+            <line x1="70" y1="50" x2="250" y2="50" stroke="#19593B" stroke-width="0.9"/>
+            <line x1="70" y1="58" x2="250" y2="58" stroke="#19593B" stroke-width="0.9"/>
+            <line x1="70" y1="67" x2="250" y2="67" stroke="#19593B" stroke-width="0.9"/>
+            <line x1="70" y1="75" x2="250" y2="75" stroke="#19593B" stroke-width="0.9"/>
+            <text x="160" y="13" text-anchor="middle" font-size="9.5" fill="#19593B" font-weight="700">5 hàng gạch đinh đặc (~30–35cm) khóa ẩm ngược tuyệt đối</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="part-box" style="margin-top:0.85rem">
+        <h3>Cách làm đúng chuẩn ngoài công trường</h3>
+        <ol>
+          <li>Vệ sinh sạch bề mặt sàn bê tông, tưới ẩm và trải lớp hồ dầu kết nối trước khi đặt hàng gạch đầu tiên.</li>
+          <li>Sử dụng <strong>gạch đinh đặc (gạch thẻ đặc nung già)</strong> xây đủ <strong>5 hàng liên tiếp (cao khoảng 30–35cm)</strong> tại toàn bộ chân tường tầng trệt, tường bao WC, ban công và bồn cây sân thượng.</li>
+          <li>Miết đầy mạch vữa đứng và mạch ngang bằng vữa xi măng mác 75 (không để rỗng khe mạch), đặt gạch so le khóa mạch chắc chắn rồi mới xây tiếp gạch ống 4 lỗ bên trên.</li>
+        </ol>
+      </div>
+
+      <div class="photo-row photo-row--2">
+        <figure class="site-fig">
+          <img data-mk-img="img_35" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Thi công xây tường gạch Tuynel và khóa mạch chân tường chuẩn kỹ thuật MK-XDNHA" loading="lazy" decoding="async" />
+          <figcaption>Xây tường gạch Tuynel loại 1, miết mạch vữa no kín và cân thẳng bằng máy Laser.</figcaption>
+        </figure>
+        <figure class="site-fig">
+          <img data-mk-img="img_37" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Kỹ sư MK-XDNHA nghiệm thu cao độ và tim trục tường xây ngoài công trường" loading="lazy" decoding="async" />
+          <figcaption>Kỹ sư MK-XDNHA kiểm tra cao độ chân tường và đối chiếu bản vẽ trước khi tô trát.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chk-box" data-chk-group="bai1">
+        <div class="chk-head"><h3>Checklist tự kiểm tra nghiệm thu nhanh</h3><span class="chk-stat">0/4 mục</span></div>
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" data-cid="b1_1"><span>Chân tường tầng trệt, WC, ban công, sân thượng đã xây đủ 5 hàng gạch đinh đặc (cao 30–35cm).</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b1_2"><span>Các mạch vữa ngang và dọc được miết đặc kín, không lộ khe hở ánh sáng xuyên qua.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b1_3"><span>Gạch được tưới ẩm trước khi xây, bố trí so le khóa mạch chuẩn, không trùng mạch đứng.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b1_4"><span>Có cấy râu thép liên kết giữa tường gạch và cột bê tông mỗi 50cm chiều cao.</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- BÀI 2 -->
+    <article class="guide-card" id="bai-2">
+      <h2 class="guide-card__title">2. Giải thích các khe rạn nứt chân chim do tô trát và cách phòng tránh</h2>
+      <div class="part-grid part-grid--2">
+        <div class="part-box">
+          <h3>Hiện tượng / Phân biệt nứt vữa vs nứt kết cấu</h3>
+          <ul>
+            <li><strong>Rạn nứt chân chim lớp tô:</strong> Đường nứt mảnh như sợi tóc (&lt;0,3mm), chỉ nằm ở lớp vữa bề mặt, không xuyên tường. Tuy không gây sập nhưng làm mất thẩm mỹ và là đường dẫn nước mưa thấm vào nhà.</li>
+            <li><strong>Nứt kết cấu nguy hiểm:</strong> Vết nứt rộng (&gt;1–2mm), chạy xiên 45° ở góc cửa/dầm hoặc xuyên qua cả 2 mặt tường — cần kỹ sư kết cấu kiểm tra trực tiếp ngay.</li>
+          </ul>
+        </div>
+        <div class="part-box">
+          <h3>4 nguyên nhân kỹ thuật phổ biến</h3>
+          <ul>
+            <li>Tô trát một lớp quá dày (&gt;2cm) khiến vữa co ngót không đều khi khô.</li>
+            <li>Tường gạch quá khô, thợ không tưới ẩm trước khi tô làm gạch hút nước đột ngột khỏi vữa.</li>
+            <li>Cấp phối vữa sai tỷ lệ (quá nhiều xi măng hoặc dùng cát quá mịn nhiều bùn sét).</li>
+            <li><strong>Không đóng lưới thép mắt cáo</strong> ở vị trí tiếp giáp cột bê tông – tường gạch và dọc đường đục ống điện nước (MEP).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="part-box" style="margin-top:0.85rem">
+        <h3>Cách làm đúng chuẩn ngoài công trường</h3>
+        <ol>
+          <li>Đóng <strong>lưới thép mắt cáo rộng tối thiểu 20cm</strong> phủ kín toàn bộ đường tiếp giáp giữa cột/dầm bê tông với tường gạch, cũng như các rãnh đục ống điện nước âm tường (MEP).</li>
+          <li>Tưới nước làm ẩm bề mặt tường gạch trước khi tô; nếu lớp tô dày trên 2cm bắt buộc chia làm 2 lớp (lớp lót nhám chờ se mặt rồi mới tô lớp hoàn thiện).</li>
+          <li>Sử dụng cát tô sạch sàng kỹ, trộn đúng tỷ lệ cấp phối và <strong>tưới ẩm dưỡng hộ tường liên tục 2–3 ngày sau khi tô</strong> để vữa đóng rắn đều, không bị cháy vữa.</li>
+        </ol>
+      </div>
+
+      <div class="photo-row photo-row--2">
+        <figure class="site-fig">
+          <img data-mk-img="img_21" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Thi công rãnh điện nước âm tường thẳng hàng và đóng lưới mắt cáo chống nứt" loading="lazy" decoding="async" />
+          <figcaption>Đi ống điện nước âm tường thẳng hàng, trám vữa chắc và đóng lưới mắt cáo toàn bộ rãnh cắt.</figcaption>
+        </figure>
+        <figure class="site-fig">
+          <img data-mk-img="img_35" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Kiểm tra liên kết cột bê tông và tường gạch trước khi đóng lưới tô trát" loading="lazy" decoding="async" />
+          <figcaption>Xử lý kỹ điểm giao cột bê tông – tường gạch để ngăn nứt tách lớp do giãn nở nhiệt khác nhau.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chk-box" data-chk-group="bai2">
+        <div class="chk-head"><h3>Checklist tự kiểm tra nghiệm thu nhanh</h3><span class="chk-stat">0/4 mục</span></div>
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" data-cid="b2_1"><span>Toàn bộ đường nối cột/dầm bê tông với tường gạch đã đóng lưới mắt cáo rộng ≥20cm.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b2_2"><span>Các đường đục ống điện Cadivi và ống nước Bình Minh đã phủ lưới mắt cáo trước khi tô.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b2_3"><span>Tường được tưới ẩm kỹ trước khi tô và phun ẩm dưỡng hộ ít nhất 2 ngày sau khi tô xong.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b2_4"><span>Kiểm tra bằng thước nhôm 2m: độ phẳng mặt tô sai số không vượt quá 2–3mm.</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- BÀI 3 -->
+    <article class="guide-card" id="bai-3">
+      <h2 class="guide-card__title">3. Kỹ thuật chống thấm đa lớp &amp; bắt buộc ngâm nước thử tải 24–48 giờ</h2>
+      <div class="part-grid part-grid--2">
+        <div class="part-box">
+          <h3>Hiện tượng / Các vị trí trọng yếu dễ thấm</h3>
+          <p>Trần nhà vệ sinh tầng dưới bị ố vàng loang lổ, rỉ nước qua cổ ống thoát sàn, trần ban công bong tróc sơn, hoặc sàn sân thượng thấm xuống phòng ngủ phía dưới sau những trận mưa lớn kéo dài.</p>
+        </div>
+        <div class="part-box">
+          <h3>Nguyên nhân kỹ thuật</h3>
+          <p>Quét chống thấm trực tiếp lên sàn còn bụi bẩn, không xử lý cổ ống xuyên sàn bằng vữa không co ngót, bỏ qua bước bo góc chân tường (chamfer) khiến màng chống thấm bị xé rách tại góc vuông 90°, và đặc biệt là không ngâm thử nước trước khi lát gạch.</p>
+        </div>
+      </div>
+
+      <div class="part-box" style="margin-top:0.85rem">
+        <h3>Cách làm đúng chuẩn ngoài công trường</h3>
+        <ol>
+          <li><strong>Vệ sinh &amp; xử lý cổ ống:</strong> Đục tẩy vữa thừa, mài sạch bụi bẩn, đục mở rộng cổ ống xuyên sàn, quấn thanh trương nở và rót vữa không co ngót SikaGrout.</li>
+          <li><strong>Bo góc chân tường (Chamfer):</strong> Dùng vữa trộn Sika Latex vát nghiêng góc 45° tại toàn bộ chân tường tiếp giáp sàn, dán lưới thủy tinh gia cố vén lên tường cao tối thiểu 25cm.</li>
+          <li><strong>Quét 2–3 lớp vuông góc nhau:</strong> Quét lớp chống thấm xi măng polyme (SikaTop Seal 107 / Kova) lớp 1 theo phương ngang, chờ khô 3–4 giờ rồi quét lớp 2 vuông góc theo phương dọc.</li>
+          <li><strong>Ngâm nước thử tải 24–48 giờ:</strong> Bịt kín miệng thoát sàn, bơm nước ngập 3–5cm ngâm liên tục 24–48 giờ và kiểm tra trần tầng dưới khô ráo hoàn toàn rồi mới ký nghiệm thu cho cán nền lát gạch.</li>
+        </ol>
+      </div>
+
+      <div class="photo-row">
+        <figure class="site-fig">
+          <img data-mk-img="img_20" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Đội ngũ MK-XDNHA thi công chống thấm đa lớp sân thượng Sika" loading="lazy" decoding="async" />
+          <figcaption>Đội ngũ MK-XDNHA thi công chống thấm đa lớp Sika sân thượng, vén cao chân tường và bo lưới thủy tinh.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chk-box" data-chk-group="bai3">
+        <div class="chk-head"><h3>Checklist tự kiểm tra nghiệm thu nhanh</h3><span class="chk-stat">0/4 mục</span></div>
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" data-cid="b3_1"><span>Toàn bộ cổ ống xuyên sàn WC, sân thượng đã đục tỉa và rót vữa không co ngót SikaGrout.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b3_2"><span>Chân tường đã được bo góc 45° (chamfer) và dán lưới thủy tinh chống xé góc vén cao ≥25cm.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b3_3"><span>Thi công đủ 2–3 lớp chống thấm vuông góc nhau, phủ kín đều không bỏ sót lỗ kim.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b3_4"><span>Đã ngâm nước thử tải đủ 24–48 giờ và kiểm tra mặt dưới sàn hoàn toàn khô ráo trước khi lát gạch.</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- NHÓM 2 -->
+    <div class="group-head">
+      <h2>Nhóm 2: Hoàn Thiện (Ốp Lát – Sơn Hiệu Ứng – Trần)</h2>
+      <p>Ba hạng mục quyết định trực tiếp độ sắc nét, thẩm mỹ lâu dài và sự tiện lợi trong bảo trì khi sử dụng ngôi nhà.</p>
+    </div>
+
+    <!-- BÀI 4 -->
+    <article class="guide-card" id="bai-4">
+      <h2 class="guide-card__title">4. Kinh nghiệm lót gạch &amp; ốp tường chuẩn kỹ thuật chống bộp, chống đọng nước</h2>
+      <div class="part-grid part-grid--2">
+        <div class="part-box">
+          <h3>Hiện tượng / Lỗi thường gặp</h3>
+          <p>Gạch nền đi nghe tiếng rỗng (bộp), tự nứt vỡ góc sau vài tháng, mép gạch gồ ghề cấn chân, khe ron to nhỏ không đều hoặc sàn WC bị đọng vũng nước không chảy hết về phễu thu sàn.</p>
+        </div>
+        <div class="part-box">
+          <h3>Nguyên nhân kỹ thuật</h3>
+          <p>Dùng hồ dầu truyền thống cho gạch Porcelain khổ lớn (độ hút nước &lt;0,5% nên hồ dầu không bám dính được), trét hồ kiểu "chấm 4 góc" tạo khoảng rỗng dưới viên gạch, không dùng ke cân bằng và đánh dốc nền WC bằng mắt thường.</p>
+        </div>
+      </div>
+
+      <div class="part-box" style="margin-top:0.85rem">
+        <h3>Cách làm đúng chuẩn ngoài công trường</h3>
+        <ol>
+          <li><strong>Chọn đúng vật liệu dán:</strong> Gạch Ceramic nhỏ (&le;40×40cm) có thể dùng hồ dầu; nhưng <strong>gạch Porcelain khổ lớn 60×120, 80×80, 40×80, 30×60 bắt buộc dùng keo dán gạch chuyên dụng</strong> (Weber/Sika).</li>
+          <li><strong>Trát keo 2 mặt bằng bay răng cưa:</strong> Dùng bay răng cưa 10mm kéo keo đều trên nền và trát mỏng thêm một lớp trên lưng viên gạch (kỹ thuật buttering) để độ phủ keo đạt &gt;95%, loại bỏ hoàn toàn túi khí gây bộp.</li>
+          <li><strong>Ke cân bằng &amp; độ dốc WC:</strong> Dùng <strong>ke cân bằng và nêm đỏ</strong> khóa phẳng mép gạch và giữ khe ron đều 1,5–2mm; khu vực WC dùng thước nivo/Laser đánh dốc 1–1,5% hội tụ về phễu thu sàn.</li>
+          <li><strong>Gõ kiểm tra &amp; chà ron:</strong> Sau 24 giờ gõ búa cao su kiểm tra từng viên (phát hiện bộp phải bóc lát lại ngay), sau đó chà ron bằng keo Epoxy hoặc keo chà ron chống thấm ố đen.</li>
+        </ol>
+      </div>
+
+      <div class="photo-row photo-row--2">
+        <figure class="site-fig">
+          <img data-mk-img="img_17" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Thợ MK-XDNHA thi công ốp lát gạch khổ lớn 60x120 bằng keo dán gạch và ke cân bằng" loading="lazy" decoding="async" />
+          <figcaption>Thi công ốp lát gạch khổ lớn 60×120 bằng keo dán gạch 2 mặt kết hợp ke cân bằng chống bộp.</figcaption>
+        </figure>
+        <figure class="site-fig">
+          <img data-mk-img="img_40" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Phòng tắm hoàn thiện gạch 60x120 mạch thẳng hàng và vách kính 10mm" loading="lazy" decoding="async" />
+          <figcaption>Thành phẩm phòng tắm hoàn thiện: mạch gạch thẳng tắp, nền dốc thoát nước sạch và vách kính 10mm.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chk-box" data-chk-group="bai4">
+        <div class="chk-head"><h3>Checklist tự kiểm tra nghiệm thu nhanh</h3><span class="chk-stat">0/4 mục</span></div>
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" data-cid="b4_1"><span>Gạch khổ lớn (60×120, 80×80, 40×80) được thi công bằng keo dán gạch chuyên dụng và bay răng cưa.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b4_2"><span>Sử dụng đầy đủ ke cân bằng &amp; nêm khóa phẳng mép gạch, khe ron đều thẳng hàng.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b4_3"><span>Thử đổ xô nước trên sàn WC/ban công: nước chảy dốc gọn về phễu thu, không đọng vũng.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b4_4"><span>Gõ kiểm tra âm thanh từng viên gạch (đặc biệt 4 góc): tiếng đặc chắc, không rỗng bộp.</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- BÀI 5 -->
+    <article class="guide-card" id="bai-5">
+      <h2 class="guide-card__title">5. Sơn hiệu ứng (Bê tông, Limewash, Stucco, Hiệu ứng cát) &amp; cách phối ánh sáng</h2>
+      <div class="part-grid part-grid--2">
+        <div class="part-box">
+          <h3>Hiện tượng / Lỗi thường gặp</h3>
+          <p>Tường sơn hiệu ứng bị loang lổ không tự nhiên, lộ vết giáp mí bay trét, bề mặt bám bụi khó lau chùi hoặc khi bật đèn trần lại khiến phòng bị tối, u ám và rối mắt.</p>
+        </div>
+        <div class="part-box">
+          <h3>Nguyên nhân kỹ thuật</h3>
+          <p>Bỏ qua khâu bả phẳng và lót kháng kiềm trước khi lên hiệu ứng; chọn tông màu xám quá đậm cho phòng hẹp thiếu sáng tự nhiên; bố trí đèn chiếu thẳng vuông góc làm phẳng vân thay vì dùng đèn rọi tạo chiều sâu.</p>
+        </div>
+      </div>
+
+      <div class="part-box" style="margin-top:0.85rem">
+        <h3>Cách làm đúng chuẩn ngoài công trường</h3>
+        <ol>
+          <li><strong>Xử lý nền phẳng tuyệt đối:</strong> Bả 2 lớp bột trét chất lượng, xả nhám phẳng dưới ánh đèn rọi kiểm tra lồi lõm, lăn 1 lớp sơn lót kháng kiềm để khóa ẩm và tạo độ bám đều.</li>
+          <li><strong>Thi công vân hiệu ứng theo mảng liền mạch:</strong> Thi công liên tục hết cả mảng tường (không dừng giữa chừng gây vết nối) cho 2 lớp vân Bê tông / Limewash / Stucco / Cát, sau đó phủ 1–2 lớp bảo vệ mờ chống thấm nước và dễ lau chùi hơn sơn nước thường.</li>
+          <li><strong>Phối ánh sáng chuẩn 3000K:</strong> Dùng đèn rọi ray nam châm hoặc đèn hắt khe trần ánh sáng vàng ấm 3000K (CRI &gt;90) chiếu xiên dọc mảng tường để làm nổi chiều sâu vân sơn mà vẫn giữ không gian ấm áp, thư giãn.</li>
+        </ol>
+      </div>
+
+      <div class="photo-row photo-row--2">
+        <figure class="site-fig">
+          <img data-mk-img="img_19" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Bề mặt tường hoàn thiện sơn hiệu ứng bê tông nghệ thuật MK-XDNHA" loading="lazy" decoding="async" />
+          <figcaption>Bề mặt sơn hiệu ứng bê tông mịn dưới ánh sáng tự nhiên — không vết nối, có lớp phủ chống bám bẩn.</figcaption>
+        </figure>
+        <figure class="site-fig">
+          <img data-mk-img="img_06" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Phối ánh sáng ấm 3000K làm nổi vân sơn hiệu ứng trong phòng khách" loading="lazy" decoding="async" />
+          <figcaption>Phối ánh sáng gián tiếp ấm áp làm nổi chất liệu sơn hiệu ứng mà không làm tối phòng khách.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chk-box" data-chk-group="bai5">
+        <div class="chk-head"><h3>Checklist tự kiểm tra nghiệm thu nhanh</h3><span class="chk-stat">0/4 mục</span></div>
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" data-cid="b5_1"><span>Độ ẩm tường &lt;16%, đã bả phẳng 2 lớp và lăn đủ 1 lớp sơn lót kháng kiềm trước khi tạo vân.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b5_2"><span>Kiểm tra dưới ánh sáng ban ngày và ánh đèn buổi tối: vân sơn chuyển mượt, không lộ vệt ghép bay.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b5_3"><span>Đã phủ lớp bảo vệ (sealer) mờ giúp lau chùi nhẹ bằng khăn ẩm không bị phai màu.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b5_4"><span>Đèn hắt/rọi sử dụng ánh sáng 3000K–3500K bố trí cách tường 20–30cm để tôn vân đẹp nhất.</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- BÀI 6 -->
+    <article class="guide-card" id="bai-6">
+      <h2 class="guide-card__title">6. So sánh Trần lam sóng nhựa giả gỗ &amp; Trần nhôm trong thực tế</h2>
+      <div class="part-grid part-grid--2">
+        <div class="part-box">
+          <h3>Hiện tượng / Lỗi chọn sai vật liệu trần</h3>
+          <p>Dùng trần thạch cao thường ở mái hiên, ban công hoặc WC ẩm khiến trần bị võng, ố vàng, mục rã; hoặc đóng trần kín hoàn toàn phía dưới hệ thống ống nước/máy lạnh khiến mỗi lần bảo trì phải đập phá trần.</p>
+        </div>
+        <div class="part-box">
+          <h3>Nguyên nhân kỹ thuật</h3>
+          <p>Chưa phân loại đúng môi trường làm việc của từng vật liệu: khu vực chịu ẩm ướt và cần tháo bảo trì đường ống kỹ thuật đòi hỏi kết cấu trần tháo lắp linh hoạt, trong khi khu vực hiên/ban công cần thẩm mỹ ấm áp và chịu nắng gió.</p>
+        </div>
+      </div>
+
+      <table class="cmp-tbl" aria-label="So sánh Trần lam sóng nhựa giả gỗ và Trần nhôm">
+        <thead>
+          <tr><th>Tiêu chí</th><th>Trần lam sóng nhựa giả gỗ (WPC / PVC)</th><th>Trần nhôm (Clip-in / Lay-in / B-shaped)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Không gian phù hợp</strong></td><td>Ban công, mái hiên sảnh, mảng nhấn phòng khách</td><td>Nhà vệ sinh (WC), khu bếp, mái sảnh kỹ thuật</td></tr>
+          <tr><td><strong>Khả năng chịu ẩm</strong></td><td>Chống nước, chống mối mọt tốt (chọn dòng WPC cho ngoài trời)</td><td>Chịu ẩm 100%, không gỉ sét, không biến dạng theo thời gian</td></tr>
+          <tr><td><strong>Bảo trì ống MEP trên trần</strong></td><td>Cần chừa nắp thăm trần riêng nếu có thiết bị phía trên</td><td>Tháo rời từng tấm cực kỳ dễ dàng để kiểm tra ống nước / máy lạnh</td></tr>
+          <tr><td><strong>Thẩm mỹ &amp; ánh sáng</strong></td><td>Ấm cúng, sang trọng, rất đẹp khi kết hợp khe hắt LED 3000K</td><td>Gọn sạch, hiện đại, phản xạ sáng tốt cho phòng ẩm kín</td></tr>
+        </tbody>
+      </table>
+
+      <div class="part-box" style="margin-top:0.85rem">
+        <h3>Cách làm đúng chuẩn ngoài công trường</h3>
+        <ol>
+          <li>Sử dụng <strong>hệ khung xương thép mạ kẽm hoặc nhôm định hình</strong> bắt ty ren chắc chắn vào sàn bê tông (tuyệt đối không bắn trực tiếp vào lớp tô vữa), khoảng cách thanh xương đều 40–50cm chống võng tấm.</li>
+          <li>Chừa sẵn rãnh kỹ thuật và đi nguồn điện cho <strong>khe hắt đèn LED thanh nhôm</strong> trước khi bắn tấm hoàn thiện; xử lý kín mép nối và nẹp kết thúc (nẹp V/U) gọn gàng quanh viền tường.</li>
+          <li>Tại khu vực WC và bếp, ưu tiên <strong>trần nhôm tháo tấm</strong> ngay dưới cụm van khóa nước, quạt hút mùi và dàn lạnh âm trần để bảo trì nhanh trong 2 phút mà không cần đục trần.</li>
+        </ol>
+      </div>
+
+      <div class="photo-row photo-row--2">
+        <figure class="site-fig">
+          <img data-mk-img="img_27" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Ứng dụng trần lam gỗ nhựa ngoài trời kết hợp đèn LED âm ban công nhà phố" loading="lazy" decoding="async" />
+          <figcaption>Trần lam gỗ nhựa WPC kết hợp đèn LED âm tại ban công và mái Pergola — ấm áp và chịu nắng mưa tốt.</figcaption>
+        </figure>
+        <figure class="site-fig">
+          <img data-mk-img="img_56" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Hoàn thiện vách lam sóng và hệ khe đèn LED ray nam châm nội thất" loading="lazy" decoding="async" />
+          <figcaption>Chi tiết mối nối lam sóng liền mạch kết hợp khe hắt đèn LED sắc nét trong không gian phòng khách.</figcaption>
+        </figure>
+      </div>
+
+      <div class="chk-box" data-chk-group="bai6">
+        <div class="chk-head"><h3>Checklist tự kiểm tra nghiệm thu nhanh</h3><span class="chk-stat">0/4 mục</span></div>
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" data-cid="b6_1"><span>Khung xương treo bằng ty ren chắc chắn, bước xương ≤50cm, cân cốt phẳng bằng máy Laser.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b6_2"><span>Các mối nối tấm và nẹp viền tường kín khít, không hở khe hay cong vênh góc.</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b6_3"><span>Ban công/ngoài trời dùng đúng dòng gỗ nhựa WPC ngoài trời (không dùng tấm PVC nội thất dễ bạc màu).</span></label>
+          <label class="chk-item"><input type="checkbox" data-cid="b6_4"><span>Khu vực có dàn lạnh âm trần / ống thoát nước WC có trần nhôm tháo tấm hoặc nắp thăm bảo trì thuận tiện.</span></label>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <nav class="mob-bar" aria-label="Điều hướng nhanh điện thoại">
+    <a href="/">Trang chủ</a>
+    <a href="/thu-vien-cong-trinh">Mẫu nhà</a>
+    <a href="/#du-toan">Dự toán</a>
+    <a href="https://zalo.me/0927882868" target="_blank" rel="noopener" class="pri">Zalo KTS</a>
+  </nav>
+
+  <script>
+    (() => {
+      const KEY = "mk_site_checklists_v1";
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+      document.querySelectorAll(".chk-box").forEach((box) => {
+        const inputs = [...box.querySelectorAll('input[type="checkbox"]')];
+        const stat = box.querySelector(".chk-stat");
+        const sync = () => {
+          let done = 0;
+          inputs.forEach((inp) => {
+            const on = !!inp.checked;
+            if (on) done++;
+            inp.closest(".chk-item").classList.toggle("is-done", on);
+            saved[inp.dataset.cid] = on;
+          });
+          if (stat) stat.textContent = `${done}/${inputs.length} mục đã kiểm`;
+          try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+        };
+        inputs.forEach((inp) => {
+          if (saved[inp.dataset.cid]) inp.checked = true;
+          inp.addEventListener("change", sync);
+        });
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>

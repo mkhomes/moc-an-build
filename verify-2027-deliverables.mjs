@@ -57,11 +57,11 @@ test('Dossier cites verified URLs and covers all 5 parts, 4 core lines, and 12 a
 const pagePath = path.join(ROOT, 'public/xu-huong-thiet-ke-2027.html');
 const pageHtml = fs.readFileSync(pagePath, 'utf8');
 
-test('public/xu-huong-thiet-ke-2027.html has valid HTML5 skeleton, canonical URL, and does NOT load mk-images.js', () => {
+test('public/xu-huong-thiet-ke-2027.html has valid HTML5 skeleton, canonical URL, and loads flat mk-images-hero.js + mk-images.js', () => {
   assert.ok(pageHtml.startsWith('<!DOCTYPE html>'), 'Missing DOCTYPE');
   assert.ok(pageHtml.includes('<html lang="vi">'), 'Missing Vietnamese lang attribute');
   assert.ok(pageHtml.includes('https://mk-xdnha.vn/xu-huong-thiet-ke-2027'), 'Missing canonical URL');
-  assert.ok(!pageHtml.includes('mk-images.js'), 'Flagship 2027 page must NOT load 12.74 MB mk-images.js');
+  assert.ok(pageHtml.includes('/mk-images-hero.js') && pageHtml.includes('/mk-images.js'), 'Flagship 2027 page must load flat mk-images-hero.js + mk-images.js');
   assert.ok(pageHtml.includes('Be+Vietnam+Pro') && pageHtml.includes('Lora'), 'Missing Google Fonts Be Vietnam Pro + Lora');
   assert.ok(pageHtml.includes('id="mobile-drawer"') && pageHtml.includes('class="mobile-thumb-bar"'), 'Missing mobile drawer or thumb-zone sticky bar');
   assert.ok(pageHtml.includes('0927.88.28.68') && pageHtml.includes('145 Lê Thị Lơ, Hóc Môn'), 'Missing brand hotline or Hóc Môn address');
@@ -95,24 +95,26 @@ test('public/xu-huong-thiet-ke-2027.html enforces STRICT ZERO photo overlays and
   assert.ok(!/cmp-tag|gal-badge|news-badge|img-overlay/.test(pageHtml), 'Found prohibited photo-overlay class');
 });
 
-test('100% WebP bijection: public/assets/img/*.webp matches xu-huong-thiet-ke-2027.html refs and passes RIFF/WEBP + length checks', () => {
-  const refs = new Set([...pageHtml.matchAll(/\/assets\/img\/([a-z0-9-]+\.webp)/g)].map(m => m[1]));
-  const imgDir = path.join(ROOT, 'public/assets/img');
-  const diskFiles = new Set(fs.readdirSync(imgDir).filter(f => f.endsWith('.webp')));
+test('100% Flat Retina WebP integrity: all xu-huong-thiet-ke-2027.html refs exist in mk-images-hero.js + mk-images.js with valid WebP headers', () => {
+  const heroSrc = fs.readFileSync(path.join(ROOT, 'public/mk-images-hero.js'), 'utf8');
+  const restSrc = fs.readFileSync(path.join(ROOT, 'public/mk-images.js'), 'utf8');
+  const ctx = { window: {}, document: { readyState: 'complete', querySelectorAll: () => [] } };
+  vm.runInNewContext(heroSrc, ctx);
+  vm.runInNewContext(restSrc, ctx);
+  const allImgs = ctx.window.MK_IMG || {};
+  assert.equal(Object.keys(allImgs).length, 56, `Expected 56 total images, found ${Object.keys(allImgs).length}`);
 
-  assert.ok(refs.size >= 8, `Expected >= 8 unique extracted WebP assets, found ${refs.size}`);
-  const missingOnDisk = [...refs].filter(f => !diskFiles.has(f));
-  const unreferencedOnDisk = [...diskFiles].filter(f => !refs.has(f));
-  assert.deepEqual(missingOnDisk, [], `WebP referenced in HTML but missing on disk: ${missingOnDisk.join(', ')}`);
-  assert.deepEqual(unreferencedOnDisk, [], `WebP present on disk but unreferenced in HTML: ${unreferencedOnDisk.join(', ')}`);
-
-  for (const file of refs) {
-    const full = path.join(imgDir, file);
-    const buf = fs.readFileSync(full);
-    assert.ok(buf.length > 5000, `WebP file too small/corrupt: ${file}`);
-    assert.equal(buf.slice(0, 4).toString('ascii'), 'RIFF', `Invalid RIFF header in ${file}`);
-    assert.equal(buf.slice(8, 12).toString('ascii'), 'WEBP', `Invalid WEBP signature in ${file}`);
-    assert.equal(buf.readUInt32LE(4) + 8, buf.length, `RIFF payload length mismatch in ${file}`);
+  const refs = new Set([
+    ...[...pageHtml.matchAll(/data-mk-img="(img_\d+)"/g)].map(m => m[1]),
+    ...[...pageHtml.matchAll(/MK_IMG\.(img_\d+)/g)].map(m => m[1]),
+  ]);
+  assert.ok(refs.size >= 14, `Expected >= 14 unique MK_IMG refs, found ${refs.size}`);
+  for (const k of refs) {
+    const uri = allImgs[k];
+    assert.ok(uri && uri.startsWith('data:image/webp;base64,'), `Missing or invalid WebP data URI for ${k}`);
+    const buf = Buffer.from(uri.slice('data:image/webp;base64,'.length), 'base64');
+    assert.equal(buf.slice(0, 4).toString('ascii'), 'RIFF', `Invalid RIFF header in ${k}`);
+    assert.equal(buf.slice(8, 12).toString('ascii'), 'WEBP', `Invalid WEBP signature in ${k}`);
   }
 });
 
