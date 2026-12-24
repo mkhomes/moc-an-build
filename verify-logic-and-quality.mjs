@@ -42,10 +42,10 @@ const dCtx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(PUB, 'mk-designs.js'), 'utf8'), dCtx);
 const DESIGNS = dCtx.window.MK_DESIGNS;
 
-test('38/38 designs in mk-designs.js have unique layouts, 4 deep articleSections (>=1200 chars), floorPlans & 4-6 interiors', () => {
-  assert.equal(DESIGNS.length, 38, `Expected 38 designs, got ${DESIGNS.length}`);
+test('40/40 designs in mk-designs.js have unique layouts, 4 deep articleSections (>=1200 chars), floorPlans & 4-6 interiors', () => {
+  assert.equal(DESIGNS.length, 40, `Expected 40 designs, got ${DESIGNS.length}`);
   const uniqueLayouts = new Set(DESIGNS.map((d) => JSON.stringify(d.layout)));
-  assert.equal(uniqueLayouts.size, 38, `Copy-pasted layouts detected: only ${uniqueLayouts.size}/38 unique`);
+  assert.equal(uniqueLayouts.size, 40, `Copy-pasted layouts detected: only ${uniqueLayouts.size}/40 unique`);
 
   const validLines = new Set(['nha-pho', 'cap4-vuon', 'biet-thu', 'mai-thai', 'mai-nhat', 'noi-that', 'thi-cong']);
   for (const d of DESIGNS) {
@@ -55,6 +55,8 @@ test('38/38 designs in mk-designs.js have unique layouts, 4 deep articleSections
     const totalChars = d.articleSections.reduce((a, s) => a + s.body.length, 0);
     assert.ok(totalChars >= 1200, `Article too thin on ${d.id}: ${totalChars} chars`);
     assert.ok(Array.isArray(d.floorPlans) && d.floorPlans.length >= 1, `Missing floorPlans on ${d.id}`);
+    assert.ok(Array.isArray(d.materialLock) && d.materialLock.length === 5, `Missing 5-row materialLock on ${d.id}`);
+    assert.ok(Array.isArray(d.gallery9) && d.gallery9.length === 9, `Missing 9-shot gallery9 on ${d.id}`);
     assert.ok(Array.isArray(d.interiors) && d.interiors.length >= 4 && d.interiors.length <= 6, `Invalid interiors count on ${d.id}`);
     assert.ok(!/\b2027\b/.test(d.title), `Year label "2027" should not be attached to title of ${d.id}: ${d.title}`);
   }
@@ -78,26 +80,26 @@ test('100% Single Source of Truth parity: index.html & thu-vien-cong-trinh.html 
 });
 
 // 4. Verify 6-Article Practical Construction Experience Hub (/kinh-nghiem-thi-cong)
-test('public/kinh-nghiem-thi-cong.html contains all 6 practical articles, 4-part structure, SVG diagrams & interactive checklists', () => {
+test('public/kinh-nghiem-thi-cong.html contains all 7 practical articles (incl. 80/20 material savings), 4-part structure, SVG diagrams & interactive checklists', () => {
   const html = fs.readFileSync(path.join(PUB, 'kinh-nghiem-thi-cong.html'), 'utf8');
-  for (let i = 1; i <= 6; i++) {
+  for (let i = 1; i <= 7; i++) {
     assert.ok(html.includes(`id="bai-${i}"`), `Missing article #bai-${i}`);
   }
   const requiredTopics = [
     '5 hàng', 'gạch đinh đặc', 'rạn nứt chân chim', 'lưới thép mắt cáo',
     'ngâm nước thử tải 24–48 giờ', 'bay răng cưa', 'ke cân bằng',
-    'Limewash', 'Stucco', 'Trần lam sóng', 'Trần nhôm'
+    'Limewash', 'Stucco', 'Trần lam sóng', 'Trần nhôm', '80/20', 'tiết kiệm 30–50%'
   ];
   for (const term of requiredTopics) {
     assert.ok(html.toLowerCase().includes(term.toLowerCase()), `Missing construction topic: ${term}`);
   }
   const chkCount = (html.match(/type="checkbox"/g) || []).length;
-  assert.ok(chkCount >= 24, `Expected >= 24 interactive checklist items across 6 articles, got ${chkCount}`);
+  assert.ok(chkCount >= 28, `Expected >= 28 interactive checklist items across 6 articles, got ${chkCount}`);
   assert.ok(html.includes('/mk-images-hero.js') && html.includes('/mk-images.js'), 'Missing flat image scripts');
 });
 
 // 5. Verify Flat Architecture (ZERO nested public/assets/ folders, 56/56 valid WebP images, all HTML inline JS valid)
-test('Flat GitHub-safe architecture: zero nested public/assets/, 56/56 WebP images valid, all HTML inline JS syntax-clean', () => {
+test('Flat GitHub-safe architecture: zero nested public/assets/, 64/64 WebP images valid, all HTML inline JS syntax-clean', () => {
   assert.ok(!fs.existsSync(path.join(PUB, 'assets')), 'Nested public/assets/ must NOT exist (causes GitHub Web Upload 404s)');
   const heroPath = path.join(PUB, 'mk-images-hero.js');
   const restPath = path.join(PUB, 'mk-images.js');

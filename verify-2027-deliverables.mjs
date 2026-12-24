@@ -102,7 +102,7 @@ test('100% Flat Retina WebP integrity: all xu-huong-thiet-ke-2027.html refs exis
   vm.runInNewContext(heroSrc, ctx);
   vm.runInNewContext(restSrc, ctx);
   const allImgs = ctx.window.MK_IMG || {};
-  assert.equal(Object.keys(allImgs).length, 56, `Expected 56 total images, found ${Object.keys(allImgs).length}`);
+  assert.equal(Object.keys(allImgs).length, 64, `Expected 64 total images, found ${Object.keys(allImgs).length}`);
 
   const refs = new Set([
     ...[...pageHtml.matchAll(/data-mk-img="(img_\d+)"/g)].map(m => m[1]),
