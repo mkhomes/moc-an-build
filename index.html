@@ -1906,9 +1906,9 @@
       $$("img[data-render]").forEach((im) => { im.src = RENDERS[im.dataset.render] || ""; });
       $$("#hero-slides .hero-ed__pill").forEach((b) => b.addEventListener("click", () => setHeroSlide(Number(b.dataset.hidx))));
       const CMP_CASES = [
-        { before: RENDERS.cmp3d_indo, after: RENDERS.indochine, loc: "Quận 12 · 6×16m · 3 Tầng", cost: "2,95 tỷ trọn gói", time: "5,5 tháng · Đúng tiến độ", acc: "98,5% · Không phát sinh", cap: "Biệt thự Phố Indochine — Cửa vòm & ban công sắt mỹ thuật khớp 100% bản vẽ 3D" },
-        { before: RENDERS.cmp3d_trop, after: RENDERS.tropical,  loc: "Hóc Môn · 5×18m · 3 Tầng", cost: "2,15 tỷ trọn gói", time: "4,5 tháng · Đúng tiến độ", acc: "98,2% · Không phát sinh", cap: "Nhà Phố Nhiệt Đới — Sàn vươn bê tông trần, lam gỗ chống nắng hướng Tây chuẩn thiết kế" },
-        { before: RENDERS.cmp3d,      after: RENDERS.breeze,    loc: "Gò Vấp · 5×15m · 3 Tầng",  cost: "1,75 tỷ trọn gói", time: "4,0 tháng · Đúng tiến độ", acc: "98,8% · Không phát sinh", cap: "Nhà Phố Hiện Đại — Mảng gạch bông gió thông tầng và ban công cây xanh bàn giao đúng phối cảnh" }
+        { before: RENDERS.cmp3d_indo, after: RENDERS.indochine, loc: "Quận 12 · 6×18m · 4 Tầng", cost: "4,15 tỷ trọn gói", time: "6,0 tháng · Đúng tiến độ", acc: "98,5% · Không phát sinh", cap: "Biệt thự Phố Indochine — Cửa vòm & ban công sắt mỹ thuật khớp 100% bản vẽ 3D" },
+        { before: RENDERS.cmp3d_trop, after: RENDERS.tropical,  loc: "Hóc Môn · 8×18m · 3 Tầng", cost: "4,12 tỷ trọn gói", time: "5,5 tháng · Đúng tiến độ", acc: "98,2% · Không phát sinh", cap: "Nhà Phố Nhiệt Đới — Sàn vươn bê tông trần, lam gỗ chống nắng hướng Tây chuẩn thiết kế" },
+        { before: RENDERS.cmp3d,      after: RENDERS.breeze,    loc: "Gò Vấp · 7×18m · 3 Tầng",  cost: "3,48 tỷ trọn gói", time: "5,0 tháng · Đúng tiến độ", acc: "98,8% · Không phát sinh", cap: "Nhà Phố Hiện Đại — Mảng gạch bông gió thông tầng và ban công cây xanh bàn giao đúng phối cảnh" }
       ];
       $("#cmp-before").src = CMP_CASES[0].before || "";
       $("#cmp-after").src = CMP_CASES[0].after || "";
