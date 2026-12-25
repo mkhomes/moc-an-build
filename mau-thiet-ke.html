@@ -547,15 +547,16 @@
         $("#zoom-idx").textContent = `${lbIdx + 1} / ${lbSlides.length}`;
         zModal.classList.add("is-open");
       }
-      $("#hero-zoom-trigger").addEventListener("click", () => openLightbox(2));
-      $("#act-zoom").addEventListener("click", () => openLightbox(2));
+      const heroLbIdx = Math.max(0, gallery9.findIndex((g) => g.imgKey === design.imgKey));
+      $("#hero-zoom-trigger").addEventListener("click", () => openLightbox(heroLbIdx));
+      $("#act-zoom").addEventListener("click", () => openLightbox(heroLbIdx));
       $("#zoom-close").addEventListener("click", () => zModal.classList.remove("is-open"));
       $("#zoom-prev").addEventListener("click", () => openLightbox(lbIdx - 1));
       $("#zoom-next").addEventListener("click", () => openLightbox(lbIdx + 1));
       zModal.addEventListener("click", (e) => { if (e.target === zModal) zModal.classList.remove("is-open"); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") zModal.classList.remove("is-open"); });
 
-      // 1:1 Floor Plan Viewer (3D Cutaway + Crisp SVG Blueprint)
+      // 1:1 Floor Plan Viewer (Optional 3D Cutaway when exact ratio matches + Crisp SVG Blueprint)
       const fps = Array.isArray(design.floorPlans) ? design.floorPlans : [];
       if (fps.length) {
         const renderFp = (idx) => {
@@ -564,9 +565,15 @@
           $$("#fp-tabs .fp-tab").forEach((b) => b.addEventListener("click", () => renderFp(Number(b.dataset.fp))));
           const fp3d = $("#fp-3d-img");
           const fpKey = idx === 0 ? (design.floorPlanImgs && design.floorPlanImgs.tret) : (design.floorPlanImgs && design.floorPlanImgs.lau);
-          fp3d.src = imgs[fpKey] || imgs.img_57 || "";
-          fp3d.alt = `${fp.floor} (3D tách lớp) — ${design.title}`;
-          fp3d.onclick = () => openLightbox(idx === 0 ? 0 : 1);
+          if (fpKey && imgs[fpKey]) {
+            fp3d.style.display = "block";
+            fp3d.src = imgs[fpKey];
+            fp3d.alt = `${fp.floor} (3D tách lớp) — ${design.title}`;
+            fp3d.onclick = () => openLightbox(idx === 0 ? 0 : 1);
+          } else {
+            fp3d.style.display = "none";
+            fp3d.removeAttribute("src");
+          }
           const rects = (fp.rooms || []).map((r) => `
             <g>
               <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="6" fill="${r.tone || '#F4F7F2'}" stroke="#19593B" stroke-width="1.6"/>
