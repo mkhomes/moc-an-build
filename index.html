@@ -1855,7 +1855,7 @@
   </div>
 
   <script>
-    const RENDERS = {"hero": window.MK_IMG.img_01, "indochine": window.MK_IMG.img_02, "tropical": window.MK_IMG.img_03, "breeze": window.MK_IMG.img_04, "dusk": window.MK_IMG.img_05, "living": window.MK_IMG.img_06, "kitchen": window.MK_IMG.img_07, "bedroom": window.MK_IMG.img_08, "rooftop": window.MK_IMG.img_09, "bath": window.MK_IMG.img_10, "site": window.MK_IMG.img_11, "studio": window.MK_IMG.img_12, "cmp3d": window.MK_IMG.img_13, "cmp3d_indo": window.MK_IMG.img_14, "cmp3d_trop": window.MK_IMG.img_15, "acrylic_kitchen": window.MK_IMG.img_16, "tiling": window.MK_IMG.img_17, "pool": window.MK_IMG.img_18, "paint": window.MK_IMG.img_19, "waterproof": window.MK_IMG.img_20, "mep": window.MK_IMG.img_21, "stair": window.MK_IMG.img_22, "wardrobe": window.MK_IMG.img_23, "np_neo": window.MK_IMG.img_24, "np_shop": window.MK_IMG.img_25, "np_4m": window.MK_IMG.img_26, "np_curve": window.MK_IMG.img_27, "cap4_thai": window.MK_IMG.img_28, "vuon_nhat": window.MK_IMG.img_29, "bt_nhat_2t": window.MK_IMG.img_30, "np_thai_3t": window.MK_IMG.img_31, "vn_chdv": window.MK_IMG.img_32, "vn_mong": window.MK_IMG.img_33, "vn_betong": window.MK_IMG.img_34, "vn_xay": window.MK_IMG.img_35, "vn_nang": window.MK_IMG.img_36, "vn_kysu": window.MK_IMG.img_37, "vn_tho": window.MK_IMG.img_38, "vn_cong": window.MK_IMG.img_39, "vn_wc": window.MK_IMG.img_40, "bep_inox_kinh": window.MK_IMG.img_54, "tu_ao_slim": window.MK_IMG.img_55, "op_than_tre": window.MK_IMG.img_56, "cap4_gac_lung": window.MK_IMG.img_63, "bungalow_farmhouse": window.MK_IMG.img_64, "np45_2t_lamgo": window.MK_IMG.img_80, "np45_3t_gara": window.MK_IMG.img_81, "np45_3t_bogo": window.MK_IMG.img_82, "np45_3t_soft_cnc": window.MK_IMG.img_83, "np45_3t_vomcong": window.MK_IMG.img_84, "np45_3t_dasang": window.MK_IMG.img_85, "np45_2t_maingoi": window.MK_IMG.img_86, "np45_3t_wabisabi": window.MK_IMG.img_87, "np45_4t_tancodien": window.MK_IMG.img_88, "np45_3t_otron": window.MK_IMG.img_89};
+    const RENDERS = {"hero": window.MK_IMG.img_01, "indochine": window.MK_IMG.img_02, "tropical": window.MK_IMG.img_03, "breeze": window.MK_IMG.img_04, "dusk": window.MK_IMG.img_05, "living": window.MK_IMG.img_06, "kitchen": window.MK_IMG.img_07, "bedroom": window.MK_IMG.img_08, "rooftop": window.MK_IMG.img_09, "bath": window.MK_IMG.img_10, "site": window.MK_IMG.img_11, "studio": window.MK_IMG.img_12, "cmp3d": window.MK_IMG.img_13, "cmp3d_indo": window.MK_IMG.img_14, "cmp3d_trop": window.MK_IMG.img_15, "acrylic_kitchen": window.MK_IMG.img_16, "tiling": window.MK_IMG.img_17, "pool": window.MK_IMG.img_18, "paint": window.MK_IMG.img_19, "waterproof": window.MK_IMG.img_20, "mep": window.MK_IMG.img_21, "stair": window.MK_IMG.img_22, "wardrobe": window.MK_IMG.img_23, "np_neo": window.MK_IMG.img_24, "np_shop": window.MK_IMG.img_25, "np_4m": window.MK_IMG.img_26, "np_curve": window.MK_IMG.img_27, "cap4_thai": window.MK_IMG.img_28, "vuon_nhat": window.MK_IMG.img_29, "bt_nhat_2t": window.MK_IMG.img_30, "np_thai_3t": window.MK_IMG.img_31, "vn_chdv": window.MK_IMG.img_32, "vn_mong": window.MK_IMG.img_33, "vn_betong": window.MK_IMG.img_34, "vn_xay": window.MK_IMG.img_59, "vn_nang": window.MK_IMG.img_36, "vn_kysu": window.MK_IMG.img_37, "vn_tho": window.MK_IMG.img_38, "vn_cong": window.MK_IMG.img_39, "vn_wc": window.MK_IMG.img_40, "bep_inox_kinh": window.MK_IMG.img_54, "tu_ao_slim": window.MK_IMG.img_55, "op_than_tre": window.MK_IMG.img_56, "cap4_gac_lung": window.MK_IMG.img_63, "bungalow_farmhouse": window.MK_IMG.img_64, "np45_2t_lamgo": window.MK_IMG.img_80, "np45_3t_gara": window.MK_IMG.img_81, "np45_3t_bogo": window.MK_IMG.img_82, "np45_3t_soft_cnc": window.MK_IMG.img_83, "np45_3t_vomcong": window.MK_IMG.img_84, "np45_3t_dasang": window.MK_IMG.img_85, "np45_2t_maingoi": window.MK_IMG.img_86, "np45_3t_wabisabi": window.MK_IMG.img_87, "np45_4t_tancodien": window.MK_IMG.img_88, "np45_3t_otron": window.MK_IMG.img_89};
     (() => {
       const _memStore = {};
       const safeStore = {
@@ -1908,9 +1908,9 @@
       $$("img[data-render]").forEach((im) => { im.src = RENDERS[im.dataset.render] || ""; });
       $$("#hero-slides .hero-ed__pill").forEach((b) => b.addEventListener("click", () => setHeroSlide(Number(b.dataset.hidx))));
       const CMP_CASES = [
-        { before: RENDERS.cmp3d_indo, after: RENDERS.indochine, loc: "Quận 12 · 6×18m · 4 Tầng", cost: "4,15 tỷ trọn gói", time: "6,0 tháng · Đúng tiến độ", acc: "98,5% · Không phát sinh", cap: "Biệt thự Phố Indochine — Cửa vòm & ban công sắt mỹ thuật khớp 100% bản vẽ 3D" },
-        { before: RENDERS.cmp3d_trop, after: RENDERS.tropical,  loc: "Hóc Môn · 8×18m · 3 Tầng", cost: "4,12 tỷ trọn gói", time: "5,5 tháng · Đúng tiến độ", acc: "98,2% · Không phát sinh", cap: "Nhà Phố Nhiệt Đới — Sàn vươn bê tông trần, lam gỗ chống nắng hướng Tây chuẩn thiết kế" },
-        { before: RENDERS.cmp3d,      after: RENDERS.breeze,    loc: "Gò Vấp · 7×18m · 3 Tầng",  cost: "3,48 tỷ trọn gói", time: "5,0 tháng · Đúng tiến độ", acc: "98,8% · Không phát sinh", cap: "Nhà Phố Hiện Đại — Mảng gạch bông gió thông tầng và ban công cây xanh bàn giao đúng phối cảnh" }
+        { before: RENDERS.cmp3d_indo, after: RENDERS.indochine, loc: "Quận 12 · 6×18m · 3 Tầng + Áp mái", cost: "3,09 tỷ trọn gói", time: "5,5 tháng · Đúng tiến độ", acc: "98,5% · Không phát sinh", cap: "Biệt thự Phố Indochine — Cửa vòm & ban công sắt mỹ thuật khớp 100% phối cảnh 3D" },
+        { before: RENDERS.cmp3d_trop, after: RENDERS.tropical,  loc: "Hóc Môn · 8×18m · 3 Tầng", cost: "3,28 tỷ trọn gói", time: "5,0 tháng · Đúng tiến độ", acc: "98,2% · Không phát sinh", cap: "Nhà Phố Nhiệt Đới — Sàn vươn bê tông trần, lam gỗ chống nắng hướng Tây chuẩn thiết kế" },
+        { before: RENDERS.cmp3d,      after: RENDERS.breeze,    loc: "Gò Vấp · 7×18m · 3 Tầng",  cost: "2,88 tỷ trọn gói", time: "4,5 tháng · Đúng tiến độ", acc: "98,8% · Không phát sinh", cap: "Nhà Phố Hiện Đại — Mảng gạch bông gió thông tầng và ban công cây xanh chuẩn phối cảnh" }
       ];
       $("#cmp-before").src = CMP_CASES[0].before || "";
       $("#cmp-after").src = CMP_CASES[0].after || "";
@@ -2458,6 +2458,246 @@
       /* ---------- 4-Filter Gallery + Pagination (+6) + Lightbox ---------- */
       const PROJECTS = [
   {
+    "id": "np45_2t_lamgo",
+    "type": "nha-pho",
+    "line": "nha-pho",
+    "lineLabel": "Nhà phố hiện đại",
+    "styleTag": "Tối giản Lam gỗ",
+    "badge": "Nhà phố 4m–5m",
+    "frontageGroup": "4m-5m",
+    "area": "s",
+    "floor": "2",
+    "bud": "low",
+    "price": "1,24 tỷ",
+    "title": "Nhà phố 2 tầng Lam gỗ WPC Tối giản 5×15m",
+    "meta": "Hóc Môn · 5×15m · 2 tầng",
+    "specs": [
+      "5×15m",
+      "3 PN · 2 tầng",
+      "Lam gỗ WPC · Tối ưu chi phí"
+    ]
+  },
+  {
+    "id": "np45_3t_gara",
+    "type": "nha-pho",
+    "line": "nha-pho",
+    "lineLabel": "Nhà phố hiện đại",
+    "styleTag": "Bo cong · Gara Ô tô",
+    "badge": "Nhà phố 4m–5m",
+    "frontageGroup": "4m-5m",
+    "area": "s",
+    "floor": "3",
+    "bud": "low",
+    "price": "1,72 tỷ",
+    "title": "Nhà phố 3 tầng Bo cong có Gara Ô tô 4,5×16m",
+    "meta": "Gò Vấp · 4,5×16m · 3 tầng + Sân thượng",
+    "specs": [
+      "4,5×16m",
+      "3 PN · Gara 7 chỗ",
+      "Cửa cuốn khe thoáng"
+    ]
+  },
+  {
+    "id": "np45_3t_bogo",
+    "type": "nha-pho",
+    "line": "nha-pho",
+    "lineLabel": "Nhà phố hiện đại",
+    "styleTag": "Bo góc Chữ L",
+    "badge": "Nhà phố 4m–5m",
+    "frontageGroup": "4m-5m",
+    "area": "s",
+    "floor": "3",
+    "bud": "low",
+    "price": "1,87 tỷ",
+    "title": "Nhà phố 3 tầng Bo góc Chữ L & Cổng Gỗ CNC 5×16m",
+    "meta": "Quận 12 · 5×16m · 3 tầng + Sân thượng",
+    "specs": [
+      "5×16m",
+      "4 PN · Sân thượng",
+      "Trần lam gỗ · Cổng 4+1 cánh"
+    ]
+  },
+  {
+    "id": "np45_3t_soft_cnc",
+    "type": "nha-pho",
+    "line": "nha-pho",
+    "lineLabel": "Nhà phố hiện đại",
+    "styleTag": "Soft Minimalism",
+    "badge": "Nhà phố 4m–5m",
+    "frontageGroup": "4m-5m",
+    "area": "s",
+    "floor": "3",
+    "bud": "low",
+    "price": "1,87 tỷ",
+    "title": "Nhà phố 3 tầng Soft Minimalism & Cổng Vòm CNC 5×16m",
+    "meta": "Bình Tân · 5×16m · 3 tầng + Sân thượng",
+    "specs": [
+      "5×16m",
+      "3 PN · Sân thượng",
+      "Vách đá chẻ · Hoa giấy rủ"
+    ]
+  },
+  {
+    "id": "np45_3t_otron",
+    "type": "nha-pho",
+    "line": "nha-pho",
+    "lineLabel": "Nhà phố hiện đại",
+    "styleTag": "Hiện đại Ô tròn",
+    "badge": "Nhà phố 4m–5m",
+    "frontageGroup": "4m-5m",
+    "area": "s",
+    "floor": "3",
+    "bud": "low",
+    "price": "1,87 tỷ",
+    "title": "Nhà phố 3 tầng Lam Gỗ Nhấn Ô Tròn 5×16m",
+    "meta": "Bình Tân · 5×16m · 3 tầng + Sân thượng",
+    "specs": [
+      "5×16m",
+      "3 PN · Sân thượng",
+      "Lam gỗ khoét ô tròn · Đá Travertine"
+    ]
+  },
+  {
+    "id": "np45_3t_wabisabi",
+    "type": "nha-pho",
+    "line": "nha-pho",
+    "lineLabel": "Nhà phố hiện đại",
+    "styleTag": "Wabi-Sabi · 4m hẹp",
+    "badge": "Nhà phố 4m–5m",
+    "frontageGroup": "4m-5m",
+    "area": "s",
+    "floor": "3",
+    "bud": "low",
+    "price": "1,43 tỷ",
+    "title": "Nhà phố 3 tầng Wabi-Sabi Sơn Hiệu Ứng 4×15m",
+    "meta": "Gò Vấp · 4×15m · 3 tầng + Sân thượng",
+    "specs": [
+      "4×15m",
+      "3 PN · Mặt tiền 4m",
+      "Sơn hiệu ứng · Mái quạt CNC"
+    ]
+  },
+  {
+    "id": "np45_2t_maingoi",
+    "type": "nha-pho",
+    "line": "nha-pho",
+    "lineLabel": "Nhà phố hiện đại",
+    "styleTag": "Mái ngói Bản địa",
+    "badge": "Nhà phố 4m–5m",
+    "frontageGroup": "4m-5m",
+    "area": "s",
+    "floor": "2",
+    "bud": "low",
+    "price": "1,34 tỷ",
+    "title": "Nhà phố 2 tầng Mái Ngói Đỏ Bản địa Cách tân 5×16m",
+    "meta": "Hóc Môn · 5×16m · 2 tầng",
+    "specs": [
+      "5×16m",
+      "3 PN · 2 tầng",
+      "Ngói đất nung · Gạch bông gió"
+    ]
+  },
+  {
+    "id": "np45_3t_vomcong",
+    "type": "nha-pho",
+    "line": "nha-pho",
+    "lineLabel": "Nhà phố hiện đại",
+    "styleTag": "Địa Trung Hải",
+    "badge": "Nhà phố 4m–5m",
+    "frontageGroup": "4m-5m",
+    "area": "s",
+    "floor": "3",
+    "bud": "low",
+    "price": "1,61 tỷ",
+    "title": "Nhà phố hẻm 3 tầng Địa Trung Hải Vòm cong 4,5×15m",
+    "meta": "Phú Nhuận · 4,5×15m · 3 tầng + Sân thượng",
+    "specs": [
+      "4,5×15m",
+      "3 PN · Sân thượng",
+      "Cửa vòm · Hoa giấy hồng"
+    ]
+  },
+  {
+    "id": "np45_3t_dasang",
+    "type": "nha-pho",
+    "line": "nha-pho",
+    "lineLabel": "Nhà phố hiện đại",
+    "styleTag": "Hiện đại Sang trọng",
+    "badge": "Nhà phố 4m–5m",
+    "frontageGroup": "4m-5m",
+    "area": "s",
+    "floor": "3",
+    "bud": "low",
+    "price": "2,16 tỷ",
+    "title": "Nhà phố 3 tầng Đá sáng & Tiểu cảnh Đêm 5×18m",
+    "meta": "Quận 7 · 5×18m · 3 tầng + Sân thượng",
+    "specs": [
+      "5×18m",
+      "4 PN · Tiểu cảnh nước",
+      "Đá tự nhiên · Đèn 3000K"
+    ]
+  },
+  {
+    "id": "np45_4t_tancodien",
+    "type": "nha-pho",
+    "line": "nha-pho",
+    "lineLabel": "Nhà phố hiện đại",
+    "styleTag": "Tân Cổ Điển 4,5m",
+    "badge": "Nhà phố 4m–5m",
+    "frontageGroup": "4m-5m",
+    "area": "s",
+    "floor": "3",
+    "bud": "low",
+    "price": "1,79 tỷ",
+    "title": "Nhà phố 3 tầng Tân Cổ Điển Tinh Giản 4,5×16m",
+    "meta": "Quận 12 · 4,5×16m · 3 tầng + Sân thượng",
+    "specs": [
+      "4,5×16m",
+      "3 PN · Sân thượng",
+      "Phào chỉ thanh lịch · Cửa cuốn"
+    ]
+  },
+  {
+    "id": "cap4_gac_lung",
+    "type": "nha-vuon",
+    "line": "cap4-vuon",
+    "lineLabel": "Nhà cấp 4 & Nhà vườn",
+    "styleTag": "Cấp 4 gác lửng",
+    "badge": "Nhà cấp 4 & Nhà vườn",
+    "frontageGroup": "4m-5m",
+    "area": "m",
+    "floor": "2",
+    "bud": "low",
+    "price": "1,17 tỷ",
+    "title": "Nhà Cấp 4 Gác Lửng 5×18m Hiện Đại Có Sân Xe",
+    "meta": "Hóc Môn · 5×18m · 1 Trệt + 1 Lửng · 3 PN",
+    "specs": [
+      "5×18m · Gác lửng",
+      "3 PN · 2 WC",
+      "Trần thông tầng 5,4m"
+    ]
+  },
+  {
+    "id": "bungalow_farmhouse",
+    "type": "nha-vuon",
+    "line": "cap4-vuon",
+    "lineLabel": "Nhà cấp 4 & Nhà vườn",
+    "styleTag": "Modern Farmhouse / Bungalow",
+    "badge": "Nhà cấp 4 & Nhà vườn",
+    "frontageGroup": "",
+    "area": "l",
+    "floor": "1",
+    "bud": "low",
+    "price": "1,38 tỷ",
+    "title": "Nhà Vườn Modern Farmhouse & Bungalow 1 Tầng Sân Rộng",
+    "meta": "Củ Chi · 10×16m · 1 tầng · 3 PN · Vườn cây",
+    "specs": [
+      "10×16m · 1 tầng",
+      "Hiên gỗ sâu 2m",
+      "Sân vườn 4 mặt"
+    ]
+  },
+  {
     "id": "hero",
     "type": "nha-pho",
     "line": "nha-pho",
@@ -2466,15 +2706,15 @@
     "badge": "Nhà phố hiện đại",
     "frontageGroup": "",
     "area": "m",
-    "floor": "4",
-    "bud": "high",
-    "price": "5,47 tỷ",
-    "title": "Nhà phố 4 tầng Lam gỗ Nhiệt đới & Vườn treo",
-    "meta": "Quận 7 · 8×20m · 4 tầng + Sân thượng",
+    "floor": "3",
+    "bud": "mid",
+    "price": "3,69 tỷ",
+    "title": "Nhà phố 3 tầng Lam gỗ Nhiệt đới & Sân thượng",
+    "meta": "Quận 7 · 8×20m · 3 tầng + Sân thượng",
     "specs": [
       "8×20m",
-      "4 PN · 5 WC",
-      "Lam gỗ chống nắng"
+      "4 PN · Sân thượng",
+      "Lam gỗ WPC · Chống nóng"
     ]
   },
   {
@@ -2488,7 +2728,7 @@
     "area": "m",
     "floor": "3",
     "bud": "mid",
-    "price": "3,75 tỷ",
+    "price": "2,88 tỷ",
     "title": "Nhà phố 3 tầng Gạch bông gió Trắng & Cửa vòm",
     "meta": "Gò Vấp · 7×18m · 3 tầng",
     "specs": [
@@ -2508,7 +2748,7 @@
     "area": "m",
     "floor": "4",
     "bud": "mid",
-    "price": "3,29 tỷ",
+    "price": "2,63 tỷ",
     "title": "Nhà phố Tân Cổ Điển Tinh Giản 4 tầng",
     "meta": "Quận 12 · 5×18m · 4 tầng",
     "specs": [
@@ -2528,12 +2768,12 @@
     "area": "l",
     "floor": "4",
     "bud": "high",
-    "price": "7,03 tỷ",
-    "title": "Nhà phố Shophouse 5 tầng Kinh doanh Đá Travertine",
-    "meta": "Bình Tân · 8×20m · 5 tầng",
+    "price": "4,46 tỷ",
+    "title": "Nhà phố Shophouse 4 tầng Kinh doanh Đá Travertine",
+    "meta": "Bình Tân · 8×20m · 4 tầng (Trệt + Lửng + 2 Lầu)",
     "specs": [
-      "8×20m · 2 nhịp kính",
-      "Trệt + Lửng showroom",
+      "8×20m",
+      "Trệt Showroom + Lửng",
       "Đá Travertine sáng"
     ]
   },
@@ -2546,15 +2786,15 @@
     "badge": "Nhà phố hiện đại",
     "frontageGroup": "4m-5m",
     "area": "s",
-    "floor": "4",
-    "bud": "mid",
-    "price": "2,74 tỷ",
-    "title": "Nhà phố Mặt tiền 5m Ban công Lệch tầng",
-    "meta": "Gò Vấp · 5×15m · 4 tầng",
+    "floor": "3",
+    "bud": "low",
+    "price": "1,80 tỷ",
+    "title": "Nhà phố Mặt tiền 5m Ban công Lệch tầng 3 tầng",
+    "meta": "Gò Vấp · 5×15m · 3 tầng + Sân thượng",
     "specs": [
       "5×15m",
-      "4 PN · Giếng trời",
-      "Ban công lệch khối"
+      "3 PN · Sân thượng",
+      "Ban công sole thoáng gió"
     ]
   },
   {
@@ -2567,8 +2807,8 @@
     "frontageGroup": "",
     "area": "s",
     "floor": "3",
-    "bud": "high",
-    "price": "4,99 tỷ",
+    "bud": "mid",
+    "price": "3,32 tỷ",
     "title": "Nhà phố 3 tầng Đường cong Bo tròn & Pergola Gỗ",
     "meta": "Hóc Môn · 8×18m · 3 tầng + Sân thượng",
     "specs": [
@@ -2586,15 +2826,15 @@
     "badge": "Nhà phố hiện đại",
     "frontageGroup": "",
     "area": "s",
-    "floor": "4",
-    "bud": "high",
-    "price": "4,09 tỷ",
-    "title": "Nhà phố 4 tầng Kết hợp Văn phòng & Ở",
-    "meta": "Quận 3 · 7×16m · 4 tầng",
+    "floor": "3",
+    "bud": "mid",
+    "price": "2,72 tỷ",
+    "title": "Nhà phố 3 tầng Kết hợp Văn phòng & Ở 7×16m",
+    "meta": "Quận 3 · 7×16m · 3 tầng + Sân thượng",
     "specs": [
       "7×16m",
-      "Kính Low-E cách âm",
-      "Đèn hắt kiến trúc"
+      "Văn phòng + 3 PN",
+      "Ánh sáng 3000K"
     ]
   },
   {
@@ -2606,15 +2846,15 @@
     "badge": "Biệt thự",
     "frontageGroup": "",
     "area": "l",
-    "floor": "4",
-    "bud": "high",
-    "price": "4,23 tỷ",
+    "floor": "3",
+    "bud": "mid",
+    "price": "3,09 tỷ",
     "title": "Biệt thự phố Indochine Lô góc 2 Mặt tiền",
-    "meta": "Quận 12 · 6×18m · 4 tầng",
+    "meta": "Quận 12 · 6×18m · 3 tầng + Tầng áp mái",
     "specs": [
-      "Lô góc 2 MT",
-      "4 PN · Vòm cong",
-      "Phong cách Đông Dương"
+      "6×18m · Lô góc",
+      "4 PN · Cửa vòm",
+      "Ban công sắt mỹ thuật"
     ]
   },
   {
@@ -2628,7 +2868,7 @@
     "area": "l",
     "floor": "3",
     "bud": "high",
-    "price": "6,40 tỷ",
+    "price": "4,08 tỷ",
     "title": "Biệt thự Sân vườn & Hồ bơi Đá Sọc Dưa",
     "meta": "Hóc Môn · 10×20m · 3 tầng",
     "specs": [
@@ -2639,22 +2879,22 @@
   },
   {
     "id": "bath",
-    "type": "biet-thu",
-    "line": "biet-thu",
-    "lineLabel": "Biệt thự",
-    "styleTag": "Modern Villa",
-    "badge": "Biệt thự",
+    "type": "noi-that",
+    "line": "noi-that",
+    "lineLabel": "Nội thất",
+    "styleTag": "Phòng tắm Spa",
+    "badge": "Nội thất",
     "frontageGroup": "",
-    "area": "l",
-    "floor": "3",
-    "bud": "high",
-    "price": "4,61 tỷ",
-    "title": "Biệt thự Phòng tắm Spa & Giếng trời Đá Tự Nhiên",
-    "meta": "Quận 2 · 8×18m · 3 tầng",
+    "area": "s",
+    "floor": "2",
+    "bud": "low",
+    "price": "95 tr",
+    "title": "Nội Thất Phòng Tắm Master & Bồn Tắm Đứng",
+    "meta": "Quận 2 · Bồn tắm đứng · Gương LED cảm ứng",
     "specs": [
-      "Đá Travertine tự nhiên",
-      "Bồn tắm ngập sáng",
-      "TBVS Toto / Inax"
+      "Bồn tắm đứng nguyên khối",
+      "Gạch khổ lớn chống trơn",
+      "Chống thấm Sika 3 lớp"
     ]
   },
   {
@@ -2667,8 +2907,8 @@
     "frontageGroup": "",
     "area": "l",
     "floor": "3",
-    "bud": "high",
-    "price": "4,29 tỷ",
+    "bud": "mid",
+    "price": "3,28 tỷ",
     "title": "Nhà phố Nhiệt đới Bê tông Mịn & Mái hiên Lam gỗ",
     "meta": "Hóc Môn · 8×18m · 3 tầng",
     "specs": [
@@ -2709,8 +2949,8 @@
     "floor": "3",
     "bud": "mid",
     "price": "185 tr",
-    "title": "Tủ Bếp Acrylic Bóng Gương & Đảo Bếp Đá Nung Kết",
-    "meta": "An Cường lõi xanh · Phụ kiện Hafele",
+    "title": "Tủ Bếp Vân Gỗ Óc Chó & Đảo Bếp Đá Trắng",
+    "meta": "Gỗ An Cường lõi xanh · Đảo đá vân mây · Hafele",
     "specs": [
       "Acrylic An Cường",
       "Đá nung kết",
@@ -2749,8 +2989,8 @@
     "floor": "3",
     "bud": "mid",
     "price": "120 tr",
-    "title": "Cầu Thang Gỗ Sồi – Kính Cường Lực Giếng Trời",
-    "meta": "Ốp đá Travertine · Thông tầng lấy sáng",
+    "title": "Cầu Thang Gỗ Sồi Xương Cá & Giếng Trời Cây Xanh",
+    "meta": "Bậc gỗ sồi nguyên khối · Thông tầng lấy sáng",
     "specs": [
       "Gỗ sồi tự nhiên",
       "Kính 12mm",
@@ -2908,7 +3148,7 @@
     "area": "l",
     "floor": "2",
     "bud": "low",
-    "price": "1,56 tỷ",
+    "price": "1,38 tỷ",
     "title": "Nhà Cấp 4 Mái Thái Chữ L 3 Phòng Ngủ",
     "meta": "Củ Chi · 10×15m · 1 tầng sân vườn",
     "specs": [
@@ -2928,7 +3168,7 @@
     "area": "l",
     "floor": "2",
     "bud": "low",
-    "price": "1,79 tỷ",
+    "price": "1,55 tỷ",
     "title": "Nhà Vườn Mái Nhật 1 Tầng Xòe 4 Phía",
     "meta": "Hóc Môn · 12×14m · 1 tầng 4 mặt thoáng",
     "specs": [
@@ -2948,13 +3188,13 @@
     "area": "l",
     "floor": "2",
     "bud": "mid",
-    "price": "4,36 tỷ",
+    "price": "2,74 tỷ",
     "title": "Biệt Thự Vườn Mái Nhật 2 Tầng Hiện Đại",
-    "meta": "Bình Chánh · 10×18m · 2 tầng + Gara",
+    "meta": "Bình Chánh · 10×18m · 2 tầng + Sân đậu ô tô",
     "specs": [
-      "Mái Nhật 2 tầng",
-      "4 PN · Gara ô tô",
-      "Ốp đá chân cột"
+      "Mái Nhật dốc 24°",
+      "4 PN · Sân đậu ô tô",
+      "Ốp đá tự nhiên"
     ]
   },
   {
@@ -2968,7 +3208,7 @@
     "area": "m",
     "floor": "3",
     "bud": "mid",
-    "price": "3,42 tỷ",
+    "price": "2,54 tỷ",
     "title": "Nhà Phố Mái Thái 3 Tầng Mặt Tiền 6m",
     "meta": "Quận 12 · 6×18m · 3 tầng",
     "specs": [
@@ -2988,12 +3228,12 @@
     "area": "l",
     "floor": "4",
     "bud": "high",
-    "price": "7,03 tỷ",
-    "title": "Nhà Phố Căn Hộ Dịch Vụ 5 Tầng Ban công Bo cong",
-    "meta": "Bình Thạnh · 8×20m · 5 tầng · 24 phòng",
+    "price": "4,66 tỷ",
+    "title": "Nhà Phố Căn Hộ Dịch Vụ 4 Tầng Ban công Bo cong",
+    "meta": "Bình Thạnh · 8×20m · 4 tầng + Sân thượng · 16 phòng",
     "specs": [
-      "24 phòng khép kín",
-      "Trệt để xe 45 chiếc",
+      "16 phòng khép kín",
+      "Trệt bãi xe 35 chiếc",
       "Ban công bo cong"
     ]
   },
@@ -3169,8 +3409,8 @@
     "floor": "3",
     "bud": "mid",
     "price": "7,2 tr/md",
-    "title": "Tủ Bếp Inox 304 Cánh Kính & Đá Nung Kết",
-    "meta": "Chống nước 100% · Chống mối mọt · Hafele",
+    "title": "Tủ Bếp Hiện Đại Cánh Phẳng Chống Ẩm & Đảo Đá Nung Kết",
+    "meta": "Thùng chống ẩm chuẩn · Đá nung kết · Phụ kiện Hafele",
     "specs": [
       "Thùng Inox 304 CNC",
       "Cánh kính cường lực",
@@ -3215,246 +3455,6 @@
       "Tấm ốp sợi than tre",
       "Chống ẩm mốc 100%",
       "Đèn ray nam châm"
-    ]
-  },
-  {
-    "id": "cap4_gac_lung",
-    "type": "nha-vuon",
-    "line": "cap4-vuon",
-    "lineLabel": "Nhà cấp 4 & Nhà vườn",
-    "styleTag": "Cấp 4 gác lửng",
-    "badge": "Nhà cấp 4 & Nhà vườn",
-    "frontageGroup": "4m-5m",
-    "area": "m",
-    "floor": "2",
-    "bud": "low",
-    "price": "2,01 tỷ",
-    "title": "Nhà Cấp 4 Gác Lửng 5×18m Hiện Đại Có Sân Xe",
-    "meta": "Hóc Môn · 5×18m · 1 Trệt + 1 Lửng · 3 PN",
-    "specs": [
-      "5×18m · Gác lửng",
-      "3 PN · 2 WC",
-      "Trần thông tầng 5,4m"
-    ]
-  },
-  {
-    "id": "bungalow_farmhouse",
-    "type": "nha-vuon",
-    "line": "cap4-vuon",
-    "lineLabel": "Nhà cấp 4 & Nhà vườn",
-    "styleTag": "Modern Farmhouse / Bungalow",
-    "badge": "Nhà cấp 4 & Nhà vườn",
-    "frontageGroup": "",
-    "area": "l",
-    "floor": "1",
-    "bud": "low",
-    "price": "1,45 tỷ",
-    "title": "Nhà Vườn Modern Farmhouse & Bungalow 1 Tầng Sân Rộng",
-    "meta": "Củ Chi · 10×16m · 1 tầng · 3 PN · Vườn cây",
-    "specs": [
-      "10×16m · 1 tầng",
-      "Hiên gỗ sâu 2m",
-      "Sân vườn 4 mặt"
-    ]
-  },
-  {
-    "id": "np45_2t_lamgo",
-    "type": "nha-pho",
-    "line": "nha-pho",
-    "lineLabel": "Nhà phố hiện đại",
-    "styleTag": "Tối giản Lam gỗ",
-    "badge": "Nhà phố 4m–5m",
-    "frontageGroup": "4m-5m",
-    "area": "s",
-    "floor": "2",
-    "bud": "low",
-    "price": "1,51 tỷ",
-    "title": "Nhà phố 2 tầng Lam gỗ WPC Tối giản 5×15m",
-    "meta": "Hóc Môn · 5×15m · 2 tầng",
-    "specs": [
-      "5×15m",
-      "3 PN · 2 tầng",
-      "Lam gỗ WPC · Tối ưu chi phí"
-    ]
-  },
-  {
-    "id": "np45_3t_gara",
-    "type": "nha-pho",
-    "line": "nha-pho",
-    "lineLabel": "Nhà phố hiện đại",
-    "styleTag": "Bo cong · Gara Ô tô",
-    "badge": "Nhà phố 4m–5m",
-    "frontageGroup": "4m-5m",
-    "area": "s",
-    "floor": "3",
-    "bud": "mid",
-    "price": "2,09 tỷ",
-    "title": "Nhà phố 3 tầng Bo cong có Gara Ô tô 4,5×16m",
-    "meta": "Gò Vấp · 4,5×16m · 3 tầng + Sân thượng",
-    "specs": [
-      "4,5×16m",
-      "3 PN · Gara 7 chỗ",
-      "Cửa cuốn khe thoáng"
-    ]
-  },
-  {
-    "id": "np45_3t_bogo",
-    "type": "nha-pho",
-    "line": "nha-pho",
-    "lineLabel": "Nhà phố hiện đại",
-    "styleTag": "Bo góc Chữ L",
-    "badge": "Nhà phố 4m–5m",
-    "frontageGroup": "4m-5m",
-    "area": "s",
-    "floor": "3",
-    "bud": "mid",
-    "price": "2,32 tỷ",
-    "title": "Nhà phố 3 tầng Bo góc Chữ L & Cổng Gỗ CNC 5×16m",
-    "meta": "Quận 12 · 5×16m · 3 tầng + Sân thượng",
-    "specs": [
-      "5×16m",
-      "4 PN · Sân thượng",
-      "Trần lam gỗ · Cổng 4+1 cánh"
-    ]
-  },
-  {
-    "id": "np45_3t_soft_cnc",
-    "type": "nha-pho",
-    "line": "nha-pho",
-    "lineLabel": "Nhà phố hiện đại",
-    "styleTag": "Soft Minimalism",
-    "badge": "Nhà phố 4m–5m",
-    "frontageGroup": "4m-5m",
-    "area": "s",
-    "floor": "3",
-    "bud": "mid",
-    "price": "2,32 tỷ",
-    "title": "Nhà phố 3 tầng Soft Minimalism & Cổng Vòm CNC 5×16m",
-    "meta": "Bình Tân · 5×16m · 3 tầng + Sân thượng",
-    "specs": [
-      "5×16m",
-      "3 PN · Sân thượng",
-      "Vách đá chẻ · Hoa giấy rủ"
-    ]
-  },
-  {
-    "id": "np45_3t_vomcong",
-    "type": "nha-pho",
-    "line": "nha-pho",
-    "lineLabel": "Nhà phố hiện đại",
-    "styleTag": "Địa Trung Hải",
-    "badge": "Nhà phố 4m–5m",
-    "frontageGroup": "4m-5m",
-    "area": "s",
-    "floor": "3",
-    "bud": "mid",
-    "price": "1,97 tỷ",
-    "title": "Nhà phố hẻm 3 tầng Địa Trung Hải Vòm cong 4,5×15m",
-    "meta": "Phú Nhuận · 4,5×15m · 3 tầng + Sân thượng",
-    "specs": [
-      "4,5×15m",
-      "3 PN · Sân thượng",
-      "Cửa vòm · Hoa giấy hồng"
-    ]
-  },
-  {
-    "id": "np45_3t_dasang",
-    "type": "nha-pho",
-    "line": "nha-pho",
-    "lineLabel": "Nhà phố hiện đại",
-    "styleTag": "Hiện đại Sang trọng",
-    "badge": "Nhà phố 4m–5m",
-    "frontageGroup": "4m-5m",
-    "area": "s",
-    "floor": "3",
-    "bud": "high",
-    "price": "2,72 tỷ",
-    "title": "Nhà phố 3 tầng Đá sáng & Tiểu cảnh Đêm 5×18m",
-    "meta": "Quận 7 · 5×18m · 3 tầng + Sân thượng",
-    "specs": [
-      "5×18m",
-      "4 PN · Tiểu cảnh nước",
-      "Đá tự nhiên · Đèn 3000K"
-    ]
-  },
-  {
-    "id": "np45_2t_maingoi",
-    "type": "nha-pho",
-    "line": "nha-pho",
-    "lineLabel": "Nhà phố hiện đại",
-    "styleTag": "Mái ngói Bản địa",
-    "badge": "Nhà phố 4m–5m",
-    "frontageGroup": "4m-5m",
-    "area": "s",
-    "floor": "2",
-    "bud": "low",
-    "price": "1,61 tỷ",
-    "title": "Nhà phố 2 tầng Mái Ngói Đỏ Bản địa Cách tân 5×16m",
-    "meta": "Hóc Môn · 5×16m · 2 tầng",
-    "specs": [
-      "5×16m",
-      "3 PN · 2 tầng",
-      "Ngói đất nung · Gạch bông gió"
-    ]
-  },
-  {
-    "id": "np45_3t_wabisabi",
-    "type": "nha-pho",
-    "line": "nha-pho",
-    "lineLabel": "Nhà phố hiện đại",
-    "styleTag": "Wabi-Sabi · 4m hẹp",
-    "badge": "Nhà phố 4m–5m",
-    "frontageGroup": "4m-5m",
-    "area": "s",
-    "floor": "3",
-    "bud": "mid",
-    "price": "1,74 tỷ",
-    "title": "Nhà phố 3 tầng Wabi-Sabi Sơn Hiệu Ứng 4×15m",
-    "meta": "Gò Vấp · 4×15m · 3 tầng + Sân thượng",
-    "specs": [
-      "4×15m",
-      "3 PN · Mặt tiền 4m",
-      "Sơn hiệu ứng · Mái quạt CNC"
-    ]
-  },
-  {
-    "id": "np45_4t_tancodien",
-    "type": "nha-pho",
-    "line": "nha-pho",
-    "lineLabel": "Nhà phố hiện đại",
-    "styleTag": "Tân Cổ Điển 4,5m",
-    "badge": "Nhà phố 4m–5m",
-    "frontageGroup": "4m-5m",
-    "area": "s",
-    "floor": "4",
-    "bud": "high",
-    "price": "2,72 tỷ",
-    "title": "Nhà phố 4 tầng Tân Cổ Điển Tinh Giản 4,5×16m",
-    "meta": "Quận 12 · 4,5×16m · 4 tầng + Sân thượng",
-    "specs": [
-      "4,5×16m",
-      "4 PN · 4 tầng",
-      "Phào chỉ thanh lịch · Cửa cuốn"
-    ]
-  },
-  {
-    "id": "np45_3t_otron",
-    "type": "nha-pho",
-    "line": "nha-pho",
-    "lineLabel": "Nhà phố hiện đại",
-    "styleTag": "Hiện đại Ô tròn",
-    "badge": "Nhà phố 4m–5m",
-    "frontageGroup": "4m-5m",
-    "area": "s",
-    "floor": "3",
-    "bud": "mid",
-    "price": "2,32 tỷ",
-    "title": "Nhà phố 3 tầng Lam Gỗ Nhấn Ô Tròn 5×16m",
-    "meta": "Bình Tân · 5×16m · 3 tầng + Sân thượng",
-    "specs": [
-      "5×16m",
-      "3 PN · Sân thượng",
-      "Lam gỗ khoét ô tròn · Đá Travertine"
     ]
   }
 ];
@@ -4245,7 +4245,7 @@
       ];
       let GLOBAL_SEASON_CFG = {
         mode: "auto",
-        noel: { startMonth: 12, startDay: 10, endMonth: 12, endDay: 26 },
+        noel: { startMonth: 12, startDay: 10, endMonth: 12, endDay: 25 },
         tetWindows: TET_WINDOWS,
         promoPanel: { mode: "off", autoOpen: true, delayMs: 1500, repeatEverySec: 30, peekDurationSec: 8 }
       };
@@ -4256,7 +4256,7 @@
         const vnStr = new Date().toLocaleString("en-US", { timeZone: "Asia/Ho_Chi_Minh" });
         const now = new Date(vnStr);
         const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
-        const nr = GLOBAL_SEASON_CFG.noel || { startMonth: 12, startDay: 10, endMonth: 12, endDay: 26 };
+        const nr = GLOBAL_SEASON_CFG.noel || { startMonth: 12, startDay: 10, endMonth: 12, endDay: 25 };
         if (m === nr.startMonth && d >= nr.startDay && d <= nr.endDay) return "noel";
         const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
         const tw = Array.isArray(GLOBAL_SEASON_CFG.tetWindows) ? GLOBAL_SEASON_CFG.tetWindows : TET_WINDOWS;
