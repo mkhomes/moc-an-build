@@ -98,19 +98,20 @@
     }
     .stage img {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: 60% center;
+      object-fit: cover; object-position: center;
       pointer-events: none; transition: filter 0.45s ease, opacity 0.3s ease;
     }
-    .stage__after { clip-path: inset(0 0 0 54%); }
-    .stage.is-single .stage__after { clip-path: inset(0 0 0 0); }
+    .stage__base { z-index: 1; }
+    .stage__top { z-index: 2; clip-path: inset(0 calc(100% - var(--pos, 54%)) 0 0); }
+    .stage.is-single .stage__top { clip-path: inset(0 100% 0 0); }
     .stage.is-single .stage__line, .stage.is-single .stage__knob { opacity: 0; pointer-events: none; }
 
-    /* Architectural Lighting Grades on Real Photography */
-    .stage[data-light="day"] img { filter: brightness(1.02) contrast(1.03) saturate(1.04); }
-    .stage[data-light="sunset"] img { filter: brightness(0.92) contrast(1.08) sepia(0.24) saturate(1.22) hue-rotate(-8deg); }
+    /* Architectural Lighting Grades (skipped for sunset when genuine I2I sunset pair is loaded) */
+    .stage[data-light="day"] img { filter: none; }
+    .stage[data-light="sunset"]:not([data-real-sunset="1"]) img { filter: brightness(0.92) contrast(1.08) sepia(0.24) saturate(1.22) hue-rotate(-8deg); }
     .stage[data-light="night"] img { filter: brightness(0.56) contrast(1.2) saturate(0.92) hue-rotate(8deg); }
     .stage[data-light="night"]::before {
-      content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
       background: radial-gradient(circle at 60% 52%, rgba(255,186,105,0.22) 0%, rgba(10,25,32,0.36) 58%);
       mix-blend-mode: screen;
     }
@@ -287,7 +288,7 @@
       <div class="cam-bar" role="toolbar" aria-label="Chế độ xem và ánh sáng">
         <button type="button" class="pill-btn" data-split="94">100% 3D</button>
         <button type="button" class="pill-btn is-on" data-split="54">So sánh</button>
-        <button type="button" class="pill-btn" data-split="6">Thực tế</button>
+        <button type="button" class="pill-btn" data-split="6">Hoàn thiện</button>
         <span class="sep"></span>
         <button type="button" class="pill-btn is-on" data-light="day">☀ Ngày</button>
         <button type="button" class="pill-btn" data-light="sunset">🌇 Chiều</button>
@@ -299,9 +300,9 @@
 
   <!-- CLEAN ARCHITECTURAL STAGE (ZERO TEXT OVERLAYS ON PHOTO) -->
   <div class="stage-wrap">
-    <div class="stage" id="stage" data-light="day" aria-label="Không gian đối chiếu kiến trúc 3D và ảnh thực tế MK-XDNHA">
-      <img id="img-3d" src="" alt="Phối cảnh 3D thiết kế MK-XDNHA" />
-      <img id="img-real" class="stage__after" src="" alt="Ảnh thực tế công trình bàn giao MK-XDNHA" />
+    <div class="stage" id="stage" data-light="day" style="--pos:54%" aria-label="Không gian đối chiếu phối cảnh 3D và phối cảnh hoàn thiện MK-XDNHA">
+      <img id="img-real" class="stage__base" src="" alt="Phối cảnh hoàn thiện công trình MK-XDNHA" />
+      <img id="img-3d" class="stage__top" src="" alt="Phối cảnh 3D thiết kế MK-XDNHA" />
       <div class="stage__line" id="st-line"></div>
       <div class="stage__knob" id="st-knob">◄│►</div>
     </div>
@@ -311,12 +312,12 @@
   <div class="mobile-bar" id="mobile-bar">
     <div class="mobile-legend" id="mobile-legend">
       <span>◀ Trái: Phối cảnh 3D</span>
-      <span>Phải: Thực tế bàn giao ▶</span>
+      <span>Phải: Phối cảnh hoàn thiện ▶</span>
     </div>
     <div class="mobile-ctrls" role="toolbar" aria-label="Chế độ xem nhanh">
       <button type="button" class="pill-btn" data-split="94">3D</button>
       <button type="button" class="pill-btn is-on" data-split="54">So sánh</button>
-      <button type="button" class="pill-btn" data-split="6">Thực tế</button>
+      <button type="button" class="pill-btn" data-split="6">Hoàn thiện</button>
       <button type="button" class="pill-btn is-on" data-light="day">☀ Ngày</button>
       <button type="button" class="pill-btn" data-light="sunset">🌇 Chiều</button>
       <button type="button" class="pill-btn" data-light="night">🌙 Đêm</button>
@@ -325,9 +326,9 @@
 
   <!-- CAPTION CARD (BELOW CONTROLS ON MOBILE, BOTTOM-RIGHT ON DESKTOP) -->
   <div class="caption-pill" id="cap-box">
-    <div class="cap-legend" id="cap-legend">◀ Trái: Phối cảnh 3D &nbsp;·&nbsp; Phải: Thực tế bàn giao ▶</div>
+    <div class="cap-legend" id="cap-legend">◀ Trái: Phối cảnh 3D &nbsp;·&nbsp; Phải: Phối cảnh hoàn thiện ▶</div>
     <strong id="cap-title">Nhà Phố Nhiệt Đới · Bê Tông Trần &amp; Lam Gỗ</strong>
-    <span id="cap-sub">Kéo thanh trượt ◄│► trực tiếp trên ảnh để đối chiếu bản vẽ 3D &amp; thực tế bàn giao (8×18m · Hóc Môn)</span>
+    <span id="cap-sub">Kéo thanh trượt ◄│► trực tiếp trên ảnh để đối chiếu phối cảnh 3D &amp; phối cảnh hoàn thiện (8×18m · Hóc Môn)</span>
   </div>
 
   <!-- CONFIGURATOR PANEL -->
@@ -408,11 +409,17 @@
   <script>
     const PHOTOS = {
       "trop_real": window.MK_IMG.img_03, "trop_3d": window.MK_IMG.img_15,
+      "trop_real_chieu": window.MK_IMG.img_73, "trop_3d_chieu": window.MK_IMG.img_72,
       "indo_real": window.MK_IMG.img_02, "indo_3d": window.MK_IMG.img_14,
+      "indo_real_chieu": window.MK_IMG.img_71, "indo_3d_chieu": window.MK_IMG.img_70,
       "mod_real": window.MK_IMG.img_04, "mod_3d": window.MK_IMG.img_13,
+      "mod_real_chieu": window.MK_IMG.img_75, "mod_3d_chieu": window.MK_IMG.img_74,
       "curve_real": window.MK_IMG.img_27, "curve_3d": window.MK_IMG.img_65,
+      "curve_real_chieu": window.MK_IMG.img_77, "curve_3d_chieu": window.MK_IMG.img_76,
       "maithai_real": window.MK_IMG.img_31, "maithai_3d": window.MK_IMG.img_66,
+      "maithai_real_chieu": window.MK_IMG.img_79, "maithai_3d_chieu": window.MK_IMG.img_78,
       "mainhat_real": window.MK_IMG.img_30, "mainhat_3d": window.MK_IMG.img_67,
+      "mainhat_real_chieu": window.MK_IMG.img_69, "mainhat_3d_chieu": window.MK_IMG.img_68,
       "living": window.MK_IMG.img_06, "kitchen": window.MK_IMG.img_07,
       "bedroom": window.MK_IMG.img_08, "rooftop": window.MK_IMG.img_09,
       "acrylic_kitchen": window.MK_IMG.img_16, "tiling": window.MK_IMG.img_17,
@@ -425,33 +432,39 @@
     const STYLES = {
       tropical: {
         name: "Nhiệt Đới", add: 0.15, p3d: PHOTOS.trop_3d, preal: PHOTOS.trop_real,
+        p3dChieu: PHOTOS.trop_3d_chieu, prealChieu: PHOTOS.trop_real_chieu,
         title: "Nhà Phố Nhiệt Đới · Bê Tông Trần & Lam Gỗ",
-        sub: "Kéo thanh trượt ◄│► để đối chiếu bản vẽ 3D & ảnh thực tế (8×18m · Hóc Môn · Giảm 5°C nắng Tây)"
+        sub: "Kéo thanh trượt ◄│► để đối chiếu phối cảnh 3D & hoàn thiện Ngày/Chiều (8×18m · Hóc Môn)"
       },
       indochine: {
         name: "Indochine", add: 0.35, p3d: PHOTOS.indo_3d, preal: PHOTOS.indo_real,
+        p3dChieu: PHOTOS.indo_3d_chieu, prealChieu: PHOTOS.indo_real_chieu,
         title: "Biệt Thự Phố Indochine · Lô Góc 2 Mặt Tiền",
-        sub: "Kéo thanh trượt ◄│► để đối chiếu bản vẽ 3D & ảnh thực tế (6×18m · Quận 12 · Độ khớp 98,5%)"
+        sub: "Kéo thanh trượt ◄│► để đối chiếu phối cảnh 3D & hoàn thiện Ngày/Chiều (6×18m · Quận 12)"
       },
       modern: {
         name: "Hiện Đại", add: 0, p3d: PHOTOS.mod_3d, preal: PHOTOS.mod_real,
+        p3dChieu: PHOTOS.mod_3d_chieu, prealChieu: PHOTOS.mod_real_chieu,
         title: "Nhà Phố 3 Tầng · Gạch Bông Gió Trắng & Cửa Vòm",
-        sub: "Kéo thanh trượt ◄│► để đối chiếu bản vẽ 3D & ảnh thực tế (7×18m · Gò Vấp · Độ khớp 98,8%)"
+        sub: "Kéo thanh trượt ◄│► để đối chiếu phối cảnh 3D & hoàn thiện Ngày/Chiều (7×18m · Gò Vấp)"
       },
       curve: {
         name: "Đường Cong", add: 0.1, p3d: PHOTOS.curve_3d, preal: PHOTOS.curve_real,
+        p3dChieu: PHOTOS.curve_3d_chieu, prealChieu: PHOTOS.curve_real_chieu,
         title: "Nhà Phố 3 Tầng Đường Cong Bo Tròn & Pergola Gỗ",
-        sub: "Kéo thanh trượt ◄│► để đối chiếu bản vẽ 3D & ảnh thực tế (8×18m · Hóc Môn · Soft Minimalism)"
+        sub: "Kéo thanh trượt ◄│► để đối chiếu phối cảnh 3D & hoàn thiện Ngày/Chiều (8×18m · Hóc Môn)"
       },
       maithai: {
         name: "Mái Thái", add: 0.15, p3d: PHOTOS.maithai_3d, preal: PHOTOS.maithai_real,
+        p3dChieu: PHOTOS.maithai_3d_chieu, prealChieu: PHOTOS.maithai_real_chieu,
         title: "Nhà Phố Mái Thái 3 Tầng · Mặt Tiền 6m",
-        sub: "Kéo thanh trượt ◄│► để đối chiếu bản vẽ 3D & ảnh thực tế (6×18m · Quận 12 · Mái chữ A 38°)"
+        sub: "Kéo thanh trượt ◄│► để đối chiếu phối cảnh 3D & hoàn thiện Ngày/Chiều (6×18m · Quận 12)"
       },
       mainhat: {
         name: "Mái Nhật", add: 0.15, p3d: PHOTOS.mainhat_3d, preal: PHOTOS.mainhat_real,
+        p3dChieu: PHOTOS.mainhat_3d_chieu, prealChieu: PHOTOS.mainhat_real_chieu,
         title: "Biệt Thự Vườn Mái Nhật 2 Tầng Hiện Đại",
-        sub: "Kéo thanh trượt ◄│► để đối chiếu bản vẽ 3D & ảnh thực tế (10×18m · Bình Chánh · Mái dốc 24°)"
+        sub: "Kéo thanh trượt ◄│► để đối chiếu phối cảnh 3D & hoàn thiện Ngày/Chiều (10×18m · Bình Chánh)"
       }
     };
     const SPACES = {
@@ -473,7 +486,7 @@
       np_curve:        { img: PHOTOS.np_curve,        tag: "Đương đại đường cong", title: "Nhà Phố 3 Tầng Đường Cong Bo Tròn & Pergola Gỗ", sub: "Mặt tiền 8×18m Hóc Môn · Bo cong Soft Minimal, sơn trắng ngà chống bám bụi & sân thượng Pergola" }
     };
 
-    const st = { style: "tropical", space: "facade", w: 6.0, d: 18.0, floors: 3, split: 54 };
+    const st = { style: "tropical", space: "facade", light: "day", w: 6.0, d: 18.0, floors: 3, split: 54 };
     const stage = document.getElementById("stage");
     const img3d = document.getElementById("img-3d");
     const imgReal = document.getElementById("img-real");
@@ -490,7 +503,7 @@
     function setSplit(p) {
       st.split = Math.max(4, Math.min(96, p));
       if (st.space === "facade") {
-        imgReal.style.clipPath = `inset(0 0 0 ${st.split}%)`;
+        stage.style.setProperty("--pos", st.split + "%");
         line.style.left = st.split + "%";
         knob.style.left = st.split + "%";
       }
@@ -501,19 +514,22 @@
       const s = STYLES[st.style] || STYLES.tropical;
       if (st.space === "facade") {
         stage.classList.remove("is-single");
-        img3d.src = s.p3d; imgReal.src = s.preal;
-        capLegend.textContent = "◀ Trái: Phối cảnh 3D  ·  Phải: Thực tế bàn giao ▶";
-        mobileLegend.innerHTML = "<span>◀ Trái: Phối cảnh 3D</span><span>Phải: Thực tế bàn giao ▶</span>";
+        const useRealSunset = st.light === "sunset" && s.p3dChieu && s.prealChieu;
+        stage.dataset.realSunset = useRealSunset ? "1" : "0";
+        img3d.src = useRealSunset ? s.p3dChieu : s.p3d;
+        imgReal.src = useRealSunset ? s.prealChieu : s.preal;
+        capLegend.textContent = "◀ Trái: Phối cảnh 3D  ·  Phải: Phối cảnh hoàn thiện ▶";
+        mobileLegend.innerHTML = "<span>◀ Trái: Phối cảnh 3D</span><span>Phải: Phối cảnh hoàn thiện ▶</span>";
         document.getElementById("cap-title").textContent = s.title;
         document.getElementById("cap-sub").textContent = s.sub;
         setSplit(st.split);
       } else {
         const sp = SPACES[st.space];
         stage.classList.add("is-single");
+        stage.dataset.realSunset = "0";
         img3d.src = sp.img; imgReal.src = sp.img;
-        imgReal.style.clipPath = "inset(0 0 0 0)";
-        capLegend.textContent = `Góc nhìn thực tế · ${sp.tag}`;
-        mobileLegend.innerHTML = `<span>✦ ${sp.tag}</span><span>Ảnh thực tế công trình</span>`;
+        capLegend.textContent = `Phối cảnh không gian · ${sp.tag}`;
+        mobileLegend.innerHTML = `<span>✦ ${sp.tag}</span><span>Phối cảnh hoàn thiện</span>`;
         document.getElementById("cap-title").textContent = sp.title;
         document.getElementById("cap-sub").textContent = sp.sub;
       }
@@ -571,7 +587,9 @@
     }));
     document.querySelectorAll("[data-light]").forEach((b) => b.addEventListener("click", () => {
       document.querySelectorAll("[data-light]").forEach((x) => x.classList.toggle("is-on", x.dataset.light === b.dataset.light));
-      stage.dataset.light = b.dataset.light;
+      st.light = b.dataset.light;
+      stage.dataset.light = st.light;
+      renderView();
     }));
     document.getElementById("in-w").addEventListener("input", (e) => { st.w = parseFloat(e.target.value); document.getElementById("v-w").textContent = `${st.w.toFixed(1).replace(".", ",")} m`; updateCost(); });
     document.getElementById("in-d").addEventListener("input", (e) => { st.d = parseFloat(e.target.value); document.getElementById("v-d").textContent = `${st.d.toFixed(1).replace(".", ",")} m`; updateCost(); });
