@@ -12,6 +12,7 @@
   <script src="/mk-images-hero.js"></script>
   <script src="/mk-images.js"></script>
   <script src="/mk-designs.js"></script>
+  <script src="/mk-parallax.js"></script>
   <style>
     :root {
       --bg: #EAEFE9; --bg-warm: #E0E7DF; --card: #F5F8F4;
@@ -58,15 +59,16 @@
     @media (min-width: 768px) { .card { padding: 1.25rem; } }
 
     /* Above-the-fold Hero Frame (ZERO overlays on photo!) */
-    .hero-frame { border-radius: var(--r); overflow: hidden; background: #DCE5DC; box-shadow: var(--neu-out); cursor: zoom-in; }
+    .hero-frame { position: relative; border-radius: var(--r); overflow: hidden; background: #DCE5DC; box-shadow: var(--neu-out); cursor: zoom-in; }
     .hero-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; }
-    .hero-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.55rem; }
+    .hero-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem; margin-top: 0.55rem; }
     .act-btn {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
-      min-height: 40px; padding: 0.4rem 0.7rem; border-radius: 12px; border: 1px solid var(--line);
-      background: var(--card); color: var(--forest); font-family: inherit; font-weight: 700; font-size: 0.82rem;
+      flex: 1 1 135px; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      min-height: 40px; padding: 0.4rem 0.65rem; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--card); color: var(--forest); font-family: inherit; font-weight: 700; font-size: 0.8rem;
       text-decoration: none; cursor: pointer; box-shadow: 4px 4px 10px rgba(16,42,32,0.07), -3px -3px 8px rgba(255,255,255,0.85);
     }
+    .act-btn.is-on { border-color: rgba(25,89,59,0.35); color: var(--cta); background: rgba(25,89,59,0.08); }
 
     /* Core Title + Price + Specs */
     .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem; }
@@ -255,7 +257,8 @@
             <img id="d-img" src="" width="1080" height="810" alt="Mẫu thiết kế MK-XDNHA" fetchpriority="high" decoding="async" />
           </div>
           <div class="hero-bar">
-            <button type="button" class="act-btn" id="act-zoom">🔍 Phóng to toàn màn hình</button>
+            <button type="button" class="act-btn" id="act-zoom">🔍 Phóng to</button>
+            <button type="button" class="act-btn is-on" id="act-parallax" aria-pressed="true">✦ 3D Nổi: Bật</button>
             <a href="/studio-3d-webgl" class="act-btn" id="act-3d">🧊 Mở Studio 3D</a>
           </div>
         </div>
@@ -467,6 +470,46 @@
       document.title = `${design.title} | Mặt Bằng & Dự Toán — MK-XDNHA`;
       $("#d-img").src = heroSrc;
       $("#d-img").alt = design.title;
+
+      // WebGL 3D Depth Parallax (precompiled src-depth or fast <6ms architectural synthesis)
+      const pBtn = $("#act-parallax");
+      if (window.MKParallax && $("#d-img") && heroSrc) {
+        const depthMap = (window.MK_DEPTH && window.MK_DEPTH[design.imgKey]) || null;
+        let gyroAsked = false;
+        const pCtrl = window.MKParallax.attach($("#d-img"), {
+          src: heroSrc,
+          depthSrc: depthMap,
+          strength: 0.018,
+          overscan: 1.032,
+          alignY: 0.25,
+          onStateChange: (on, gyro) => {
+            if (!pBtn) return;
+            pBtn.classList.toggle("is-on", on);
+            pBtn.setAttribute("aria-pressed", String(on));
+            pBtn.textContent = on ? (gyro ? "✦ 3D Nghiêng: Bật" : "✦ 3D Nổi: Bật") : "✦ 3D Nổi: Tắt";
+          }
+        });
+        if (pBtn) {
+          if (!pCtrl || !pCtrl.supported) {
+            pBtn.style.display = "none";
+          } else {
+            const initOn = pCtrl.isEnabled();
+            pBtn.classList.toggle("is-on", initOn);
+            pBtn.setAttribute("aria-pressed", String(initOn));
+            pBtn.textContent = initOn ? "✦ 3D Nổi: Bật" : "✦ 3D Nổi: Tắt";
+            pBtn.addEventListener("click", async () => {
+              if (pCtrl.needsGyroPermission && !gyroAsked && pCtrl.isEnabled()) {
+                gyroAsked = true;
+                const ok = await pCtrl.requestGyro();
+                if (ok) return;
+              }
+              pCtrl.setEnabled(!pCtrl.isEnabled());
+            });
+          }
+        }
+      } else if (pBtn) {
+        pBtn.style.display = "none";
+      }
 
       const preset = (design.aiProfile && design.aiProfile.studioPreset) || "modern";
       const studioHref = `/studio-3d-webgl?style=${encodeURIComponent(preset)}&from=${encodeURIComponent(design.id)}`;

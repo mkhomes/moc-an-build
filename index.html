@@ -219,6 +219,11 @@
       box-shadow: var(--neu-in);
       padding: 4px;
     }
+    .hero-ed__stage {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+    }
     .hero-ed__img {
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -228,6 +233,19 @@
       border-radius: 13px;
       display: block;
       transition: opacity 0.25s ease;
+    }
+    .hero-ed__dock-foot {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem;
+    }
+    .hero-ed__depth-btn {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      min-height: 32px; padding: 0.25rem 0.65rem; border-radius: 999px;
+      border: 1px solid rgba(45,106,79,0.28); background: var(--cta-soft); color: var(--cta);
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: background 0.16s, color 0.16s, border-color 0.16s;
+    }
+    .hero-ed__depth-btn.is-off {
+      background: transparent; color: var(--muted); border-color: var(--line-strong);
     }
     .hero-ed__dock {
       display: grid; gap: 0.55rem;
@@ -988,6 +1006,7 @@
   </style>
   <script src="/mk-images-hero.js"></script>
   <script src="/mk-images.js"></script>
+  <script src="/mk-parallax.js"></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
@@ -1060,7 +1079,9 @@
         <div class="hero-ed__media">
           <div class="hero-ed__frame">
             <div class="hero-ed__photo-well">
-              <img id="hero-img" class="hero-ed__img" src="" alt="Công trình bàn giao thực tế MK-XDNHA" fetchpriority="high" decoding="async" />
+              <div class="hero-ed__stage">
+                <img id="hero-img" class="hero-ed__img" src="" alt="Công trình bàn giao thực tế MK-XDNHA" fetchpriority="high" decoding="async" />
+              </div>
             </div>
           </div>
           <div class="hero-ed__dock" aria-label="Chọn công trình nổi bật">
@@ -1075,7 +1096,10 @@
               <button type="button" class="hero-ed__pill" data-hidx="2">03 Gạch bông gió</button>
               <button type="button" class="hero-ed__pill" data-hidx="3">04 Tân cổ điển</button>
             </div>
-            <a id="hero-detail-link" href="/mau-thiet-ke?id=hero" class="hero-ed__detail-link">Đọc bài viết &amp; xem nội thất mẫu này →</a>
+            <div class="hero-ed__dock-foot">
+              <a id="hero-detail-link" href="/mau-thiet-ke?id=hero" class="hero-ed__detail-link">Đọc bài viết &amp; xem nội thất mẫu này →</a>
+              <button type="button" id="hero-parallax-btn" class="hero-ed__depth-btn" aria-pressed="true" title="Bật hoặc tắt hiệu ứng nổi 3D theo chiều sâu">✦ 3D Nổi: Bật</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1886,15 +1910,58 @@
         });
       }
       const HERO_SLIDES = [
-        { id: "hero", img: RENDERS.hero, title: "Nhà phố 4 tầng Lam gỗ Nhiệt đới & Vườn treo", meta: "Quận 7 · 8×20m · 4 tầng + Sân thượng" },
-        { id: "np_curve", img: RENDERS.np_curve, title: "Nhà phố 3 tầng Đường cong Bo tròn & Pergola Gỗ", meta: "Hóc Môn · 8×18m · 3 tầng + Sân thượng" },
-        { id: "breeze", img: RENDERS.breeze, title: "Nhà phố 3 tầng Gạch bông gió Trắng & Cửa vòm", meta: "Gò Vấp · 7×18m · 3 tầng" },
-        { id: "np_neo", img: RENDERS.np_neo, title: "Nhà phố Tân Cổ Điển Tinh Giản 4 tầng", meta: "Quận 12 · 5×18m · 4 tầng" }
+        { id: "hero", imgKey: "img_01", img: RENDERS.hero, title: "Nhà phố 4 tầng Lam gỗ Nhiệt đới & Vườn treo", meta: "Quận 7 · 8×20m · 4 tầng + Sân thượng" },
+        { id: "np_curve", imgKey: "img_27", img: RENDERS.np_curve, title: "Nhà phố 3 tầng Đường cong Bo tròn & Pergola Gỗ", meta: "Hóc Môn · 8×18m · 3 tầng + Sân thượng" },
+        { id: "breeze", imgKey: "img_04", img: RENDERS.breeze, title: "Nhà phố 3 tầng Gạch bông gió Trắng & Cửa vòm", meta: "Gò Vấp · 7×18m · 3 tầng" },
+        { id: "np_neo", imgKey: "img_24", img: RENDERS.np_neo, title: "Nhà phố Tân Cổ Điển Tinh Giản 4 tầng", meta: "Quận 12 · 5×18m · 4 tầng" }
       ];
+      const _heroDepthBtn = $("#hero-parallax-btn");
+      let _heroParallax = null;
+      let _heroGyroAsked = false;
+      const _syncHeroDepthBtn = () => {
+        if (!_heroDepthBtn) return;
+        if (!_heroParallax || !_heroParallax.supported) {
+          _heroDepthBtn.style.display = "none";
+          return;
+        }
+        const on = _heroParallax.isEnabled();
+        _heroDepthBtn.classList.toggle("is-off", !on);
+        _heroDepthBtn.setAttribute("aria-pressed", String(on));
+        _heroDepthBtn.textContent = on ? "✦ 3D Nổi: Bật" : "✦ 3D Nổi: Tắt";
+      };
+      if (window.MKParallax && $("#hero-img")) {
+        _heroParallax = window.MKParallax.attach($("#hero-img"), {
+          strength: 0.018,
+          overscan: 1.032,
+          alignY: 0.25,
+          onStateChange: _syncHeroDepthBtn
+        });
+        _syncHeroDepthBtn();
+      } else if (_heroDepthBtn) {
+        _heroDepthBtn.style.display = "none";
+      }
+      if (_heroDepthBtn && _heroParallax && _heroParallax.supported) {
+        _heroDepthBtn.addEventListener("click", async () => {
+          if (_heroParallax.needsGyroPermission && !_heroGyroAsked && _heroParallax.isEnabled()) {
+            _heroGyroAsked = true;
+            const ok = await _heroParallax.requestGyro();
+            if (ok) {
+              _heroDepthBtn.textContent = "✦ 3D Nghiêng: Bật";
+              return;
+            }
+          }
+          _heroParallax.setEnabled(!_heroParallax.isEnabled());
+          _syncHeroDepthBtn();
+        });
+      }
       const setHeroSlide = (i) => {
         const s = HERO_SLIDES[i] || HERO_SLIDES[0];
         $("#hero-img").src = s.img || "";
         $("#hero-img").alt = s.title;
+        if (_heroParallax && _heroParallax.supported && s.img) {
+          const depthMap = (window.MK_DEPTH && window.MK_DEPTH[s.imgKey]) || null;
+          _heroParallax.setImage(s.img, depthMap);
+        }
         $("#hero-cap-title").textContent = s.title;
         $("#hero-cap-meta").textContent = s.meta;
         const dLink = $("#hero-detail-link");
